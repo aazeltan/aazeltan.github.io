@@ -411,8 +411,10 @@ export default function SteerabilityCaseStudy({ v }) {
             <h3>Why we went with prompting.</h3>
             <p>
               There were three ways to go about it: change what goes into and comes out of the model, adjust its
-              internal signals while it runs, or retrain it. The last two need a large GPU just to start, and we had
-              laptops and about two and a half weeks.
+              internal signals while it runs, or retrain it. We chose the first because one set of rules could be
+              changed and re-tested on all three models in a single run, while the other two need separate work for each
+              model. The organizers’ own fine-tuned baseline later scored below the unmodified models, which backed up
+              that call.
             </p>
             <div
               style={{
