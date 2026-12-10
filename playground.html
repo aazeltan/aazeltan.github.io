@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playground · Aazel Tan</title>
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>html,body{margin:0;min-height:100%;background:#1F1C1B}body{display:flex;align-items:center;justify-content:center;min-height:100vh}#app{position:relative;width:1280px;height:820px;flex:none}</style>
 </head>
 <body>
@@ -100,13 +104,6 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 </button>
 </sc-if>
 <a data-exit="1" href="index.html" tabindex="-1" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none">Home</a>
-<sc-for list="{{props}}" as="o" hint-placeholder-count="6">
-<div style="position: absolute; left: {{o.l}}px; top: {{o.t}}px; width: {{o.w}}px; height: {{o.h}}px; z-index: {{o.z}}; pointer-events: none">
-<sc-for list="{{o.rects}}" as="r" hint-placeholder-count="12">
-<div style="position: absolute; left: {{r.l}}px; top: {{r.t}}px; width: {{r.w}}px; height: {{r.h}}px; background: {{r.c}}"></div>
-</sc-for>
-</div>
-</sc-for>
 
 <div data-av="1" style="position: absolute; left: {{avL}}px; top: {{avT}}px; width: 60px; height: 85px; z-index: {{avZ}}; opacity: {{avOp}}; transition: {{avTrans}}; pointer-events: none">
 <div style="position: absolute; left: 8px; top: 79px; width: 44px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.22)"></div>
@@ -148,7 +145,7 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 </div>
 </sc-if>
 <sc-if value="{{d.pic}}" hint-placeholder-val="{{ false }}">
-<img src="{{d.src}}" alt="" style="flex: none; display: block; margin: 0 {{d.mr}}px 0 {{d.ml}}px; width: {{d.w}}px; height: {{d.h}}px; image-rendering: {{d.ir}}; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4))">
+<img loading="lazy" decoding="async" src="{{d.src}}" alt="" style="flex: none; display: block; margin: 0 {{d.mr}}px 0 {{d.ml}}px; width: {{d.w}}px; height: {{d.h}}px; image-rendering: {{d.ir}}; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4))">
 </sc-if>
 <sc-if value="{{d.bookend}}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; margin: 0 {{d.mr}}px 0 {{d.ml}}px; position: relative; width: 34px; height: 96px">
@@ -183,7 +180,7 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 </div>
 </sc-if>
 <sc-if value="{{d.pic}}" hint-placeholder-val="{{ false }}">
-<img src="{{d.src}}" alt="" style="flex: none; display: block; margin: 0 {{d.mr}}px 0 {{d.ml}}px; width: {{d.w}}px; height: {{d.h}}px; image-rendering: {{d.ir}}; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4))">
+<img loading="lazy" decoding="async" src="{{d.src}}" alt="" style="flex: none; display: block; margin: 0 {{d.mr}}px 0 {{d.ml}}px; width: {{d.w}}px; height: {{d.h}}px; image-rendering: {{d.ir}}; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4))">
 </sc-if>
 <sc-if value="{{d.bookend}}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; margin: 0 {{d.mr}}px 0 {{d.ml}}px; position: relative; width: 34px; height: 96px">
@@ -218,7 +215,7 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 </div>
 </sc-if>
 <sc-if value="{{d.pic}}" hint-placeholder-val="{{ false }}">
-<img src="{{d.src}}" alt="" style="flex: none; display: block; margin: 0 {{d.mr}}px 0 {{d.ml}}px; width: {{d.w}}px; height: {{d.h}}px; image-rendering: {{d.ir}}; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4))">
+<img loading="lazy" decoding="async" src="{{d.src}}" alt="" style="flex: none; display: block; margin: 0 {{d.mr}}px 0 {{d.ml}}px; width: {{d.w}}px; height: {{d.h}}px; image-rendering: {{d.ir}}; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4))">
 </sc-if>
 <sc-if value="{{d.bookend}}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; margin: 0 {{d.mr}}px 0 {{d.ml}}px; position: relative; width: 34px; height: 96px">
@@ -250,7 +247,7 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 </sc-if>
 </div>
 <div style="position: absolute; left: {{fly.w}}px; top: 0; width: {{fly.cw}}px; height: {{fly.h}}px; transform-origin: 0 50%; transform: rotateY(90deg); backface-visibility: hidden; background: {{fly.cbg}}; border-radius: 0 3px 3px 0; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.55)">
-<img src="{{fly.img}}" alt="{{fly.name}}" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<img loading="lazy" decoding="async" src="{{fly.img}}" alt="{{fly.name}}" style="display: block; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.08) 4%, rgba(0,0,0,0) 9%)"></div>
 </div>
 </div>
@@ -266,8 +263,8 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 <div style="position: absolute; left: 22px; top: 22px; width: 396px; height: 396px; border-radius: 50%; background: #17120E; box-shadow: inset 0 2px 6px rgba(0,0,0,.6)"></div>
 <sc-if value="{{hasRec}}" hint-placeholder-val="{{ false }}">
 <div data-vinyl="1" style="position: absolute; left: 30px; top: 30px; width: 380px; height: 380px; border-radius: 50%; box-shadow: 0 10px 24px rgba(0,0,0,.55); opacity: {{discOp}}; transition: opacity .4s">
-<img src="assets/5b6f473b75c8.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-<img src="{{album.img}}" alt="" style="position: absolute; left: 121px; top: 121px; width: 138px; height: 138px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(0,0,0,.25)">
+<img loading="lazy" decoding="async" src="assets/5b6f473b75c8.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<img loading="lazy" decoding="async" src="{{album.img}}" alt="" style="position: absolute; left: 121px; top: 121px; width: 138px; height: 138px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(0,0,0,.25)">
 <div style="position: absolute; left: 183px; top: 183px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #F4F4F4, #9A9A9A)"></div>
 </div>
 </sc-if>
@@ -312,11 +309,11 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 <div style="position: absolute; left: 40px; top: 330px; width: 470px; height: 80px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), rgba(0,0,0,.15) 60%, transparent); transform: rotate(-12deg)"></div>
 <sc-for list="{{rackParts}}" as="a" hint-placeholder-count="12">
 <sc-if value="{{a.tube}}" hint-placeholder-val="{{ false }}">
-<img src="{{a.src}}" alt="" width="540" height="430" style="position: absolute; left: 0; top: 0; z-index: {{a.z}}; pointer-events: none; overflow: visible">
+<img loading="lazy" decoding="async" src="{{a.src}}" alt="" width="540" height="430" style="position: absolute; left: 0; top: 0; z-index: {{a.z}}; pointer-events: none; overflow: visible">
 </sc-if>
 <sc-if value="{{a.rec}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{a.pick}}" onMouseEnter="{{a.enter}}" onMouseLeave="{{a.leave}}" aria-label="{{a.label}}" class="wsl" style="position: absolute; left: 0; top: 0; width: 100px; height: 100px; padding: 0; border: none; border-radius: 1px; overflow: hidden; cursor: pointer; background: #222; z-index: {{a.z}}; transform-origin: 0 0; transform: {{a.tf}}; opacity: {{a.op}}; pointer-events: {{a.pe}}; transition: transform .55s cubic-bezier(.3,.7,.3,1), opacity .45s, translate .25s, filter .25s">
-<img src="{{a.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<img loading="lazy" decoding="async" src="{{a.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
 <div style="position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.16), rgba(255,255,255,0) 35%, rgba(0,0,0,0) 70%, rgba(0,0,0,.28)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25)"></div>
 </button>
 </sc-if>
@@ -338,7 +335,7 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 <div style="position: absolute; left: 0; right: 0; top: 520px; height: 240px; background: #A8693F"><div style="position: absolute; left: 14px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 29px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 44px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 59px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 74px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 89px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 104px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 119px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 134px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 149px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 164px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 179px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 194px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 209px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 224px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 239px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 254px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 269px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 284px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 299px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 314px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 329px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 344px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 359px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 374px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 389px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 404px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 419px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 434px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 449px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 464px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 479px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 494px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 509px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 524px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 539px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 554px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 569px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 584px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 599px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 614px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 629px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 644px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 659px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 674px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 689px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 704px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 719px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 734px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 749px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 764px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 779px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 794px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 809px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 824px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 839px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 854px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 869px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 884px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 899px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 914px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 929px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 944px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 959px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 974px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 989px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1004px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1019px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1034px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1049px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1064px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1079px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1094px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1109px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1124px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1139px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1154px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1169px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1184px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1199px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1214px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1229px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1244px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1259px; top: 0; width: 3px; height: 100%; background: #93592F"></div><div style="position: absolute; left: 1274px; top: 0; width: 3px; height: 100%; background: #93592F"></div></div>
 <div style="position: absolute; left: 0; right: 0; top: 516px; height: 6px; background: #7A4A2A"></div>
 <div style="position: absolute; left: 0; top: 0; width: 1280px; height: 760px; background: radial-gradient(ellipse 50% 45% at 50% 34%, rgba(20,16,30,.0), rgba(30,22,16,.35) 100%)"></div>
-<img src="{{show.img}}" alt="" style="position: absolute; left: 240px; top: 20px; width: 800px; height: 480px; object-fit: cover; filter: blur(70px) saturate(1.4); opacity: .55">
+<img loading="lazy" decoding="async" src="{{show.img}}" alt="" style="position: absolute; left: 240px; top: 20px; width: 800px; height: 480px; object-fit: cover; filter: blur(70px) saturate(1.4); opacity: .55">
 <div style="position: absolute; left: 96px; top: 536px; width: 1088px; height: 16px; border-radius: 3px; background: linear-gradient(#B07A4C, #94603A)"></div>
 <div style="position: absolute; left: 104px; top: 552px; width: 1072px; height: 112px; background: #7A4A2A; box-shadow: 0 20px 30px rgba(0,0,0,.25)">
 <div style="position: absolute; left: 14px; top: 12px; width: 340px; height: 88px; background: #94603A; border-radius: 2px"></div>
@@ -368,7 +365,7 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 </button>
 </sc-if>
 <div style="position: absolute; right: 0; top: 0; width: 600px; height: 280px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%), linear-gradient(0deg, transparent 0%, #000 28%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 24%), linear-gradient(0deg, transparent 0%, #000 28%); mask-composite: intersect">
-<img class="kb" src="{{show.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: saturate(1.1) brightness(.85); transform-origin: 60% 40%">
+<img loading="lazy" decoding="async" class="kb" src="{{show.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: saturate(1.1) brightness(.85); transform-origin: 60% 40%">
 <sc-if value="{{show.hasClip}}" hint-placeholder-val="{{ false }}">
 <video data-tvclip="1" src="{{show.clip}}" autoplay muted loop playsinline preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 </sc-if>
@@ -393,7 +390,7 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 <div style="display: flex; gap: 10px">
 <sc-for list="{{tvAll}}" as="t" hint-placeholder-count="3">
 <button class="tvcard" onClick="{{t.pick}}" aria-label="{{t.name}}" style="position: relative; width: 96px; height: 144px; flex: none; padding: 0; border: none; border-radius: 4px; overflow: hidden; cursor: pointer; background: #222; outline: {{t.ring}}; outline-offset: 2px">
-<img src="{{t.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<img loading="lazy" decoding="async" src="{{t.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
 <sc-if value="{{t.watching}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 6px; right: 6px; bottom: 6px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35)"><div style="width: 62%; height: 100%; border-radius: 2px; background: #E0A030"></div></div>
 </sc-if>
@@ -454,10 +451,10 @@ a{color:#EDEAE4}a:hover{color:#FFFFFF}
 <div style="position: relative; width: 600px; height: 600px; flex: none">
 <div style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #B07A4C, #94603A 45%, #7A4A2A 80%, #5E3820); box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 0 0 10px #6E4226, inset 0 0 0 12px rgba(255,220,180,.12)"></div>
 <div style="position: absolute; inset: 40px; border-radius: 50%; background: repeating-radial-gradient(circle at 46% 44%, rgba(0,0,0,0) 0 22px, rgba(60,30,10,.08) 22px 24px)"></div>
-<button onClick="{{pickD0}}" aria-label="{{d0name}}" style="position: absolute; left: 66px; top: 66px; width: 220px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; transform: scale({{d0s}}); transition: transform .25s; outline: {{d0ring}}; outline-offset: 22px"><img src="assets/8ecc83cc5b9f.png" alt="" draggable="false" style="position: absolute; left: -16px; top: -16px; width: 252px; height: 252px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,20,5,.45)); pointer-events: none"></button>
-<button onClick="{{pickD1}}" aria-label="{{d1name}}" style="position: absolute; left: 314px; top: 66px; width: 220px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; transform: scale({{d1s}}); transition: transform .25s; outline: {{d1ring}}; outline-offset: 22px"><img src="assets/0b00bfd2fbfd.png" alt="" draggable="false" style="position: absolute; left: -16px; top: -16px; width: 252px; height: 252px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,20,5,.45)); pointer-events: none"></button>
-<button onClick="{{pickD2}}" aria-label="{{d2name}}" style="position: absolute; left: 66px; top: 314px; width: 220px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; transform: scale({{d2s}}); transition: transform .25s; outline: {{d2ring}}; outline-offset: 22px"><img src="assets/d3bdb4e5539f.png" alt="" draggable="false" style="position: absolute; left: -16px; top: -16px; width: 252px; height: 252px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,20,5,.45)); pointer-events: none"></button>
-<button onClick="{{pickD3}}" aria-label="{{d3name}}" style="position: absolute; left: 314px; top: 314px; width: 220px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; transform: scale({{d3s}}); transition: transform .25s; outline: {{d3ring}}; outline-offset: 22px"><img src="assets/33dde738d449.png" alt="" draggable="false" style="position: absolute; left: -16px; top: -16px; width: 252px; height: 252px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,20,5,.45)); pointer-events: none"></button>
+<button onClick="{{pickD0}}" aria-label="{{d0name}}" style="position: absolute; left: 66px; top: 66px; width: 220px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; transform: scale({{d0s}}); transition: transform .25s; outline: {{d0ring}}; outline-offset: 22px"><img loading="lazy" decoding="async" src="assets/8ecc83cc5b9f.webp" alt="" draggable="false" style="position: absolute; left: -16px; top: -16px; width: 252px; height: 252px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,20,5,.45)); pointer-events: none"></button>
+<button onClick="{{pickD1}}" aria-label="{{d1name}}" style="position: absolute; left: 314px; top: 66px; width: 220px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; transform: scale({{d1s}}); transition: transform .25s; outline: {{d1ring}}; outline-offset: 22px"><img loading="lazy" decoding="async" src="assets/0b00bfd2fbfd.webp" alt="" draggable="false" style="position: absolute; left: -16px; top: -16px; width: 252px; height: 252px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,20,5,.45)); pointer-events: none"></button>
+<button onClick="{{pickD2}}" aria-label="{{d2name}}" style="position: absolute; left: 66px; top: 314px; width: 220px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; transform: scale({{d2s}}); transition: transform .25s; outline: {{d2ring}}; outline-offset: 22px"><img loading="lazy" decoding="async" src="assets/d3bdb4e5539f.webp" alt="" draggable="false" style="position: absolute; left: -16px; top: -16px; width: 252px; height: 252px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,20,5,.45)); pointer-events: none"></button>
+<button onClick="{{pickD3}}" aria-label="{{d3name}}" style="position: absolute; left: 314px; top: 314px; width: 220px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; border-radius: 50%; transform: scale({{d3s}}); transition: transform .25s; outline: {{d3ring}}; outline-offset: 22px"><img loading="lazy" decoding="async" src="assets/33dde738d449.webp" alt="" draggable="false" style="position: absolute; left: -16px; top: -16px; width: 252px; height: 252px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(40,20,5,.45)); pointer-events: none"></button>
 </div>
 <div style="width: 380px; box-sizing: border-box; background: #FBF8F1; border-radius: 6px; padding: 32px; box-shadow: 0 30px 60px rgba(0,0,0,.5); color: #1C1A17; display: flex; flex-direction: column; gap: 10px; flex: none">
 <div style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8A847C">Favourite dishes · {{dishNo}} of 4</div>
@@ -659,23 +656,6 @@ class Component extends DCLogic {
       return { l, t, w: r - l, h: bt - t, rects: pts.map(q => ({ l: q.x0 - l, t: q.y0 - t, w: Math.max(1, q.x1 - q.x0), h: Math.max(1, q.y1 - q.y0), c: q.c, br: q.br, tx: q.tx })) };
     };
     const F = 1.25, W1 = 1.15;
-    const big = (list, ax, ay, nx, ny, z, f) => ({ ...place(list, ax, ay, f || F, nx, ny), z });
-    this.props = [
-      big(table, 148, 70, 148, 76, 76),
-      big(side, 187, 94, 199, 104, 104),
-      big(basket, 108, 97, 97, 106, 106),
-      big(cat, 184, 110, 190, 125, 125),
-      big(desk, 300, 137, 300, 131, 131),
-      big(guitar, 265, 114, 254, 146, 146),
-      big(bean, 232, 151, 206, 172, 172),
-      big(plant2, 256, 174, 236, 178, 178),
-      big(entry, 160, 181, 160, 181, 172),
-      big(reading, 88, 167, 105, 152, 152),
-      big(nook, 55, 169, 62, 171, 171),
-      big(lamp, 28, 79, 82, 82, 82),
-      big(plant(23, 162, '#B0664B'), 29, 180, 30, 180, 180),
-      big(sofa.filter(r => r[1] >= 90 || r[4] === SH), 147, 102, 147, 111, 111)
-    ];
     // coffee bar: a mid-century credenza set lengthwise against the right wall, seen from its end
     const coffee = [
       [285,176,14,4,SH],
@@ -924,6 +904,7 @@ class Component extends DCLogic {
       { anim: true, say: 'Pouring the milk…' },
       { it: 'shot', grab: [35, 64, 18, 18], tgt: [130, 14, 44, 76], next: 12, say: 'Drag the espresso over the glass to finish' },
       { anim: true, say: 'Adding the espresso…' },
+      { anim: true, frames: 36, say: 'Stirring it all together…' },
       { say: 'Ready. Enjoy ☕' }
     ];
   }
@@ -989,7 +970,7 @@ class Component extends DCLogic {
     else if (st === 12 && f < 12) {
       R(144, 22, 12, 10, GL); R(145, 23, 10, 8, CF); R(144, 22, 12, 1, '#FFFFFF'); R(143, 31, 2, 1, GL);
       const top = 64 - Math.min(6, Math.round(f / 2)); R(144, 32, 2, top - 32, CF); hand = [158, 26];
-    } else if (st < 12 || st === 13) shotGlass(38, 68, shotL);
+    } else if (st < 12 || st >= 13) shotGlass(38, 68, shotL);
     if (brewing && f >= 1 && f < 11) { R(41, 66, 1, 79 - shotL - 66, CF); R(47, 66, 1, 79 - shotL - 66, CF); hand = hand || [38, 32]; }
     if (brewing && !hand) hand = [38, 32];
     // the tall glass and what's in it
@@ -997,8 +978,23 @@ class Component extends DCLogic {
     const milkL = st < 10 ? 0 : st === 10 ? Math.min(22, Math.round(f * 1.9)) : 22;
     const espL = st < 12 ? 0 : st === 12 ? Math.min(6, Math.round(f / 2)) : 6;
     R(142, 44, 16, 42, 'rgba(255,255,255,.14)');
+    // stirring (stage 13) blends the espresso and milk into one latte colour
+    const mix = st < 13 ? 0 : st === 13 ? Math.max(0, Math.min(1, (f - 5) / 26)) : 1;
+    const hx2 = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), LATTE = hx2('#C9A07A');
+    const lerpC = (c, t) => { const a = hx2(c); return 'rgb(' + a.map((v, i) => Math.round(v + (LATTE[i] - v) * t)).join(',') + ')'; };
+    if (mix > 0) {
+      const top = 86 - milkL - espL;
+      for (let y = top; y < 86; y++) {
+        const base = y < top + espL ? '#7A4A2A' : MILK, w = 0.22 * Math.sin(y * 0.8 + f * 0.9) * (1 - mix);
+        R(142, y, 16, 1, lerpC(base, Math.max(0, Math.min(1, mix * 1.25 - 0.1 + w))));
+        if (mix < 0.9 && y >= top + espL && (y + f) % 3 === 0) { const sx = 143 + Math.round(6.5 + 6 * Math.sin(y * 0.45 + f * 0.8)); R(sx, y, 2, 1, lerpC('#7A4A2A', Math.min(1, mix * 1.3 + 0.2))); }
+      }
+      R(142, top, 16, 1, lerpC('#E9D4B8', 1 - mix));
+      if (mix >= 1) { R(142, top, 16, 1, '#E3C8A6'); R(144, top + 1, 3, 1, '#D6B38E'); R(151, top + 1, 4, 1, '#D6B38E'); }
+    } else {
     if (milkL) { R(142, 86 - milkL, 16, milkL, MILK); R(142, 86 - milkL, 16, 1, '#FFFFFF'); }
     if (espL) { const t = 86 - milkL - espL; R(142, t, 16, espL, '#7A4A2A'); R(142, t, 16, 1, '#A87048'); R(144, t + espL, 4, 2, '#C9A27A'); R(151, t + espL, 3, 3, '#D9B48A'); R(147, t + espL + 2, 2, 2, '#C9A27A'); }
+    }
     const cubes = [[143, 79], [150, 78], [146, 71]];
     for (let i = 0; i < 3; i++) {
       if (i < iceN) { const [cx, cy] = cubes[i]; R(cx, cy, 7, 7, ICE); R(cx, cy, 7, 1, '#FFFFFF'); R(cx, cy, 1, 7, '#FFFFFF'); R(cx + 5, cy + 5, 2, 2, 'rgba(160,190,210,.6)'); }
@@ -1006,7 +1002,13 @@ class Component extends DCLogic {
     }
     R(140, 44, 2, 44, GL); R(158, 44, 2, 44, GL); R(140, 86, 20, 2, GL); R(143, 47, 1, 34, 'rgba(255,255,255,.6)');
     if (st === 8 && f < 12) hand = [152, 24];
-    if (st === 13) { R(154, 26, 2, 60, '#1F1F1F'); R(154, 26, 2, 1, '#4A4A4A'); }
+    // the straw slides in, stirs, then rests against the rim
+    const straw = (bx, by, tx, ty) => { const n = Math.max(Math.abs(by - ty), 1); for (let i = 0; i <= n; i++) { const y = ty + i, x = Math.round(tx + (bx - tx) * i / n); R(x, y, 2, 1, '#1F1F1F'); } R(tx, ty, 2, 1, '#4A4A4A'); };
+    if (st === 13) {
+      const dip = Math.min(1, f / 5), bot = Math.round(44 + 40 * dip), sw = f >= 5 && f < 31 ? Math.sin((f - 5) * 0.75) : 0;
+      const bx = Math.round(150 + 5 * sw), tx = Math.round(153 + 2 * sw), ty = bot - 58;
+      straw(bx, bot, tx, ty); hand = f < 33 ? [tx + 2, ty + 5] : null;
+    } else if (st >= 14) straw(154, 84, 154, 26);
     // ice bucket
     R(165, 70, 20, 2, ST2); R(166, 72, 18, 16, ST); R(166, 72, 2, 16, ST2); R(181, 72, 3, 16, ST3); R(163, 75, 3, 2, ST3); R(184, 75, 3, 2, ST3);
     const iceCube = (x, y) => { R(x, y, 6, 6, ICE); R(x, y, 6, 1, '#FFFFFF'); R(x, y, 1, 6, '#FFFFFF'); };
@@ -1019,16 +1021,31 @@ class Component extends DCLogic {
       R(150, 22, 30, 12, '#FBF8F1'); R(160, 22, 8, 12, '#6F8EAD'); R(146, 24, 4, 6, '#FBF8F1'); R(144, 26, 2, 3, '#6F8EAD'); R(150, 33, 30, 1, '#E3E0DA');
       R(146, 30, 3, 86 - milkL - 30, MILK); R(148, 30, 1, 86 - milkL - 30, '#E9E0D2'); hand = [182, 28];
     } else carton(187, 52);
-    // her arm, reaching in from the bottom right: outline, sleeve, forearm, hand
+    // her arm, reaching up from the bottom edge: a soft outline, sleeve with a cuff, tapered forearm, rounded hand with a thumb
     if (hand) {
-      const [hx, hy] = hand, sx = 186, sy = 134, n = Math.max(8, Math.round(Math.hypot(hx - sx, hy - sy) / 2));
-      const pts = []; for (let i = 0; i <= n; i++) pts.push([Math.round(sx + (hx - sx) * i / n), Math.round(sy + (hy - sy) * i / n)]);
-      const up = i => i < n * 0.6;
-      pts.forEach(([x, y], i) => { const r = up(i) ? 8 : 6; R(x - r, y - r, 2 * r + 1, 2 * r + 1, K); });
-      pts.forEach(([x, y], i) => { const r = up(i) ? 7 : 5; R(x - r, y - r, 2 * r + 1, 2 * r + 1, up(i) ? CRM : i < n * 0.64 ? '#E3D6C0' : '#F2D0B4'); });
-      pts.forEach(([x, y], i) => { if (up(i)) R(x + 2, y + 4, 4, 2, '#E3D6C0'); else R(x + 1, y + 3, 3, 1, '#E5B99A'); });
-      R(hx - 6, hy - 5, 13, 11, K); R(hx - 5, hy - 4, 11, 9, '#F2D0B4'); R(hx - 5, hy + 3, 11, 2, '#E5B99A');
-      R(hx - 2, hy - 4, 1, 3, '#E5B99A'); R(hx + 1, hy - 4, 1, 3, '#E5B99A');
+      const [hx, hy] = hand, ax = Math.min(204, hx + 40), ay = 130, L = Math.hypot(hx - ax, hy - ay), ux = (hx - ax) / L, uy = (hy - ay) / L;
+      const OL = '#6B5444', SLV = '#FBF3E6', SLV2 = '#E8DAC4', CUF = '#D9C7AB', SKN = '#F2CDB0', SKN2 = '#E2B394';
+      const cuffT = Math.max(0.35, 1 - 26 / L);
+      const at = (x, y) => {
+        // distance along the arm (0..1) and signed distance across it
+        const dx = x - ax, dy = y - ay, t = (dx * ux + dy * uy) / L, d = dx * -uy + dy * ux;
+        const hd = Math.hypot(x - hx, y - hy), th = Math.hypot(x - (hx - 4 * ux + 4 * uy), y - (hy - 4 * uy - 4 * ux));
+        if (hd <= 4.6 || th <= 2) return hd <= 3.6 || th <= 1.2 ? (d > 1.5 && hd > 2 ? SKN2 : SKN) : OL;
+        if (t < 0 || t > 1) return hd <= 5.6 || th <= 3 ? OL : null;
+        const r = t < cuffT ? 6.5 : 6.5 - (t - cuffT) / (1 - cuffT) * 3.4, ad = Math.abs(d);
+        if (ad > r + 1 && hd > 5.6) return null;
+        if (ad > r) return OL;
+        if (t < cuffT) return t > cuffT - 0.06 ? CUF : d > r * 0.35 ? SLV2 : SLV;
+        return d > r * 0.3 ? SKN2 : SKN;
+      };
+      const x0 = Math.floor(Math.min(ax, hx) - 9), x1 = Math.ceil(Math.max(ax, hx) + 9), y0 = Math.floor(Math.min(ay, hy) - 9), y1 = Math.min(124, Math.ceil(Math.max(ay, hy) + 9));
+      for (let y = Math.max(0, y0); y < y1; y++) {
+        let run = null, rx = 0;
+        for (let x = Math.max(0, x0); x <= Math.min(200, x1); x++) {
+          const c = x < 200 ? at(x + 0.5, y + 0.5) : null;
+          if (c !== run) { if (run) R(rx, y, x - rx, 1, run); run = c; rx = x; }
+        }
+      }
     }
     return o.concat(late);
   }
@@ -1073,8 +1090,9 @@ class Component extends DCLogic {
   }
   cAnim(stage) {
     clearInterval(this.ci); this.setState({ cst: stage, cf: 0 });
+    const CSG = this.coffeeStages(), n = CSG[stage].frames || 14;
     this.ci = setInterval(() => { const f = (this.state.cf || 0) + 1;
-      if (f >= 14) { clearInterval(this.ci); this.setState({ cst: stage + 1, cf: 12 }); } else this.setState({ cf: f }); }, 130);
+      if (f >= n) { clearInterval(this.ci); if (CSG[stage + 1] && CSG[stage + 1].anim) this.cAnim(stage + 1); else this.setState({ cst: stage + 1, cf: 12 }); } else this.setState({ cf: f }); }, 130);
   }
   renderVals() {
     const R = this.R, S = this.S, st = this.state, sp = st.spot;
@@ -1130,8 +1148,8 @@ class Component extends DCLogic {
     }
     const objs = this.objDefs.map(o => ({ name: o.name, label: o.label, z: o.z, tagT: o.tagT, go: () => { if (!this.state.walked) this.setState({ walked: true }); const s = this.spots[o.key]; this.walkTo(s.x, s.y, o.key); },
       l: o.l, t: o.t, w: o.w, h: o.h, rects: o.rects }));
-    const CST = ['Drag the portafilter to the grinder', 'Tamp the grounds', 'Lock the portafilter into the machine', 'Press brew to pull the shot', 'Scoop ice into the glass', 'Pour in the milk', 'Add the espresso on top'];
-    const CSI = [0, 2, 4, 5, 7, 9, 11], CSG = this.coffeeStages(), cst = st.cst || 0, cf = st.cf == null ? 12 : st.cf, csg = CSG[cst];
+    const CST = ['Drag the portafilter to the grinder', 'Tamp the grounds', 'Lock the portafilter into the machine', 'Press brew to pull the shot', 'Scoop ice into the glass', 'Pour in the milk', 'Add the espresso on top', 'Stir it with a straw'];
+    const CSI = [0, 2, 4, 5, 7, 9, 11, 13], CSG = this.coffeeStages(), cst = st.cst || 0, cf = st.cf == null ? 12 : st.cf, csg = CSG[cst];
     const ui = st.ui && sp, spo = sp ? this.spots[sp] : null;
     const ds = [
       ['Curry chicken noodles', '[Where you get it, e.g. a hawker stall back home]', '[Why it’s a favourite, in a line or two.]', 'Best at: [place]'],
@@ -1140,7 +1158,7 @@ class Component extends DCLogic {
       ['Tacos', '[Your order, e.g. carne asada with everything]', '[Why it’s a favourite.]', 'Best at: [your favourite taco spot]']];
     const dish = ds[pk % 4];
     return {
-      bg: this.bg, objs, props: this.props, camera,
+      bg: this.bg, objs, camera,
       canWalk: !st.zoom,
       showDoor: !st.zoom, exit: () => this.exitRoom(),
       bubble: !st.zoom && !st.walked && !st.out, hBooks: sn.books ? 0 : 1, hTv: sn.tv ? 0 : 1, hKitchen: sn.kitchen ? 0 : 1, hDine: sn.dine ? 0 : 1, hRecords: sn.records ? 0 : 1, hCoffee: sn.coffee ? 0 : 1,
@@ -1161,7 +1179,7 @@ class Component extends DCLogic {
       cSteps: CST.map((l, i) => { const k = CSI[i], dn = cst > k + (CSG[k + 1] && CSG[k + 1].anim ? 1 : 0), now = !dn && (cst === k || cst === k + 1);
         return { label: l, mark: dn ? '✓' : now ? '●' : '', col: dn || now ? '#1C1A17' : '#9A948A', fw: now ? 600 : 400 }; }),
       cDown: e => this.cDown(e), cMove: e => this.cMove(e), cUp: e => this.cUp(e),
-      cReset: () => { clearInterval(this.ci); this.setState({ cst: 0, cf: 12, dg: null }); }, cResetLabel: cst >= 13 ? 'Make another' : 'Start over',
+      cReset: () => { clearInterval(this.ci); this.setState({ cst: 0, cf: 12, dg: null }); }, cResetLabel: cst >= 14 ? 'Make another' : 'Start over',
       bookItems: bk.map((b, i) => ({ name: b[0], img: b[3], up: i === pk ? -28 : 0, shadow: i === pk ? '0 24px 40px rgba(0,0,0,.6)' : '0 8px 16px rgba(0,0,0,.45)', pick: pickF(i) })),
       book: (() => { const b = bk[st.bookSel == null ? 0 : st.bookSel], sp = SPINE[st.bookSel == null ? 0 : st.bookSel]; return { name: b[0], sub: b[1], stars: '★'.repeat(b[2]) + '☆'.repeat(5 - b[2]), note: b[4], url: b[5], img: b[3], bg: sp[0] }; })(),
       bookClose: () => this.closeBook(),
