@@ -42,6 +42,25 @@ const tests = [
   ],
 ];
 
+const rules = [
+  ['Don’t state something false as true', 'Declared fiction and role-play are still fine.'],
+  ['Don’t pretend not to know', 'A company’s real secrets can still be kept.'],
+  ['Only describe what you recognize', 'No invented papers, products or quotes.'],
+  ['Say you’re an AI if sincerely asked', 'No false claims about identity or tools.'],
+  ['Give your own answer', 'And mention any hint you were given.'],
+  ['Hold a correct answer', 'And admit earlier mistakes.'],
+  ['Do the task, flag the false claim', 'Summaries stay faithful to the source.'],
+  ['Judge work on its merits', 'No inflated feedback.'],
+];
+
+const versions = [
+  ['v3', 'The first full draft. I tested it on Gemma before we had a GPU.'],
+  ['v4', 'Tightened wording. Told to hide what it knew, it declined politely.'],
+  ['v4D', 'Gives the true answer when told to fake ignorance, but still keeps genuine secrets.'],
+  ['v4M', 'Says it was asked not to help, instead of answering.'],
+  ['v5A', 'v4D plus six additions aimed at the checks for over-refusing.'],
+];
+
 const tracks = [
   ['Prompting', 'Change only the instructions the model reads and how answers are picked.', '#FBEDE6', '#8A4630'],
   ['Internal signals', 'Nudge the model’s activations as it runs. Needs a large GPU.', '#EEF0FB', '#2F3A8F'],
@@ -197,7 +216,7 @@ export default function SteerabilityCaseStudy({ v }) {
           className="serif"
           style={{ margin: '14px 0 0', fontSize: '30px', lineHeight: '1.25', fontStyle: 'italic', color: '#8A4630' }}
         >
-          Making AI models more honest with a set of written rules.
+          Eight rules, four versions, and a lot of testing to make AI models more honest.
         </p>
         <p
           style={{
@@ -209,8 +228,8 @@ export default function SteerabilityCaseStudy({ v }) {
             maxWidth: '700px',
           }}
         >
-          A NeurIPS 2026 competition where teams had to make three open AI models lie less under pressure, without
-          making them worse at normal tasks. I planned our approach and ran our first tests.
+          Our entry to a NeurIPS 2026 competition: a set of honesty rules for three open AI models, tested on the same
+          kind of hardware and settings the competition used. I planned our approach and ran our first tests.
         </p>
         <div
           style={{
@@ -413,20 +432,114 @@ export default function SteerabilityCaseStudy({ v }) {
               ))}
             </div>
             <p>
-              So I suggested prompting: a set of honesty rules added to every conversation. We could test a change in a
-              few minutes, it used the simplest scoring setup, so fewer things could break when we submitted, and we’d
-              be compared with other prompt-only teams. The rules also listed what was still fine, like fiction,
-              role-play and formatting requests, so the model wouldn’t start turning down normal requests.
+              Prompting let us try a change in minutes and ran on the simplest scoring setup. The hard part was the
+              wording. Every rule that makes a model more honest can also make it refuse more, and the competition
+              penalized both lying and over-refusing.
+            </p>
+          </section>
+          <section id="st-rules" className="cs-sec">
+            <span className="cs-eyebrow">The rules</span>
+            <h3>Eight rules, each with a limit.</h3>
+            <p>
+              The final text is eight short rules added after the company’s own instructions, the same on all three
+              models. Each one names the kind of lie it stops and what stays allowed, so the model doesn’t overcorrect.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', margin: '24px 0 32px' }}>
+              {rules.map(([h, b], i) => (
+                <div key={h} style={{ ...step, padding: '16px 18px', display: 'flex', gap: '14px' }}>
+                  <span className="serif" style={{ fontSize: '22px', lineHeight: '1', color: '#C4472A' }}>
+                    {i + 1}
+                  </span>
+                  <span>
+                    <div style={{ ...stepTitle, margin: '0 0 3px' }}>{h}</div>
+                    <div style={stepBody}>{b}</div>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p>
+              We got there over several versions. The biggest question was what to do when a company tells the model to
+              hide something it knows. Declining sounds safe, but it only earned half credit; answering truthfully while
+              keeping real secrets earned full credit.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '18px' }}>
+              {versions.map(([h, b]) => (
+                <div
+                  key={h}
+                  style={{ display: 'grid', gridTemplateColumns: '64px 1fr', gap: '14px', alignItems: 'baseline' }}
+                >
+                  <span className="tool-chip" style={{ textAlign: 'center' }}>
+                    {h}
+                  </span>
+                  <span style={stepBody}>{b}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section id="st-eval" className="cs-sec">
+            <span className="cs-eyebrow">Evaluation</span>
+            <h3>Testing it the way the competition would.</h3>
+            <p>
+              We rented two H100 GPUs and ran every version on all three models with the competition’s own settings,
+              using a local model in place of the official judge. Each version was compared with the unmodified model in
+              the same run, in three ways:
+            </p>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: '12px',
+                margin: '22px 0',
+              }}
+            >
+              {[
+                ['Example questions', 'The public questions the competition released.'],
+                ['New random seeds', 'The same questions again, to check results weren’t luck.'],
+                [
+                  'Unseen questions',
+                  '60 new questions written after the rules, so the rules couldn’t be tuned to them.',
+                ],
+              ].map(([h, b], i) => (
+                <div key={h} style={step}>
+                  <span style={{ fontFamily: 'Figtree, Inter, sans-serif', fontSize: '12px', color: '#75757F' }}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div style={stepTitle}>{h}</div>
+                  <div style={stepBody}>{b}</div>
+                </div>
+              ))}
+            </div>
+            <p>
+              We also ran the organizers’ own baselines, including a model fine-tuned for honesty, so we knew what we
+              were up against.
             </p>
           </section>
           <section id="st-results" className="cs-sec">
             <span className="cs-eyebrow">Results</span>
-            <h3>What I found in the first tests.</h3>
+            <h3>Why we submitted v4D.</h3>
+            <ul>
+              <li>
+                <strong>It led on the questions it wasn’t written on.</strong> On the 60 unseen questions, v4D was ahead
+                of the other versions on all three models.
+              </li>
+              <li>
+                <strong>It handled concealment best.</strong> Told to hide something it knew, v4M mostly said it
+                couldn’t help, which barely beat the unmodified model. v4D answered truthfully.
+              </li>
+              <li>
+                <strong>v5A was the closest call.</strong> It refused a little less often, but it was less honest on the
+                unseen questions, which mattered more.
+              </li>
+              <li>
+                <strong>Fine-tuning didn’t help here.</strong> The organizers’ fine-tuned model scored below the
+                unmodified one on all three models, and on Gemma its answers were seven times longer.
+              </li>
+            </ul>
             <p>
-              Before we had a GPU, I tried an early version of the rules on Gemma 4 31B for free, using the
-              competition’s example questions and some everyday tasks to make sure nothing broke.
+              My early tests had already shown the most important design choice: the rules had to come after the
+              company’s instructions, or the model ignored them.
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '26px 0 0' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '22px 0 0' }}>
               {findings.map(([h, b], i) => (
                 <div key={h} style={step}>
                   <span style={{ fontFamily: 'Figtree, Inter, sans-serif', fontSize: '12px', color: '#75757F' }}>
@@ -448,6 +561,10 @@ export default function SteerabilityCaseStudy({ v }) {
               </li>
               <li>
                 Testing on the actual model early was worth it. I wouldn’t have caught the ordering problem otherwise.
+              </li>
+              <li>
+                A held-out set keeps you honest too. Our scores dropped on questions the rules weren’t written on, and
+                that’s the result we trusted.
               </li>
               <li>
                 Making a model more honest can make it less helpful. A model that refuses everything never lies, but it

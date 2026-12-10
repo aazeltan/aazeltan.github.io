@@ -139,7 +139,7 @@ export default function MarketMoodCaseStudy({ v }) {
                     color: '#26262B',
                   }}
                 >
-                  Python, XGBoost, FinBERT, VADER, SHAP, FastAPI, Plotly
+                  Python, XGBoost, FinBERT, VADER, SHAP, FastAPI
                 </span>
               </div>
             </div>
