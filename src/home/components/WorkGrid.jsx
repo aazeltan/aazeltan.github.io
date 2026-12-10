@@ -12,9 +12,9 @@ export default function WorkGrid({ v }) {
       {work.map((w, wIndex) => (
         <div
           key={wIndex}
-          className="tile"
-          role="button"
-          tabIndex="0"
+          className={w.hasCs ? 'tile cs' : 'tile'}
+          role={w.hasCs ? 'button' : undefined}
+          tabIndex={w.hasCs ? '0' : undefined}
           onClick={w.open}
           style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '16px' }}
         >
