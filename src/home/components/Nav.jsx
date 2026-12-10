@@ -14,7 +14,7 @@ export default function Nav({ v }) {
         style={{
           maxWidth: '1040px',
           margin: '0 auto',
-          padding: '22px 24px',
+          padding: '13px 24px',
           display: 'flex',
           alignItems: 'center',
           gap: '28px',
@@ -34,7 +34,7 @@ export default function Nav({ v }) {
         <a
           href="/playground.html"
           onClick={navEnter}
-          className="script"
+          className="script navlink"
           style={{ fontSize: '17px', marginLeft: 'auto' }}
         >
           playground
@@ -43,7 +43,7 @@ export default function Nav({ v }) {
           href="https://www.linkedin.com/in/aazeltan"
           target="_blank"
           rel="noopener noreferrer"
-          className="script"
+          className="script navlink"
           style={{ fontSize: '17px' }}
         >
           linkedin
