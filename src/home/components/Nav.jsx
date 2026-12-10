@@ -35,11 +35,17 @@ export default function Nav({ v }) {
           href="/playground.html"
           onClick={navEnter}
           className="script"
-          style={{ fontSize: '14px', marginLeft: 'auto' }}
+          style={{ fontSize: '17px', marginLeft: 'auto' }}
         >
           playground
         </a>{' '}
-        <a href="#" className="script" style={{ fontSize: '14px' }}>
+        <a
+          href="https://www.linkedin.com/in/aazeltan"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="script"
+          style={{ fontSize: '17px' }}
+        >
           linkedin
         </a>
       </div>

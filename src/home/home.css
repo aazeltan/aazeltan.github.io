@@ -177,7 +177,7 @@ a {
   text-decoration: none;
 }
 a:hover {
-  color: #3346d3;
+  color: #c4472a;
 }
 .script {
   font-family: 'Homemade Apple', cursive;
@@ -263,7 +263,7 @@ a:hover {
 }
 .soc:hover {
   transform: translateY(-3px);
-  color: #3346d3;
+  color: #c4472a;
   background: #fff;
 }
 .resume {
@@ -337,7 +337,7 @@ a:hover {
   transform: translateY(-4px);
 }
 .tile:hover .t {
-  color: #3346d3;
+  color: #c4472a;
 }
 .navlogo img {
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -358,7 +358,7 @@ a:hover {
   transition: color 0.2s;
 }
 .prow.cs:hover .cslink {
-  color: #3346d3;
+  color: #c4472a;
 }
 .prow.static {
   cursor: auto;
@@ -492,7 +492,7 @@ a:hover {
     background 0.2s;
 }
 .gh-btn:hover {
-  background: #3346d3;
+  background: #c4472a;
 }
 .back-btn {
   display: inline-flex;
@@ -644,7 +644,7 @@ a:hover {
   }
 }
 .row:hover .t {
-  color: #3346d3;
+  color: #c4472a;
 }
 @keyframes doorGlow {
   0%,
@@ -708,7 +708,7 @@ a:hover {
   transition: color 0.25s;
 }
 .door:hover .note {
-  color: #3346d3;
+  color: #c4472a;
 }
 .door:hover .halo {
   animation-duration: 1.2s;
