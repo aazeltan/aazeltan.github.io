@@ -6,7 +6,7 @@ const num = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '12px', color:
 
 const facts = [
   ['Role', 'Data Science Intern, Business Messaging'],
-  ['Timeline', 'Summer 2025, 12 weeks'],
+  ['Timeline', 'Jun – Sep 2025'],
   ['Markets', 'Thailand, Vietnam, Brazil, India, Mexico, Malaysia'],
   ['Tools', 'SQL, Python notebooks, Google Sheets'],
 ];
