@@ -11,10 +11,11 @@ export const projects = [
   },
   {
     name: 'Steerability Challenge',
-    tags: [{ t: '[tool]' }, { t: '[tool]' }],
-    desc: '[One line on what you built for the steerability challenge.]',
+    tags: [{ t: 'LLM evaluation' }, { t: 'Prompting' }, { t: 'Google AI Studio' }],
+    desc: 'Making open AI models more honest under pressure, for a NeurIPS 2026 competition.',
     tint: '#F2DCD2',
     ink: '#8A4630',
+    cs: 'st',
   },
   {
     name: 'Uber Eats',

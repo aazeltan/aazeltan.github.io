@@ -7,6 +7,7 @@ import Projects from './components/Projects.jsx';
 import Door from './components/Door.jsx';
 import MarketMoodCaseStudy from './components/MarketMoodCaseStudy.jsx';
 import ExponentCaseStudy from './components/ExponentCaseStudy.jsx';
+import SteerabilityCaseStudy from './components/SteerabilityCaseStudy.jsx';
 import Footer from './components/Footer.jsx';
 import './home.css';
 import { work as workEntries } from '../content/work.js';
@@ -682,7 +683,18 @@ export default class Home extends Component {
       ['SQL course', 'ex-sql'],
       ['What I learned', 'ex-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
+    const stOpen = st.cs === 'st';
+    const stToc = [
+      ['Overview', 'st-overview'],
+      ['My role', 'st-role'],
+      ['The tests', 'st-tests'],
+      ['Approach', 'st-approach'],
+      ['Results', 'st-results'],
+      ['Takeaways', 'st-learn'],
+    ].map(([l, id]) => ({ l, go: jump(id) }));
     return {
+      stOpen,
+      stToc,
       exOpen,
       exToc,
       csOpen,
@@ -801,7 +813,7 @@ export default class Home extends Component {
           <Projects v={v} />
         </div>
         <Door v={v} />
-        <MarketMoodCaseStudy v={v} /> <ExponentCaseStudy v={v} />{' '}
+        <MarketMoodCaseStudy v={v} /> <ExponentCaseStudy v={v} /> <SteerabilityCaseStudy v={v} />{' '}
         <a
           data-enter="1"
           href="/playground.html"
