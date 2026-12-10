@@ -1096,15 +1096,15 @@ class Component extends DCLogic {
   }
   renderVals() {
     const R = this.R, S = this.S, st = this.state, sp = st.spot;
-    const B = '/_blob/';
+    const B = '';
     const bk = [
-      ['The Hunger Games','Suzanne Collins',5,B+'3e83e5f83e3d7bc0e56c73798149c844','[Your review: why it stuck with you.]','https://www.goodreads.com/book/show/2767052-the-hunger-games'],
-      ['Legend','Marie Lu',4,B+'12377ea02277f7199ab2396b5d3a5563','[Your review.]','https://www.goodreads.com/book/show/29863662-legend'],
-      ['Outliers','Malcolm Gladwell',4,B+'31a2d777c1499906a64d2a7a27dca41d','[Your review.]','https://www.goodreads.com/book/show/3228917-outliers'],
-      ['Pride and Prejudice','Jane Austen',5,B+'3bf352cdf15e8f214f85f61cdb1229cb','[Your review.]','https://www.goodreads.com/search?q=pride+and+prejudice'],
-      ['Pachinko','Min Jin Lee',5,B+'1cd5eedf1cf14009d292310c326e853e','[Your review.]','https://www.goodreads.com/book/show/34051011-pachinko']];
+      ['The Hunger Games','Suzanne Collins',5,B+'assets/3e83e5f83e3d.webp','[Your review: why it stuck with you.]','https://www.goodreads.com/book/show/2767052-the-hunger-games'],
+      ['Legend','Marie Lu',4,B+'assets/12377ea02277.webp','[Your review.]','https://www.goodreads.com/book/show/29863662-legend'],
+      ['Outliers','Malcolm Gladwell',4,B+'assets/31a2d777c149.webp','[Your review.]','https://www.goodreads.com/book/show/3228917-outliers'],
+      ['Pride and Prejudice','Jane Austen',5,B+'assets/3bf352cdf15e.webp','[Your review.]','https://www.goodreads.com/search?q=pride+and+prejudice'],
+      ['Pachinko','Min Jin Lee',5,B+'assets/1cd5eedf1cf1.webp','[Your review.]','https://www.goodreads.com/book/show/34051011-pachinko']];
     // spine colours for my books [bg, text, width, height, font size]
-    const SPINE = [['#1E1B18', '#E0B84A', 40, 206, 11.5, B+'93b1a60232606acedef534be6b487153'], ['#B9B6AE', '#2A2622', 38, 198, 15, B+'56037829882fc7eac08b6fe208cb32e6'], ['#B3262A', '#FFFFFF', 42, 194, 14, ''], ['#1F2A24', '#E0B84A', 44, 206, 12, B+'4f316142ff7d062bad6bd536bdf68d45'], ['#C8423A', '#F3EEDF', 42, 202, 15, B+'a799a446d49562948721358e3e42f7b0']];
+    const SPINE = [['#1E1B18', '#E0B84A', 40, 206, 11.5, B+'assets/93b1a6023260.webp'], ['#B9B6AE', '#2A2622', 38, 198, 15, B+'assets/56037829882f.webp'], ['#B3262A', '#FFFFFF', 42, 194, 14, ''], ['#1F2A24', '#E0B84A', 44, 206, 12, B+'assets/4f316142ff7d.webp'], ['#C8423A', '#F3EEDF', 42, 202, 15, B+'assets/a799a446d495.webp']];
     this._spine = SPINE;
     const SH = this._shelf || (this._shelf = (() => {
       let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -1114,24 +1114,24 @@ class Component extends DCLogic {
       const pic = (id, w, h, ml, mr, ir) => Object.assign({}, K0, { pic: true, src: B + id, w, h, ml, mr, ir: ir || 'pixelated' });
       const ob = (kind, ml, mr) => Object.assign({}, K0, { [kind]: true, ml, mr });
       const books = (n, maxH) => Array.from({ length: n }, () => Object.assign({}, K0, dummy(maxH)));
-      const top = [pic('4f52466851c978f2e2a7eebbb1eb8ab0', 67, 112, 0, 40)].concat(books(6, 166), [pic('8237bd9ffe429145ee4dfb2017284942', 104, 78, 40, 0)]);
+      const top = [pic('assets/4f52466851c9.webp', 67, 112, 0, 40)].concat(books(6, 166), [pic('assets/8237bd9ffe42.webp', 104, 78, 40, 0)]);
       const real = bk.map((b, k) => Object.assign({}, K0, { real: true, k, name: b[0], author: b[1], label: 'Pull out ' + b[0] + ' by ' + b[1], bg: SPINE[k][5] ? SPINE[k][0] + ' center / 100% 100% no-repeat url(' + SPINE[k][5] + ')' : SPINE[k][0], txt: !SPINE[k][5], fg: SPINE[k][1], w: SPINE[k][2], h: SPINE[k][3], fs: SPINE[k][4] }));
-      const mid = [pic('d97c0e64244e8441471247847390d4de', 105, 112, 0, 44)].concat(real, [ob('bookend', 2, 0)]);
-      const bot = [ob('flat', 0, 36)].concat(books(5, 166), [pic('f5ca66f23e435c5f73ea31eec63a443e', 100, 102, 30, 0, 'auto')]);
+      const mid = [pic('assets/d97c0e64244e.webp', 105, 112, 0, 44)].concat(real, [ob('bookend', 2, 0)]);
+      const bot = [ob('flat', 0, 36)].concat(books(5, 166), [pic('assets/f5ca66f23e43.webp', 100, 102, 30, 0, 'auto')]);
       return { top, mid, bot };
     })());
     const al = [
-      ['Eternal Sunshine','Ariana Grande',B+'5ff4894ec2f8975ab53fd9e46fe6cfa2','https://open.spotify.com/album/5EYKrEDnKhhcNxGedaRQeK','we can\'t be friends (wait for your love)','assets/86246a35e609.mp4'],
-      ['Memories','Conan Gray',B+'32fb197f108669440f50eef9dfb110ef','https://open.spotify.com/album/5hIOd0FvjlgG4uLjXHkFWI','Memories','assets/75fae3170184.mp4'],
-      ['you seem pretty sad for a girl so in love','Olivia Rodrigo',B+'41cc2364008bc0b6f14a068b72ce761a','https://open.spotify.com/search/olivia%20rodrigo%20you%20seem%20pretty%20sad%20for%20a%20girl%20so%20in%20love','drop dead','assets/1ca415febcb8.mp4'],
-      ['SWAG','Justin Bieber',B+'5a7d14b565f82a0f87740f92ddabbfdb','https://open.spotify.com/search/justin%20bieber%20swag','DAISIES','assets/ce4c9d7482fb.mp4'],
-      ['Red','Taylor Swift',B+'6b8fa59371d76c21adec19bb0d8e27d6','https://open.spotify.com/album/1KVKqWeRuXsJDLTW0VuD29','All Too Well','assets/7795a8c320e2.mp4']];
+      ['Eternal Sunshine','Ariana Grande',B+'assets/5ff4894ec2f8.webp','https://open.spotify.com/album/5EYKrEDnKhhcNxGedaRQeK','we can\'t be friends (wait for your love)','assets/86246a35e609.mp4'],
+      ['Memories','Conan Gray',B+'assets/32fb197f1086.webp','https://open.spotify.com/album/5hIOd0FvjlgG4uLjXHkFWI','Memories','assets/75fae3170184.mp4'],
+      ['you seem pretty sad for a girl so in love','Olivia Rodrigo',B+'assets/41cc2364008b.webp','https://open.spotify.com/search/olivia%20rodrigo%20you%20seem%20pretty%20sad%20for%20a%20girl%20so%20in%20love','drop dead','assets/1ca415febcb8.mp4'],
+      ['SWAG','Justin Bieber',B+'assets/5a7d14b565f8.webp','https://open.spotify.com/search/justin%20bieber%20swag','DAISIES','assets/ce4c9d7482fb.mp4'],
+      ['Red','Taylor Swift',B+'assets/6b8fa59371d7.webp','https://open.spotify.com/album/1KVKqWeRuXsJDLTW0VuD29','All Too Well','assets/7795a8c320e2.mp4']];
     const tvs = [
-      ['Hospital Playlist','Series · 2020–2021','Series',B+'7457890b93a7555c74eede6818b1bb08','[Why you love it.]','https://www.imdb.com/title/tt11769304/','assets/9f78a31b5bd5.mp4'],
-      ['Gilmore Girls','Series · 2000–2007','Series',B+'33b21b44ab7ab078871d41604aa2ab48','[Why you love it.]','https://www.imdb.com/title/tt0238784/','assets/4e30a29d0dc9.mp4'],
-      ['Flipped','Film · 2010','Film',B+'4de44620d4055ab637bdb6d77cf61f84','[Why you love it.]','https://www.imdb.com/title/tt0817177/','assets/00c9e5a6d2f3.mp4'],
-      ['The Edge of Seventeen','Film · 2016','Film',B+'5c93d31792ec28389adb24c61623909a','[Why you love it.]','https://www.imdb.com/title/tt1878870/','assets/90e57895130c.mp4'],
-      ['The Hunger Games: Catching Fire','Film · 2013','Film',B+'aaf61d8f48ab6e760a5a8bb3117b4147','[Why you love it.]','https://www.imdb.com/title/tt1951264/','assets/ceab0cdb1f74.mp4']];
+      ['Hospital Playlist','Series · 2020–2021','Series',B+'assets/7457890b93a7.webp','[Why you love it.]','https://www.imdb.com/title/tt11769304/','assets/9f78a31b5bd5.mp4'],
+      ['Gilmore Girls','Series · 2000–2007','Series',B+'assets/33b21b44ab7a.webp','[Why you love it.]','https://www.imdb.com/title/tt0238784/','assets/4e30a29d0dc9.mp4'],
+      ['Flipped','Film · 2010','Film',B+'assets/4de44620d405.webp','[Why you love it.]','https://www.imdb.com/title/tt0817177/','assets/00c9e5a6d2f3.mp4'],
+      ['The Edge of Seventeen','Film · 2016','Film',B+'assets/5c93d31792ec.webp','[Why you love it.]','https://www.imdb.com/title/tt1878870/','assets/90e57895130c.mp4'],
+      ['The Hunger Games: Catching Fire','Film · 2013','Film',B+'assets/aaf61d8f48ab.webp','[Why you love it.]','https://www.imdb.com/title/tt1951264/','assets/ceab0cdb1f74.mp4']];
     const fd = [
       ['[Signature recipe]','[time] · [cuisine]','Recipe card','Ingredients\n[…]\nSteps\n1. […]\n2. […]\n3. […]'],
       ['[Comfort food from Singapore]','[time] · Singaporean','Recipe card','[Ingredients and steps.]'],
