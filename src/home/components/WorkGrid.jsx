@@ -92,6 +92,11 @@ export default function WorkGrid({ v }) {
               <b style={{ fontWeight: '500' }}>{w.company}</b>
               <span style={{ color: '#686A71' }}>· {w.year}</span>
             </span>
+            {w.hasCs && (
+              <span className="cs-hint">
+                Read the case study <span className="arr">→</span>
+              </span>
+            )}
           </div>
           <div className="below" aria-hidden="true">
             <span className="bt">{w.title}</span>

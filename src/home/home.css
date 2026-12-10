@@ -746,3 +746,27 @@ a:hover {
 .navlink:hover {
   color: #c4472a;
 }
+
+.cs-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  font-family: Figtree, Inter, sans-serif;
+  font-size: 13px;
+  color: #c4472a;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+}
+.tile:hover .cs-hint,
+.tile:focus-visible .cs-hint {
+  opacity: 1;
+  transform: none;
+}

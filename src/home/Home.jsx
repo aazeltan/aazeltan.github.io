@@ -447,6 +447,7 @@ export default class Home extends Component {
         if (e && e.preventDefault) e.preventDefault();
         if (w.cs) this.setState({ cs: w.cs });
       },
+      hasCs: !!w.cs,
       hasImg: !!w.img && !w.vid,
       hasVid: !!w.vid,
       noImg: !w.img && !w.vid,
