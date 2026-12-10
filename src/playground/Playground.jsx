@@ -1352,7 +1352,7 @@ export default class Playground extends Component {
         grab: [123, 66, 16, 22],
         tgt: [94, 60, 32, 34],
         next: 3,
-        say: 'Drag the tamper onto the grounds to tamp the puck',
+        say: 'Press the grounds down with the tamper',
       },
       { anim: true, say: 'Tamping…' },
       {
@@ -1371,7 +1371,7 @@ export default class Playground extends Component {
         grab: [185, 47, 16, 42],
         tgt: [130, 14, 44, 76],
         next: 10,
-        say: 'Drag the milk carton over the glass to pour',
+        say: 'Pour the milk into the glass',
       },
       { anim: true, say: 'Pouring the milk…' },
       {
@@ -1379,11 +1379,11 @@ export default class Playground extends Component {
         grab: [35, 64, 18, 18],
         tgt: [130, 14, 44, 76],
         next: 12,
-        say: 'Drag the espresso over the glass to finish',
+        say: 'Pour the espresso over the top',
       },
       { anim: true, say: 'Adding the espresso…' },
-      { anim: true, frames: 36, say: 'Stirring it all together…' },
-      { say: 'Ready. Enjoy ☕' },
+      { anim: true, frames: 36, say: 'Stirring…' },
+      { say: 'Done. Iced latte ☕' },
     ];
   }
   coffeeScene(st, f, dg) {
@@ -1907,7 +1907,7 @@ export default class Playground extends Component {
         'Suzanne Collins',
         5,
         B + '/media/3e83e5f83e3d.webp',
-        '[Your review: why it stuck with you.]',
+        'Read it in two days the first time. Katniss volunteering for Prim still gets me.',
         'https://www.goodreads.com/book/show/2767052-the-hunger-games',
       ],
       [
@@ -1915,7 +1915,7 @@ export default class Playground extends Component {
         'Marie Lu',
         4,
         B + '/media/12377ea02277.webp',
-        '[Your review.]',
+        'The chapters switch between Day and June, and every time I wanted to skip ahead to the other one.',
         'https://www.goodreads.com/book/show/29863662-legend',
       ],
       [
@@ -1923,7 +1923,7 @@ export default class Playground extends Component {
         'Malcolm Gladwell',
         4,
         B + '/media/31a2d777c149.webp',
-        '[Your review.]',
+        'Everyone quotes the 10,000 hours part. I liked the bit about hockey players and birth months more.',
         'https://www.goodreads.com/book/show/3228917-outliers',
       ],
       [
@@ -1931,7 +1931,7 @@ export default class Playground extends Component {
         'Jane Austen',
         5,
         B + '/media/3bf352cdf15e.webp',
-        '[Your review.]',
+        'Took a few chapters to get used to the writing, then I couldn’t put it down. Mr. Collins is the funniest person in it.',
         'https://www.goodreads.com/search?q=pride+and+prejudice',
       ],
       [
@@ -1939,7 +1939,7 @@ export default class Playground extends Component {
         'Min Jin Lee',
         5,
         B + '/media/1cd5eedf1cf1.webp',
-        '[Your review.]',
+        'Four generations of one Korean family in Japan. It’s long and slow and I liked that it took its time.',
         'https://www.goodreads.com/book/show/34051011-pachinko',
       ],
     ];
@@ -2067,7 +2067,7 @@ export default class Playground extends Component {
         'Series · 2020–2021',
         'Series',
         B + '/media/7457890b93a7.webp',
-        '[Why you love it.]',
+        'Five doctors who’ve been friends since med school and play in a band together. Not much happens for whole episodes and I love it.',
         'https://www.imdb.com/title/tt11769304/',
         '/media/9f78a31b5bd5.mp4',
       ],
@@ -2076,7 +2076,7 @@ export default class Playground extends Component {
         'Series · 2000–2007',
         'Series',
         B + '/media/33b21b44ab7a.webp',
-        '[Why you love it.]',
+        'My comfort rewatch. They talk so fast I still catch new jokes.',
         'https://www.imdb.com/title/tt0238784/',
         '/media/4e30a29d0dc9.mp4',
       ],
@@ -2085,7 +2085,7 @@ export default class Playground extends Component {
         'Film · 2010',
         'Film',
         B + '/media/4de44620d405.webp',
-        '[Why you love it.]',
+        'Told from his side and then hers. The sycamore tree scenes are my favourite.',
         'https://www.imdb.com/title/tt0817177/',
         '/media/00c9e5a6d2f3.mp4',
       ],
@@ -2094,7 +2094,7 @@ export default class Playground extends Component {
         'Film · 2016',
         'Film',
         B + '/media/5c93d31792ec.webp',
-        '[Why you love it.]',
+        'Nadine is a mess and very funny. Her scenes with her teacher are the best part.',
         'https://www.imdb.com/title/tt1878870/',
         '/media/90e57895130c.mp4',
       ],
@@ -2103,7 +2103,7 @@ export default class Playground extends Component {
         'Film · 2013',
         'Film',
         B + '/media/aaf61d8f48ab.webp',
-        '[Why you love it.]',
+        'My favourite of the films. The arena that works like a clock is such a good idea.',
         'https://www.imdb.com/title/tt1951264/',
         '/media/ceab0cdb1f74.mp4',
       ],
@@ -2167,22 +2167,27 @@ export default class Playground extends Component {
     const ds = [
       [
         'Curry chicken noodles',
-        '[Where you get it, e.g. a hawker stall back home]',
-        '[Why it’s a favourite, in a line or two.]',
-        'Best at: [place]',
+        'Curry so thick it’s almost a stew, over yellow noodles',
+        'Chicken, potato and tau pok that soaks up all the curry. It’s the first thing I want when I’m back home.',
+        'Best at: a hawker centre in Singapore',
       ],
       [
         'Soondubu jjigae',
         'Spicy soft tofu stew, bubbling in a clay pot',
-        '[Why it’s a favourite.]',
-        'Best at: [your go-to spot in LA]',
+        'I crack the egg in right away so it cooks in the stew. Best when it’s cold out.',
+        'Best at: Koreatown, LA',
       ],
-      ['Moules marinières', 'French mussels steamed in white wine', '[Why it’s a favourite.]', 'Best at: [place]'],
+      [
+        'Moules marinières',
+        'French mussels steamed in white wine',
+        'The broth is the best part, so there has to be bread.',
+        'Best at: a bistro with good bread',
+      ],
       [
         'Tacos',
-        '[Your order, e.g. carne asada with everything]',
-        '[Why it’s a favourite.]',
-        'Best at: [your favourite taco spot]',
+        'Carne asada with onion, cilantro and lime',
+        'Cheap, quick, and there’s a good one close by almost anywhere in LA.',
+        'Best at: a taco truck in LA, late at night',
       ],
     ];
     const dish = ds[pk % 4];
@@ -2600,11 +2605,7 @@ export default class Playground extends Component {
       recHasAudio: st.rec != null && !!album[5],
       armRot: st.arm || 0,
       armTrans: st.armDrag ? 'none' : 'transform .5s cubic-bezier(.3,.7,.3,1)',
-      recStatus: st.playing
-        ? album[5]
-          ? 'Now playing'
-          : 'Spinning · song clip coming soon'
-        : 'Press play, or drag the arm onto the record',
+      recStatus: st.playing ? (album[5] ? 'Now playing' : 'Spinning') : 'Press play, or drag the arm onto the record',
       armLabel: st.playing ? '❚❚ Pause the song' : '▶ Click to play the song',
       armDown: (e) => this.armDown(e),
       armToggle: () => this.armSet(!st.playing),

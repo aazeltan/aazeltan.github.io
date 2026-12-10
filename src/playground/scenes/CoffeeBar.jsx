@@ -119,7 +119,7 @@ export default function CoffeeBar({ v }) {
             <div style={{ fontFamily: 'Newsreader, serif', fontSize: '32px', lineHeight: '1.1' }}>
               Make an iced latte
             </div>
-            <div style={{ fontSize: '15px', color: '#5E5850' }}>[Your go-to order, e.g. oat milk, double shot]</div>
+            <div style={{ fontSize: '15px', color: '#5E5850' }}>My usual: iced latte, oat milk, extra shot.</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', margin: '8px 0 4px' }}>
               {cSteps.map((c, cIndex) => (
                 <div
@@ -139,10 +139,10 @@ export default function CoffeeBar({ v }) {
               ))}
             </div>
             <div style={{ fontSize: '13px', color: '#8A847C' }}>
-              Drag things with your mouse. The glowing ring shows what to pick up next.
+              Drag things with your mouse. The ring shows what to grab next.
             </div>
             <p style={{ margin: '0', fontSize: '14px', lineHeight: '1.6', color: '#5E5850' }}>
-              [A line about your coffee habit or favourite café in LA.]
+              I have one most days, even in winter.
             </p>
             <button
               onClick={cReset}
