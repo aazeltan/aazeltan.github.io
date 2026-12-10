@@ -7,8 +7,8 @@ const num = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '12px', color:
 const facts = [
   ['Role', 'Data Science Intern, Business Messaging'],
   ['Timeline', 'Jun – Sep 2025'],
-  ['Markets', 'Thailand, Vietnam, Brazil, India, Mexico, Malaysia'],
-  ['Tools', 'SQL, Python notebooks, Google Sheets'],
+  ['Scope', '3 core analyses, 2 stretch studies, final readout and handoff'],
+  ['Tools', 'SQL, Python, Excel'],
 ];
 
 const funnel = [
@@ -26,7 +26,7 @@ const role = [
   ],
   [
     'Data and SQL',
-    'Wrote reusable SQL to build the ad, audience and messaging cohorts, and checked every result by hand in Sheets.',
+    'Wrote reusable SQL to build the ad, audience and messaging cohorts, and checked every result by hand in Excel.',
   ],
   ['Analysis', 'Ran the creative, audience, advertiser and funnel cuts across six markets and two messaging apps.'],
   [
