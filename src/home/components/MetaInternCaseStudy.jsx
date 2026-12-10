@@ -93,25 +93,6 @@ const controls = [
   ['User integrity', 'Excluded users flagged for spam or blocking, and checked how much that changed.'],
 ];
 
-const sql = `-- simplified sketch: stage-by-stage rates by placement and age
-WITH convos AS (
-  SELECT ad_id, placement, age_bucket, user_id,
-         MAX(first_user_msg)  AS m1,
-         MAX(business_reply)  AS r1,
-         MAX(second_user_msg) AS m2,
-         MAX(deep_convo)      AS deep   -- 3 back-and-forth exchanges
-  FROM ctm_clicks
-  WHERE sound_on AND aspect_ratio = '9:16'
-  GROUP BY 1, 2, 3, 4
-)
-SELECT placement, age_bucket,
-       AVG(m1)                               AS first_msg_rate,
-       SUM(r1) / NULLIF(SUM(m1), 0)          AS reply_rate,
-       SUM(m2) / NULLIF(SUM(r1), 0)          AS second_msg_rate,
-       SUM(deep) / NULLIF(SUM(m2), 0)        AS deep_rate
-FROM convos
-GROUP BY 1, 2;`;
-
 export default function MetaInternCaseStudy({ v }) {
   const { csClose, miOpen, miToc } = v;
   if (!miOpen) return null;
@@ -328,22 +309,6 @@ export default function MetaInternCaseStudy({ v }) {
             <p>
               For the funnel, I measured each step as a conditional rate: of the people who reached one step, how many
               reached the next. That shows exactly where people drop out instead of one overall number.
-            </p>
-            <pre
-              style={{
-                ...mono,
-                margin: '18px 0 0',
-                padding: '20px 22px',
-                borderRadius: '14px',
-                background: '#1E1F26',
-                color: '#D8DAE5',
-                overflowX: 'auto',
-              }}
-            >
-              {sql}
-            </pre>
-            <p style={{ fontSize: '14px', color: '#75757F', marginTop: '10px' }}>
-              A simplified version with made-up table names. The real queries ran on Meta’s internal data.
             </p>
           </section>
           <section id="mi-creative" className="cs-sec">
