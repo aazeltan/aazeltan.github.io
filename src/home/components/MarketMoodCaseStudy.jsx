@@ -57,7 +57,7 @@ export default function MarketMoodCaseStudy({ v }) {
                 color: '#8A4630',
               }}
             >
-              What the morning’s headlines say about tomorrow’s open.
+              Predicting where the S&amp;P 500 opens tomorrow from today’s news.
             </p>
             <p
               style={{
@@ -69,9 +69,8 @@ export default function MarketMoodCaseStudy({ v }) {
                 maxWidth: '680px',
               }}
             >
-              {
-                'Can the mood of the morning’s headlines tell you where the market will open? A machine learning pipeline that turns financial news and price history into a next-day forecast for the S&P 500.'
-              }
+              For our Break Through Tech AI Studio project, we tried to predict the next day’s opening price of SPY from
+              two things: its price history, and how positive or negative that day’s financial headlines were.
             </p>
             <div
               style={{
@@ -186,29 +185,21 @@ export default function MarketMoodCaseStudy({ v }) {
             <div className="cs-body" style={{ maxWidth: '720px' }}>
               <section id="cs-overview" className="cs-sec" style={{ borderTop: 'none' }}>
                 <span className="cs-eyebrow">Overview</span>
-                <h3>News is noisy. Markets react anyway.</h3>
+                <h3>What we were trying to predict.</h3>
                 <p>
-                  Financial headlines move prices, but they arrive as a flood of unstructured text that’s hard to act
-                  on. The challenge: build a pipeline that reads financial news alongside historical market data and
-                  predicts the <strong>next day’s opening price of SPY</strong>
-                  {', the fund that tracks the S&P 500.'}
+                  SPY is a fund that tracks the S&amp;P 500. We wanted to know whether the tone of financial news adds
+                  anything to a price forecast, or whether past prices already tell you everything.
                 </p>
-                <p>If it works, analysts get three things:</p>
-                <ul>
-                  <li>
-                    Noisy headlines turned into <strong>clear, measurable sentiment signals</strong>
-                  </li>
-                  <li>
-                    Sharper <strong>short-term forecasts</strong> built from real-time news
-                  </li>
-                  <li>A faster, better-informed response when the market moves</li>
-                </ul>
+                <p>
+                  If the news does help, analysts get a way to turn a pile of headlines into a number they can use when
+                  the market moves.
+                </p>
               </section>
               <section id="cs-role" className="cs-sec">
                 <span className="cs-eyebrow">My role</span>
-                <h3>From raw data to a tested model.</h3>
+                <h3>What I worked on.</h3>
                 <p>
-                  I worked on the model from start to finish, from getting the data into shape to checking whether the
+                  I worked on the model from start to finish, from building the dataset to checking whether the
                   predictions held up.
                 </p>
                 <ul>
@@ -235,11 +226,11 @@ export default function MarketMoodCaseStudy({ v }) {
               </section>
               <section id="cs-data" className="cs-sec">
                 <span className="cs-eyebrow">Data</span>
-                <h3>53,330 headlines meet two and a half years of prices.</h3>
+                <h3>53,330 headlines and two and a half years of prices.</h3>
                 <p>
-                  We merged headlines from <strong>CNBC, The Guardian and Reuters</strong> with daily SPY prices from
-                  early 2018 to mid-2020. The final months, held out for testing, include the COVID crash, when
-                  volatility spiked and prices fell sharply before recovering.
+                  The headlines came from <strong>CNBC, The Guardian and Reuters</strong>, and the prices are daily SPY
+                  data from early 2018 to mid-2020. Our test period was the last few months, which happened to include
+                  the COVID crash, so prices dropped hard and then bounced back.
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '26px 0' }}>
                   <div
@@ -368,26 +359,24 @@ export default function MarketMoodCaseStudy({ v }) {
                         color: '#686A71',
                       }}
                     >
-                      Moved news forward one day so today’s headlines predict tomorrow’s open, not the past.
+                      Shifted the news by a day, so each day’s headlines are matched with the next morning’s open.
                     </div>
                   </div>
                 </div>
               </section>
               <section id="cs-approach" className="cs-sec">
                 <span className="cs-eyebrow">Approach</span>
-                <h3>43 features, two ways of reading the news.</h3>
+                <h3>How we built it.</h3>
                 <p>
-                  We engineered <strong>43 features</strong> across five families: volatility and returns, sentiment
-                  scores, calendar patterns, moving averages and volume-weighted indicators. For sentiment, we compared
-                  a general-purpose model (<strong>VADER</strong>) with a finance-specific one (<strong>FinBERT</strong>
-                  ) to see whether domain language mattered.
+                  We ended up with <strong>43 features</strong> in five groups: volatility and returns, sentiment
+                  scores, calendar patterns, moving averages and volume-weighted indicators. For sentiment we tried two
+                  models, <strong>VADER</strong>, which is general-purpose, and <strong>FinBERT</strong>, which is
+                  trained on financial text, to see if finance-specific language made a difference.
                 </p>
                 <p>
-                  Then we tested models against a deliberately tough baseline:{' '}
-                  <strong>simply predicting yesterday’s open</strong>. Candidates were Random Forest and XGBoost,
-                  evaluated on a chronological 80/20 split so the model never trained on the future. Hyperparameters
-                  were tuned with time-series cross-validation, and SHAP showed which features actually drove each
-                  prediction.
+                  Every model had to beat a simple baseline that guesses tomorrow’s open will be the same as today’s. We
+                  compared Random Forest and XGBoost on a chronological 80/20 split, tuned them with time-series
+                  cross-validation, and used SHAP to see which features each prediction relied on.
                 </p>
                 <figure style={{ margin: '28px 0 0' }}>
                   <img
@@ -410,13 +399,13 @@ export default function MarketMoodCaseStudy({ v }) {
                       marginTop: '10px',
                     }}
                   >
-                    SHAP analysis: which features moved the prediction most.
+                    SHAP values for the features that moved the predictions most.
                   </figcaption>
                 </figure>
               </section>
               <section id="cs-results" className="cs-sec">
                 <span className="cs-eyebrow">Results</span>
-                <h3>Beating a baseline that’s hard to beat.</h3>
+                <h3>How it did.</h3>
                 <div
                   style={{
                     display: 'grid',
@@ -472,10 +461,9 @@ export default function MarketMoodCaseStudy({ v }) {
                   </div>
                 </div>
                 <p>
-                  XGBoost came out on top. The surprise: the <strong>untuned version beat the tuned one</strong>. An
-                  extensive grid search added little, a good lesson in diminishing returns. The baseline was strong too,
-                  because SPY is a stable, diversified fund with real momentum, which made every point of improvement
-                  count.
+                  XGBoost did best. The untuned version beat the one we tuned with a grid search, which had overfit to
+                  the training data. The baseline was hard to beat because SPY moves fairly steadily from one day to the
+                  next, so even small improvements took work.
                 </p>
                 <figure style={{ margin: '28px 0 0' }}>
                   <img
@@ -504,33 +492,32 @@ export default function MarketMoodCaseStudy({ v }) {
               </section>
               <section id="cs-product" className="cs-sec">
                 <span className="cs-eyebrow">The product</span>
-                <h3>From notebook to PRISCA.</h3>
+                <h3>The app.</h3>
                 <p>
-                  We turned the model into <strong>PRISCA</strong>, a working web app: a FastAPI backend serves
-                  predictions to an interactive dashboard with the next-day forecast, market sentiment and model
-                  analytics. Next steps would be cloud deployment and live market and news feeds, so predictions update
-                  automatically every day.
+                  We also built <strong>PRISCA</strong>, a web app where a FastAPI backend sends predictions to a
+                  dashboard showing the next-day forecast, market sentiment and how the model is doing. If we kept
+                  going, we’d deploy it to the cloud and connect live market and news data so it updates every day.
                 </p>
               </section>
               <section id="cs-learn" className="cs-sec">
                 <span className="cs-eyebrow">Takeaways</span>
-                <h3>What I’m taking with me.</h3>
+                <h3>What I learned.</h3>
                 <ul>
                   <li>
-                    <strong>Macro beats micro.</strong> Broad market headlines moved the index more than single-company
-                    news, and the reaction shows up at the open, when traders act.
+                    Headlines about the overall market moved the index more than news about single companies, and the
+                    effect showed up at the open, when traders react.
                   </li>
                   <li>
-                    <strong>A strong baseline keeps you honest.</strong> Measuring against “just use yesterday” made our
-                    gains meaningful.
+                    Comparing against a “same as today” baseline kept us from fooling ourselves about how good the model
+                    was.
                   </li>
                   <li>
-                    <strong>Time is a trap.</strong> Careful alignment and chronological splits mattered as much as the
-                    model itself.
+                    Getting the dates right took as much care as the model. Off by one day, and you’re predicting with
+                    news you wouldn’t have had yet.
                   </li>
                   <li>
-                    <strong>Explaining matters.</strong> Using AI in finance carries real responsibility, so clear,
-                    explainable results came first.
+                    In finance, people need to know why a model made a call, so we made sure we could explain every
+                    prediction.
                   </li>
                 </ul>
               </section>
@@ -585,8 +572,8 @@ export default function MarketMoodCaseStudy({ v }) {
               </section>
               <section className="cs-sec">
                 <span className="cs-eyebrow">Code</span>
-                <h3>Dig into the code.</h3>
-                <p>The full pipeline, notebooks and app live on GitHub.</p>
+                <h3>The code.</h3>
+                <p>The pipeline, notebooks and app are on GitHub.</p>
                 <a
                   className="gh-btn"
                   href="https://github.com/aazeltan/market-mood-to-financial-moves"
