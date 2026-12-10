@@ -1,10 +1,33 @@
-# aazeltan.github.io: redesign
+# aazeltan.github.io
 
-A plain static site with no build step. To preview, run `python3 -m http.server` in this folder and open http://localhost:8000.
+My portfolio site, built with React and Vite.
 
-- `index.html`: home page, with the Market Mood and Exponent case studies
-- `playground.html`: the pixel apartment you can walk around
-- `js/dc.js`: a small runtime that fills each page template from its script, rendered with Preact (`js/preact.min.js`, MIT licence in `js/preact.LICENSE`)
-- `assets/`: images and videos
+## Running it locally
 
-The previous React site is still on the `main` branch.
+```bash
+npm install
+npm run dev
+```
+
+Then open the address it prints (usually http://localhost:5173).
+
+## Where things live
+
+- `src/content/` — the words and lists: work experience, projects, Market Mood slides. Edit these to change copy without touching layout.
+- `src/home/` — the home page. `Home.jsx` holds the page and the walking sprite; `components/` has each section (nav, hero, work grid, projects, case studies, footer).
+- `src/playground/` — the pixel apartment. `Playground.jsx` holds the room logic; `scenes/` has each corner (bookshelf, record player, TV, kitchen, table, coffee bar).
+- `public/media/` — images and videos, served as `/media/...`.
+- `public/Aazel_Tan_Resume.pdf` — the resume linked from the nav.
+
+## Publishing
+
+Every push to `main` builds the site and publishes it through GitHub Actions (`.github/workflows/deploy.yml`). Pages must be set to **Settings → Pages → Source: GitHub Actions**.
+
+To check a production build before pushing:
+
+```bash
+npm run build
+npm run preview
+```
+
+The older plain-HTML version of the site is kept on the `redesign` branch.

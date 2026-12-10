@@ -1,0 +1,109 @@
+export default function Projects({ v }) {
+  const { side } = v;
+  return (
+    <section className="plist" style={{ paddingBottom: '90px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      {side.map((s, sIndex) => (
+        <div
+          key={sIndex}
+          className={`prow ${s.cls}`}
+          role={s.role}
+          tabIndex={s.tab}
+          onClick={s.open}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '400px minmax(0, 1fr)',
+            gap: '44px',
+            alignItems: 'center',
+            padding: '18px',
+            margin: '0 -18px',
+            borderRadius: '22px',
+          }}
+        >
+          <div
+            className="pthumb"
+            style={{
+              position: 'relative',
+              aspectRatio: '16 / 9',
+              borderRadius: '14px',
+              overflow: 'hidden',
+              background: s.tint,
+              boxShadow: 'inset 0 0 0 1px rgba(60,45,20,.06), 0 1px 2px rgba(60,45,20,.05)',
+            }}
+          >
+            {s.noImg && (
+              <span
+                className="serif"
+                style={{
+                  position: 'absolute',
+                  left: '22px',
+                  bottom: '16px',
+                  right: '22px',
+                  fontSize: '26px',
+                  lineHeight: '1.1',
+                  letterSpacing: '-0.01em',
+                  color: s.ink,
+                  fontStyle: 'italic',
+                }}
+              >
+                {s.name}
+              </span>
+            )}{' '}
+            {s.hasImg && (
+              <img
+                loading="lazy"
+                decoding="async"
+                src={s.img}
+                alt=""
+                style={{ position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            )}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: '0', paddingRight: '12px' }}>
+            <span
+              className="serif"
+              style={{ fontSize: '32px', lineHeight: '1.12', letterSpacing: '-0.02em', color: '#1C1C21' }}
+            >
+              {s.name}
+            </span>{' '}
+            <span
+              style={{
+                fontFamily: 'Figtree, Inter, sans-serif',
+                fontSize: '16px',
+                lineHeight: '1.5',
+                color: '#686A71',
+                maxWidth: '460px',
+              }}
+            >
+              {s.desc}
+            </span>{' '}
+            {s.hasTags && (
+              <span
+                style={{
+                  fontFamily: 'Figtree, Inter, sans-serif',
+                  fontSize: '13px',
+                  color: '#75757F',
+                  letterSpacing: '.01em',
+                }}
+              >
+                {s.tagLine}
+              </span>
+            )}{' '}
+            {s.hasCs && (
+              <span
+                className="cslink"
+                style={{
+                  marginTop: '8px',
+                  fontFamily: 'Figtree, Inter, sans-serif',
+                  fontSize: '14px',
+                  color: '#55575E',
+                }}
+              >
+                Read the case study <span className="arr">→</span>
+              </span>
+            )}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
