@@ -42,6 +42,8 @@ export const work = [
     role: 'AI Product Manager Intern',
     title: 'Flagging risk across 60K+ company feeds',
     img: '/media/844e781c568a.webp',
+    vid: '/media/handshakes.mp4',
+    poster: '/media/handshakes-poster.webp',
     tint: '#E6ECFA',
   },
 ];
