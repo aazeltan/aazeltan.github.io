@@ -236,14 +236,14 @@ export default function SteerabilityCaseStudy({ v }) {
             marginTop: '48px',
             borderRadius: '20px',
             background: '#F2DCD2',
-            padding: '48px 64px 0',
+            padding: '48px 64px',
             overflow: 'hidden',
             boxShadow: '0 30px 60px -30px rgba(40,30,20,.35)',
           }}
         >
           <div
             style={{
-              borderRadius: '12px 12px 0 0',
+              borderRadius: '12px',
               overflow: 'hidden',
               background: '#fff',
               boxShadow: '0 20px 50px -20px rgba(90,50,30,.45)',
@@ -276,13 +276,7 @@ export default function SteerabilityCaseStudy({ v }) {
             <img
               src="/media/steerability-site.webp"
               alt="The Steerability Challenge competition website"
-              style={{
-                display: 'block',
-                width: '100%',
-                aspectRatio: '16 / 9',
-                objectFit: 'cover',
-                objectPosition: 'top',
-              }}
+              style={{ display: 'block', width: '100%', height: 'auto' }}
             />
           </div>
         </div>
