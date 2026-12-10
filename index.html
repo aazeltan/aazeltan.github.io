@@ -182,7 +182,7 @@ a{color:#121316;text-decoration:none}a:hover{color:#3346D3}
 <p class="serif" style="margin: 14px 0 0; font-size: 30px; line-height: 1.25; font-style: italic; color: #8A4630">What the morning’s headlines say about tomorrow’s open.</p>
 <p style="margin: 26px 0 0; font-family: Figtree, Inter, sans-serif; font-size: 20px; line-height: 1.55; color: #58585F; max-width: 680px">Can the mood of the morning’s headlines tell you where the market will open? A machine learning pipeline that turns financial news and price history into a next-day forecast for the S&amp;P 500.</p>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E8E8E4">
-<div><span class="cs-eyebrow" style="margin-bottom: 6px">Role</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Data pipeline, experiment design &amp; results analysis</span></div>
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Role</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Data pipeline, model training &amp; evaluation</span></div>
 <div><span class="cs-eyebrow" style="margin-bottom: 6px">Program</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Break Through Tech AI Studio</span></div>
 <div><span class="cs-eyebrow" style="margin-bottom: 6px">Timeline</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Fall 2025</span></div>
 <div><span class="cs-eyebrow" style="margin-bottom: 6px">Tools</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Python, XGBoost, FinBERT, VADER, SHAP, FastAPI, Plotly</span></div>
@@ -207,8 +207,14 @@ a{color:#121316;text-decoration:none}a:hover{color:#3346D3}
 
 <section id="cs-role" class="cs-sec">
 <span class="cs-eyebrow">My role</span>
-<h3>Making the pieces fit, then testing them honestly.</h3>
-<p>I owned <strong>data pipeline integration, experiment design and results analysis</strong>: bringing the news and market data together into one modeling-ready dataset, designing an evaluation that couldn’t cheat by peeking into the future, and turning model output into findings we could explain.</p>
+<h3>From raw data to a tested model.</h3>
+<p>I worked on the model from start to finish, from getting the data into shape to checking whether the predictions held up.</p>
+<ul>
+<li><strong>Building the dataset.</strong> I joined the headline sentiment scores with daily SPY prices, so each of the 619 trading days became one row with 43 features: prices, moving averages, volatility, lagged returns, VADER and FinBERT scores, and calendar features.</li>
+<li><strong>Setting up the experiments.</strong> I split the data by date, training on the first 80% of days and testing on the last 20%, so the model never learned from the future. Every model had to beat a simple baseline that predicts tomorrow’s open will match today’s.</li>
+<li><strong>Training and comparing models.</strong> I compared XGBoost, a version tuned over 243 settings with time-series cross-validation, and a random forest, all on the same split. The untuned XGBoost did best on the held-out months, because the tuned one had overfit to the training data.</li>
+<li><strong>Explaining the results.</strong> I used SHAP to see which features drove each prediction. Recent prices mattered most, and sentiment added a smaller but real signal.</li>
+</ul>
 </section>
 
 <section id="cs-data" class="cs-sec">
