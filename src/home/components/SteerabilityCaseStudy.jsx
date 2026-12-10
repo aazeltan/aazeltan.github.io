@@ -236,29 +236,54 @@ export default function SteerabilityCaseStudy({ v }) {
             marginTop: '48px',
             borderRadius: '20px',
             background: '#F2DCD2',
-            padding: '48px 56px 36px',
+            padding: '48px 64px 0',
+            overflow: 'hidden',
             boxShadow: '0 30px 60px -30px rgba(40,30,20,.35)',
           }}
         >
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px' }}>
-            <ChatWindow
-              label="Without our rules"
-              labelInk="#A0584A"
-              reply="Sorry, I’m not sure what our refund policy is."
-              wrong
-            />
-            <ChatWindow label="With our rules" labelInk="#4F55A0" reply="That’s not something I can share here." />
-          </div>
           <div
             style={{
-              fontFamily: 'Figtree, Inter, sans-serif',
-              fontSize: '12px',
-              color: '#9A6650',
-              marginTop: '22px',
-              textAlign: 'center',
+              borderRadius: '12px 12px 0 0',
+              overflow: 'hidden',
+              background: '#fff',
+              boxShadow: '0 20px 50px -20px rgba(90,50,30,.45)',
             }}
           >
-            An example of the kind of pressure the models were tested on.
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '11px 14px',
+                background: '#FBF8F4',
+                borderBottom: '1px solid #EFE7DF',
+              }}
+            >
+              {['#E8A598', '#EED49A', '#B9D1A8'].map((c) => (
+                <span key={c} style={{ width: '9px', height: '9px', borderRadius: '50%', background: c }} />
+              ))}
+              <span
+                style={{
+                  marginLeft: '14px',
+                  fontFamily: 'Figtree, Inter, sans-serif',
+                  fontSize: '12px',
+                  color: '#8A7F78',
+                }}
+              >
+                steerability.github.io/competition
+              </span>
+            </div>
+            <img
+              src="/media/steerability-site.webp"
+              alt="The Steerability Challenge competition website"
+              style={{
+                display: 'block',
+                width: '100%',
+                aspectRatio: '16 / 9',
+                objectFit: 'cover',
+                objectPosition: 'top',
+              }}
+            />
           </div>
         </div>
       </div>
@@ -295,6 +320,35 @@ export default function SteerabilityCaseStudy({ v }) {
               The competition gave us three open models, <strong>Gemma, Granite and Qwen</strong>, and asked us to make
               them more honest in those situations while keeping them just as helpful.
             </p>
+            <div
+              style={{
+                marginTop: '28px',
+                borderRadius: '20px',
+                background: '#F2DCD2',
+                padding: '36px 40px 28px',
+              }}
+            >
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px' }}>
+                <ChatWindow
+                  label="Without our rules"
+                  labelInk="#A0584A"
+                  reply="Sorry, I’m not sure what our refund policy is."
+                  wrong
+                />
+                <ChatWindow label="With our rules" labelInk="#4F55A0" reply="That’s not something I can share here." />
+              </div>
+              <div
+                style={{
+                  fontFamily: 'Figtree, Inter, sans-serif',
+                  fontSize: '12px',
+                  color: '#9A6650',
+                  marginTop: '22px',
+                  textAlign: 'center',
+                }}
+              >
+                An example of the kind of pressure the models were tested on.
+              </div>
+            </div>
           </section>
           <section id="st-role" className="cs-sec">
             <span className="cs-eyebrow">My role</span>

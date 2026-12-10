@@ -15,6 +15,7 @@ export const projects = [
     desc: 'Making open AI models more honest under pressure, for a NeurIPS 2026 competition.',
     tint: '#F2DCD2',
     ink: '#8A4630',
+    img: '/media/steerability-thumb.webp',
     cs: 'st',
   },
   {
