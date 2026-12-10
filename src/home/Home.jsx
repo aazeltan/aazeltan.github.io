@@ -7,6 +7,7 @@ import Projects from './components/Projects.jsx';
 import Door from './components/Door.jsx';
 import MarketMoodCaseStudy from './components/MarketMoodCaseStudy.jsx';
 import ExponentCaseStudy from './components/ExponentCaseStudy.jsx';
+import MetaInternCaseStudy from './components/MetaInternCaseStudy.jsx';
 import SteerabilityCaseStudy from './components/SteerabilityCaseStudy.jsx';
 import Footer from './components/Footer.jsx';
 import './home.css';
@@ -683,6 +684,18 @@ export default class Home extends Component {
       ['SQL course', 'ex-sql'],
       ['What I learned', 'ex-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
+    const miOpen = st.cs === 'mi';
+    const miToc = [
+      ['Overview', 'mi-overview'],
+      ['My role', 'mi-role'],
+      ['Working with others', 'mi-xfn'],
+      ['Creative and age', 'mi-creative'],
+      ['The chat funnel', 'mi-funnel'],
+      ['WhatsApp', 'mi-whatsapp'],
+      ['Recommendations', 'mi-recs'],
+      ['Stretch work', 'mi-stretch'],
+      ['Takeaways', 'mi-learn'],
+    ].map(([l, id]) => ({ l, go: jump(id) }));
     const stOpen = st.cs === 'st';
     const stToc = [
       ['Overview', 'st-overview'],
@@ -695,6 +708,8 @@ export default class Home extends Component {
       ['Takeaways', 'st-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
     return {
+      miOpen,
+      miToc,
       stOpen,
       stToc,
       exOpen,
@@ -816,6 +831,7 @@ export default class Home extends Component {
         </div>
         <Door v={v} />
         <MarketMoodCaseStudy v={v} /> <ExponentCaseStudy v={v} /> <SteerabilityCaseStudy v={v} />{' '}
+        <MetaInternCaseStudy v={v} />{' '}
         <a
           data-enter="1"
           href="/playground.html"

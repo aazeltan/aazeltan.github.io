@@ -30,6 +30,7 @@ export const work = [
     company: 'Meta',
     year: '2025',
     role: 'Data Science Intern, Business Messaging',
+    cs: 'mi',
     title: 'Closing the gap for Click-to-Messenger ads on Reels',
     img: '/media/2ffdc66a9939.webp',
     vid: '/media/5b2d5cea57db.mp4',
