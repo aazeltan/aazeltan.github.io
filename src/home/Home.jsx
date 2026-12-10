@@ -49,27 +49,30 @@ export default class Home extends Component {
     // coming back out of the playground: step out of the door instead of walking in from the edge
     this.dw = setInterval(() => this.checkDoor(), 400);
     if (!this.checkDoor()) this.wt = setTimeout(() => this.arrive(), 700);
-    // work videos play only while the whole card is on screen, and pause as soon as any of it leaves
-    if (typeof IntersectionObserver !== 'undefined') {
-      const seen = new WeakSet();
-      this.io = {
-        observe: (v) => {
-          v.muted = true;
-          const p = v.play();
-          p && p.catch(() => {});
-        },
-        disconnect: () => {},
-      };
-      const scan = () =>
-        document.querySelectorAll('[data-home] video').forEach((v) => {
-          if (!seen.has(v)) {
-            seen.add(v);
-            this.io.observe(v);
-          }
-        });
-      scan();
-      this.vscan = setInterval(scan, 1000);
-    }
+    // work videos loop forever: some browsers (Safari, Low Power Mode) stop muted
+    // videos at the end or when the tab is hidden, so restart any that stop
+    const seen = new WeakSet();
+    const play = (v) => {
+      v.muted = true;
+      const p = v.play();
+      p && p.catch(() => {});
+    };
+    const scan = () =>
+      document.querySelectorAll('[data-home] video').forEach((v) => {
+        if (!seen.has(v)) {
+          seen.add(v);
+          v.loop = true;
+          v.addEventListener('ended', () => {
+            v.currentTime = 0;
+            play(v);
+          });
+        }
+        if (v.paused && document.visibilityState === 'visible') play(v);
+      });
+    scan();
+    this.vscan = setInterval(scan, 1000);
+    this.onVis = () => document.visibilityState === 'visible' && scan();
+    document.addEventListener('visibilitychange', this.onVis);
   }
   checkDoor() {
     let t = 0;
@@ -113,7 +116,7 @@ export default class Home extends Component {
     this.tt.push(setTimeout(() => this.setState({ dOpen: false }), 2300));
   }
   componentWillUnmount() {
-    if (this.io) this.io.disconnect();
+    document.removeEventListener('visibilitychange', this.onVis);
     clearInterval(this.vscan);
     clearInterval(this.wi);
     clearInterval(this.dw);
