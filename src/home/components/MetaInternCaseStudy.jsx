@@ -62,6 +62,56 @@ const recs = [
   ],
 ];
 
+const mono = {
+  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+  fontSize: '13px',
+  lineHeight: '1.65',
+};
+const formula = {
+  ...mono,
+  fontSize: '14px',
+  padding: '14px 18px',
+  borderRadius: '12px',
+  background: '#EEF3FB',
+  color: '#1F3F78',
+  margin: '14px 0 18px',
+  overflowX: 'auto',
+};
+
+const pipeline = [
+  ['Ad and messaging logs', 'Impressions, clicks and message events'],
+  ['Cohort tables', 'One row per ad, per placement, per market'],
+  ['Controls', 'Creative, age, advertiser, integrity'],
+  ['Funnel rates', 'Stage by stage, Reels vs Feed'],
+  ['Sizing model', 'Rates carried through to revenue'],
+];
+
+const controls = [
+  ['Creative quality', 'Kept only sound-on, 9:16 ads, so both placements were compared on the same kind of video.'],
+  ['Audience age', 'Split every comparison into age buckets, since the two ad types reached different ages.'],
+  ['Advertiser quality', 'Removed low-quality advertisers to check the gap wasn’t a few bad accounts.'],
+  ['User integrity', 'Excluded users flagged for spam or blocking, and checked how much that changed.'],
+];
+
+const sql = `-- simplified sketch: stage-by-stage rates by placement and age
+WITH convos AS (
+  SELECT ad_id, placement, age_bucket, user_id,
+         MAX(first_user_msg)  AS m1,
+         MAX(business_reply)  AS r1,
+         MAX(second_user_msg) AS m2,
+         MAX(deep_convo)      AS deep   -- 3 back-and-forth exchanges
+  FROM ctm_clicks
+  WHERE sound_on AND aspect_ratio = '9:16'
+  GROUP BY 1, 2, 3, 4
+)
+SELECT placement, age_bucket,
+       AVG(m1)                               AS first_msg_rate,
+       SUM(r1) / NULLIF(SUM(m1), 0)          AS reply_rate,
+       SUM(m2) / NULLIF(SUM(r1), 0)          AS second_msg_rate,
+       SUM(deep) / NULLIF(SUM(m2), 0)        AS deep_rate
+FROM convos
+GROUP BY 1, 2;`;
+
 export default function MetaInternCaseStudy({ v }) {
   const { csClose, miOpen, miToc } = v;
   if (!miOpen) return null;
@@ -234,6 +284,68 @@ export default function MetaInternCaseStudy({ v }) {
               ))}
             </div>
           </section>
+          <section id="mi-method" className="cs-sec">
+            <span className="cs-eyebrow">Method</span>
+            <h3>How I measured the gap.</h3>
+            <p>
+              Reels and Feed have different baseline rates for every kind of ad, so comparing raw rates would have been
+              misleading. I measured each product as a ratio of its Reels rate to its Feed rate, then compared that
+              ratio with the same ratio for website ads, which served as the benchmark.
+            </p>
+            <div style={formula}>
+              placement ratio = rate<sub>Reels</sub> / rate<sub>Feed</sub>
+              <br />
+              gap = ratio<sub>website ads</sub> − ratio<sub>messaging ads</sub>
+            </div>
+            <p>
+              I built the pipeline in SQL so each new market or product was a parameter change, not a rewrite. Every
+              analysis ran on the same cohort tables.
+            </p>
+            <div style={{ display: 'flex', alignItems: 'stretch', gap: '6px', margin: '22px 0' }}>
+              {pipeline.map(([h, b], i) => (
+                <div key={h} style={{ display: 'flex', alignItems: 'center', gap: '6px', flex: '1', minWidth: '0' }}>
+                  <div style={{ ...step, padding: '14px', flex: '1', height: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ ...stepTitle, fontSize: '14px', marginTop: '0' }}>{h}</div>
+                    <div style={{ ...stepBody, fontSize: '12.5px' }}>{b}</div>
+                  </div>
+                  {i < pipeline.length - 1 && <span style={{ color: '#A9AEDD', fontSize: '16px' }}>→</span>}
+                </div>
+              ))}
+            </div>
+            <p>
+              To find out what explained the gap, I added controls one layer at a time and re-measured after each, so I
+              could see how much each one closed on its own.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '22px 0' }}>
+              {controls.map(([h, b], i) => (
+                <div key={h} style={step}>
+                  <span style={num}>{String(i + 1).padStart(2, '0')}</span>
+                  <div style={stepTitle}>{h}</div>
+                  <div style={stepBody}>{b}</div>
+                </div>
+              ))}
+            </div>
+            <p>
+              For the funnel, I measured each step as a conditional rate: of the people who reached one step, how many
+              reached the next. That shows exactly where people drop out instead of one overall number.
+            </p>
+            <pre
+              style={{
+                ...mono,
+                margin: '18px 0 0',
+                padding: '20px 22px',
+                borderRadius: '14px',
+                background: '#1E1F26',
+                color: '#D8DAE5',
+                overflowX: 'auto',
+              }}
+            >
+              {sql}
+            </pre>
+            <p style={{ fontSize: '14px', color: '#75757F', marginTop: '10px' }}>
+              A simplified version with made-up table names. The real queries ran on Meta’s internal data.
+            </p>
+          </section>
           <section id="mi-creative" className="cs-sec">
             <span className="cs-eyebrow">Milestone 1</span>
             <h3>Creative and audience explained the click gap.</h3>
@@ -302,7 +414,11 @@ export default function MetaInternCaseStudy({ v }) {
               Here people dropped off before the first message as well as after it, so there were two places to fix
               instead of one.
             </p>
-            <p>I also checked two ideas by reviewing samples of real ads:</p>
+            <p>
+              I also checked two ideas by hand-labelling samples of real ads. For the second, I took sound-on, 9:16 ads,
+              split them by performance, sampled from the top and bottom groups in each market, and tagged what each ad
+              showed.
+            </p>
             <ul>
               <li>
                 <strong>Copyright wasn’t why boosted ads were muted.</strong> Every original post I checked was already
@@ -321,6 +437,16 @@ export default function MetaInternCaseStudy({ v }) {
               I sized each recommendation in topline revenue. To keep the estimates conservative I assumed only half of
               each gap could be closed, and I started the Messenger model after the first message, since conversation
               starters already help there.
+            </p>
+            <div style={formula}>
+              Δrate<sub>k</sub> = 0.5 × (rate<sub>Feed, k</sub> − rate<sub>Reels, k</sub>)
+              <br />
+              extra deep conversations = clicks × Π (rate<sub>Reels, k</sub> + Δrate<sub>k</sub>) − baseline
+            </div>
+            <p>
+              I applied the improved rate at each step, carried it through the rest of the funnel to get extra deep
+              conversations, and turned that into revenue. I ran the same model for muted ads, using the difference
+              between sound-on and sound-off ads instead.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', margin: '22px 0' }}>
               {recs.map(([h, b], i) => (

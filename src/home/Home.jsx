@@ -689,6 +689,7 @@ export default class Home extends Component {
       ['Overview', 'mi-overview'],
       ['My role', 'mi-role'],
       ['Working with others', 'mi-xfn'],
+      ['Method', 'mi-method'],
       ['Creative and age', 'mi-creative'],
       ['The chat funnel', 'mi-funnel'],
       ['WhatsApp', 'mi-whatsapp'],
