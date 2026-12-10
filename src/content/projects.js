@@ -2,7 +2,7 @@
 export const projects = [
   {
     name: 'Financial Prediction from Market Mood',
-    tags: [{ t: 'Python' }, { t: 'NLP' }, { t: 'XGBoost' }, { t: 'FastAPI' }],
+    tags: ['Python', 'XGBoost', 'FinBERT', 'VADER', 'SHAP', 'FastAPI', 'Plotly'].map((t) => ({ t })),
     desc: 'Predicting the S&P 500’s next-day open from the mood of 53,000+ financial news headlines.',
     tint: '#2C2D31',
     ink: '#FFFFFF',
@@ -11,7 +11,9 @@ export const projects = [
   },
   {
     name: 'Steerability Challenge',
-    tags: [{ t: 'LLM evaluation' }, { t: 'Prompting' }, { t: 'Google AI Studio' }],
+    tags: ['Claude Code', 'Google AI Studio', 'Gemma 4 31B', 'LLM evaluation', 'Prompt engineering'].map((t) => ({
+      t,
+    })),
     desc: 'Making open AI models more honest under pressure, for a NeurIPS 2026 competition.',
     tint: '#F2DCD2',
     ink: '#8A4630',

@@ -77,15 +77,12 @@ export default function Projects({ v }) {
               {s.desc}
             </span>{' '}
             {s.hasTags && (
-              <span
-                style={{
-                  fontFamily: 'Figtree, Inter, sans-serif',
-                  fontSize: '13px',
-                  color: '#75757F',
-                  letterSpacing: '.01em',
-                }}
-              >
-                {s.tagLine}
+              <span style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '2px', maxWidth: '480px' }}>
+                {s.tags.map((g) => (
+                  <span key={g.t} className="tool-chip">
+                    {g.t}
+                  </span>
+                ))}
               </span>
             )}{' '}
             {s.hasCs && (
