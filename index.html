@@ -1,1 +1,633 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="stylesheet" href="https://js.arcgis.com/4.12/esri/themes/light/main.css"/><link rel="stylesheet" href="https://js.arcgis.com/4.12/esri/themes/light/main.css"/><script src="https://js.arcgis.com/4.12/" crossorigin="anonymous"></script><script type="text/javascript">!function(n){if("/"===n.search[1]){var a=n.search.slice(1).split("&").map((function(n){return n.replace(/~and~/g,"&")})).join("?");window.history.replaceState(null,null,n.pathname.slice(0,-1)+a+n.hash)}}(window.location)</script><link rel="apple-touch-icon" href="/logo192.png"/><link rel="manifest" href="/manifest.json"/><title>Aazel Tan</title><script defer="defer" src="/static/js/main.7fe73313.js"></script><link href="/static/css/main.af171cea.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aazel Tan</title>
+<link rel="icon" href="favicon.ico">
+
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl">
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Silkscreen&family=Figtree:wght@400;500&family=Gaegu:wght@400;700&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4F1}
+*{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'%3E%3Ccircle cx='8.5' cy='8.5' r='7.60' fill='%23EEEEEE' fill-opacity='0.5' stroke='%23D6D6DE' stroke-width='1.2'/%3E%3C/svg%3E") 8 8,auto !important}a,a *,button,button *,label,.tile,.tile *,.door,.door *,.obj,.obj *,[role=button],[style*="cursor: pointer"],[style*="cursor: pointer"] *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Ccircle cx='11.0' cy='11.0' r='10.05' fill='%23F5F5F7' fill-opacity='0.65' stroke='%23CDCDD8' stroke-width='1.3'/%3E%3C/svg%3E") 11 11,pointer !important}input,textarea,[contenteditable]{cursor:text !important}@media (hover:none) and (pointer:coarse){*{cursor:auto !important}}
+.blob{position:absolute;border-radius:50%;will-change:transform,opacity}
+.blob.b1{width:680px;height:680px;left:56%;top:-140px;background:radial-gradient(circle,rgba(232,164,140,0.36),rgba(232,164,140,0) 66%);animation:drift1 26s ease-in-out infinite alternate}
+.blob.b2{width:580px;height:580px;left:72%;top:240px;background:radial-gradient(circle,rgba(176,168,220,0.32),rgba(176,168,220,0) 66%);animation:drift2 32s ease-in-out infinite alternate}
+.blob.b3{width:540px;height:540px;left:36%;top:-80px;background:radial-gradient(circle,rgba(226,160,184,0.26),rgba(226,160,184,0) 66%);animation:drift3 29s ease-in-out infinite alternate}
+.blob.b6{width:600px;height:600px;left:66%;top:820px;background:radial-gradient(circle,rgba(176,168,220,0.24),rgba(176,168,220,0) 66%);animation:drift3 34s ease-in-out infinite alternate-reverse}
+.blob.b7{width:560px;height:560px;left:-8%;top:1180px;background:radial-gradient(circle,rgba(232,164,140,0.22),rgba(232,164,140,0) 66%);animation:drift1 30s ease-in-out infinite alternate}
+.blob.b8{width:520px;height:520px;left:48%;top:1560px;background:radial-gradient(circle,rgba(226,160,184,0.2),rgba(226,160,184,0) 66%);animation:drift2 36s ease-in-out infinite alternate-reverse}
+.blob.b4{width:640px;height:640px;left:-12%;top:1900px;background:radial-gradient(circle,rgba(176,168,220,0.24),rgba(176,168,220,0) 66%);animation:drift2 33s ease-in-out infinite alternate-reverse}
+.blob.b5{width:580px;height:580px;left:60%;top:2350px;background:radial-gradient(circle,rgba(232,164,140,0.22),rgba(232,164,140,0) 66%);animation:drift1 28s ease-in-out infinite alternate-reverse}
+.blob.b9{width:520px;height:520px;left:8%;top:2650px;background:radial-gradient(circle,rgba(226,160,184,0.2),rgba(226,160,184,0) 66%);animation:drift3 31s ease-in-out infinite alternate}
+@keyframes drift1{0%{transform:translate(0,0) scale(1);opacity:.85}33%{transform:translate(-160px,110px) scale(1.14);opacity:1}66%{transform:translate(70px,220px) scale(.9);opacity:.75}100%{transform:translate(-110px,40px) scale(1.06);opacity:1}}
+@keyframes drift2{0%{transform:translate(0,0) scale(1);opacity:1}33%{transform:translate(130px,-130px) scale(.88);opacity:.75}66%{transform:translate(-180px,-30px) scale(1.12);opacity:1}100%{transform:translate(60px,100px) scale(.96);opacity:.85}}
+@keyframes drift3{0%{transform:translate(0,0) scale(1);opacity:.8}50%{transform:translate(200px,170px) scale(1.16);opacity:1}100%{transform:translate(-80px,90px) scale(.92);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+.grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .29 0 0 0 0 .28 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;opacity:.22}
+a{color:#121316;text-decoration:none}a:hover{color:#3346D3}
+.script{font-family:'Homemade Apple',cursive}
+.mono{font-family:Gaegu,cursive;font-size:18px;letter-spacing:.01em}
+.sf{display:inline-flex;align-items:center;gap:7px;cursor:default}
+.sf .gg{position:relative;display:inline-block;width:48px;height:20px;transform:translateY(-2px)}
+.sf .fog{position:absolute;top:-4px;left:-16px;width:36px;height:18px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,.6) 45%,rgba(255,255,255,0) 72%);filter:blur(1px);animation:fog 7s ease-in-out infinite;pointer-events:none}
+.sf:hover .fog{animation-duration:2.4s}
+@keyframes fog{0%{transform:translateX(0);opacity:0}20%{opacity:.95}55%{transform:translateX(34px);opacity:.85}80%{opacity:0}100%{transform:translateX(46px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sf .fog{animation:none;opacity:0}}
+.soc{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(60,45,20,.12);color:#55575E;transition:transform .25s,color .25s,background .25s}
+.soc:hover{transform:translateY(-3px);color:#3346D3;background:#fff}
+.resume{display:inline-flex;align-items:center;gap:6px;padding:5px 18px 6px;border-radius:999px;box-shadow:inset 0 0 0 1px #121316;font-size:19px;transition:background .25s,color .25s}
+.resume:hover{background:#121316;color:#F6F4F1}
+.made .mug,.made .spark{display:inline-flex;cursor:default}
+.made .steam{animation:steam 2.6s ease-in-out infinite}
+.made .steam.s2{animation-delay:1.3s}
+.made .mug:hover .steam{animation-duration:1.2s}
+@keyframes steam{0%{transform:translateY(1px);opacity:0}35%{opacity:.9}100%{transform:translateY(-2px);opacity:0}}
+.made .spark svg{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.made .spark:hover svg{transform:rotate(120deg)}
+@media (prefers-reduced-motion:reduce){.made .steam{animation:none}}
+.serif{font-family:Newsreader,serif;font-weight:400}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8B8D93}
+.tile .card{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.tile:hover .card{transform:translateY(-4px)}
+.tile:hover .t{color:#3346D3}
+.navlogo img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.navlogo:hover img{transform:translateY(-2px) rotate(-3deg)}
+.prow{transition:background-color .3s ease,box-shadow .3s ease}.prow.cs:hover{background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(60,45,20,.04)}.prow .cslink{transition:color .2s}.prow.cs:hover .cslink{color:#3346D3}.prow.static{cursor:auto}.cs-wrap{position:fixed;inset:0;z-index:60;overflow-y:auto;background:#F6F4F1;animation:csin .45s cubic-bezier(.2,.8,.2,1) both}@keyframes csin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.cs-body p{margin:0 0 16px;font-family:Figtree,Inter,sans-serif;font-size:17px;line-height:1.7;color:#4A4A52}.cs-body h3{font-family:Newsreader,serif;font-weight:400;font-size:34px;line-height:1.15;letter-spacing:-.02em;color:#1C1C21;margin:0 0 18px}.cs-body ul{margin:0 0 16px;padding-left:20px;font-family:Figtree,Inter,sans-serif;font-size:17px;line-height:1.7;color:#4A4A52}.cs-body li{margin-bottom:6px}.cs-body strong{color:#26262B;font-weight:500}.cs-sec{padding:56px 0;border-top:1px solid #E8E8E4;scroll-margin-top:90px}.cs-eyebrow{font-family:Figtree,Inter,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A1A1AA;margin-bottom:12px;display:block}.toc-i{display:block;padding:6px 0;font-family:Figtree,Inter,sans-serif;font-size:14px;color:#A1A1AA;background:none;border:none;text-align:left;transition:color .2s}.toc-i:hover{color:#26262B}.sl-btn{width:44px;height:44px;border-radius:999px;border:1px solid #E4DED8;background:#fff;color:#26262B;font-size:18px;display:grid;place-items:center;transition:background .2s,border-color .2s}.sl-btn:hover{border-color:#26262B}.sl-th{flex:none;width:112px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:none;transition:opacity .2s,border-color .2s}.sl-th img{width:100%;height:100%;object-fit:cover;display:block}.gh-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:#1C1C21;color:#fff;text-decoration:none;font-family:Figtree,Inter,sans-serif;font-size:15px;transition:transform .2s,background .2s}.gh-btn:hover{background:#3346D3}.back-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #E4DED8;background:rgba(255,255,255,.7);font-family:Figtree,Inter,sans-serif;font-size:14px;color:#26262B;transition:border-color .2s}.back-btn:hover{border-color:#26262B}.tb{position:relative;white-space:nowrap}.tb-clock{position:absolute;right:-44px;top:-22px;width:36px;height:36px;overflow:visible;transition:transform .45s cubic-bezier(.3,1.6,.5,1);animation:tbrock 1s infinite}.tb:hover .tb-clock{transform:scale(1.18);animation:tbring .5s infinite}.tb-m,.tb-h{transform-origin:12px 13px}.tb-m{animation:tbtick 12s steps(12) infinite}.tb-h{animation:tbtick 144s steps(12) infinite}.tb:hover .tb-m{animation:tbback .9s linear infinite}.tb:hover .tb-h{animation:tbback 10.8s linear infinite}@keyframes tbtick{to{transform:rotate(360deg)}}@keyframes tbback{to{transform:rotate(-360deg)}}@keyframes tbrock{0%,44%{rotate:6deg}50%,94%{rotate:18deg}100%{rotate:6deg}}@keyframes tbring{0%,100%{rotate:-6deg}25%{rotate:8deg}50%{rotate:-10deg}75%{rotate:6deg}}@media (prefers-reduced-motion:reduce){.tb-clock,.tb:hover .tb-clock,.tb-m,.tb-h,.tb:hover .tb-m,.tb:hover .tb-h{animation:none}.tb-clock{rotate:12deg}}
+.tile .card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.tile:hover .card{box-shadow:inset 0 0 0 1px rgba(60,45,20,.06),0 18px 40px -18px rgba(60,45,20,.35) !important}
+.below{position:absolute;left:12px;right:12px;top:100%;margin-top:12px;font-family:Figtree,Inter,sans-serif;font-size:16px;line-height:1.4;color:#A1A1AA;letter-spacing:.003em;display:flex;flex-direction:column;gap:1px;opacity:0;transform:translateY(-8px);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.below .bt{text-wrap:pretty}.below .br{font-size:14px;color:#BDBDC3}
+.tile:hover .below,.tile:focus-visible .below{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.below{transition:opacity .2s}}
+.row:hover .t{color:#3346D3}
+@keyframes doorGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes hopA{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+@keyframes hopB{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+@keyframes swingA{0%{opacity:1}100%{opacity:0}}
+@keyframes swingB{0%{opacity:1}100%{opacity:0}}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+.door .halo{animation:doorGlow 2.6s ease-in-out infinite}
+.door .note{color:#8B8D93;transition:color .25s}
+.door:hover .note{color:#3346D3}
+.door:hover .halo{animation-duration:1.2s}
+@media (prefers-reduced-motion:reduce){.door .halo{animation:none}}
+</style>
+</helmet>
+<div data-home="1" style="position: relative; font-family: Inter, system-ui, sans-serif; color: #121316; background: #F6F4F1; min-height: 2780px; isolation: isolate">
+<div aria-hidden="true" class="grain" style="position: absolute; inset: 0; z-index: -1; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b6"></div><div class="blob b7"></div><div class="blob b8"></div><div class="blob b4"></div><div class="blob b5"></div><div class="blob b9"></div></div>
+
+<div aria-hidden="true" data-sprite="1" style="position: absolute; left: {{avX}}px; top: {{avY}}px; z-index: {{avZ}}; width: 36px; height: 51px; opacity: {{avOp}}; transform: scale({{avS}}); transform-origin: 50% 100%; transition: left {{avDur}}s {{avEase}}, top {{avDur}}s {{avEase}}, opacity .45s, transform .45s; pointer-events: none">
+<div style="position: absolute; left: 0; top: 0; width: 60px; height: 85px; transform-origin: 0 0; scale: .6; animation: {{avHop}} {{avDur}}s ease-in-out">
+<div style="position: absolute; left: 10px; top: 80px; width: 40px; height: 8px; border-radius: 50%; background: rgba(0,0,0,.12)"></div>
+<sc-for list="{{av}}" as="r" hint-placeholder-count="80"><div style="position: absolute; left: {{r.l}}px; top: {{r.t}}px; width: {{r.w}}px; height: {{r.h}}px; background: {{r.c}}"></div></sc-for>
+</div>
+</div>
+<nav style="position: sticky; top: 0; z-index: 5; background: rgba(246,244,241,0.45); backdrop-filter: blur(14px)">
+<div style="max-width: 1040px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; gap: 28px">
+<a href="#" class="navlogo" aria-label="Aazel Tan, home" style="display: block; line-height: 0">
+<img src="assets/06a5b4c60502.png" alt="" width="28" height="29" style="display: block; width: 28px; height: 29px">
+</a>
+<a href="playground.html" onClick="{{navEnter}}" class="script" style="font-size: 14px; margin-left: auto">playground</a>
+<a href="#" class="script" style="font-size: 14px">linkedin</a>
+</div>
+</nav>
+
+<div style="max-width: 1040px; margin: 0 auto; padding: 0 24px">
+
+<section style="padding: 104px 0 100px; max-width: 900px">
+<p class="mono" style="margin: 0 0 14px; font-size: 22px; color: #C4472A; transform: rotate(-2deg); transform-origin: left; display: inline-block">hi, i'm aazel!</p>
+<h1 class="serif" style="margin: 0; max-width: 860px; font-weight: 400; font-size: 42px; line-height: 1.32; letter-spacing: -0.02em; color: #121316">I’m a <span style="background: linear-gradient(transparent 56%, #CDD0F0 56%, #CDD0F0 92%, transparent 92%); padding: 0 3px">data scientist</span> who uses data to shape strategy and optimize products, builds things people <span style="background: linear-gradient(transparent 56%, #F1D2C4 56%, #F1D2C4 92%, transparent 92%); padding: 0 3px">actually want</span>, and automates the tedious workflows so everyone gets <span class="tb">a little time back<svg class="tb-clock" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.2 6.2 A3 3 0 0 1 9 3.6 M18.8 6.2 A3 3 0 0 0 15 3.6" fill="none" stroke="#C4472A" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 20.5 L6.4 22 M16.5 20.5 L17.6 22" stroke="#C4472A" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="13" r="8.2" fill="#FBF1EA" stroke="#C4472A" stroke-width="1.6"/><g stroke="#D9A896" stroke-width="1.2" stroke-linecap="round"><path d="M12 6.4v1.1M12 18.5v1.1M5.4 13h1.1M17.5 13h1.1"/></g><path class="tb-h" d="M12 13 V9.4" stroke="#121316" stroke-width="1.6" stroke-linecap="round"/><path class="tb-m" d="M12 13 V7.6" stroke="#121316" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="13" r="1" fill="#C4472A"/></svg><svg aria-hidden="true" viewBox="0 0 200 10" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: -6px; width: 100%; height: 9px; overflow: visible"><path d="M2 6 Q 14 1 26 6 T 50 6 T 74 6 T 98 6 T 122 6 T 146 6 T 170 6 T 198 5" fill="none" stroke="#C4472A" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>.</h1>
+<p style="margin: 30px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #8B8D93">
+<span class="mono">Currently at</span>
+<img src="assets/1a59b4c32a4f.webp" alt="Meta" style="height: 30px; width: auto; margin: -4px 0">
+<span style="margin: 0 4px; color: #C4C2BD">·</span>
+<span class="mono">Based in</span>
+<span class="sf"><span class="mono" style="color: #C4472A">San Francisco</span><span class="gg"><svg width="48" height="20" viewBox="0 0 24 10" shape-rendering="crispEdges" aria-hidden="true" style="display: block"><rect x="0" y="5" width="1" height="1" fill="#D4532F"/><rect x="0" y="6" width="1" height="1" fill="#A83E22"/><rect x="1" y="4" width="1" height="1" fill="#D4532F"/><rect x="1" y="6" width="1" height="1" fill="#A83E22"/><rect x="1" y="9" width="1" height="1" fill="#9EC4DD"/><rect x="2" y="3" width="1" height="1" fill="#D4532F"/><rect x="2" y="6" width="1" height="1" fill="#A83E22"/><rect x="2" y="9" width="1" height="1" fill="#9EC4DD"/><rect x="3" y="2" width="1" height="1" fill="#D4532F"/><rect x="3" y="6" width="1" height="1" fill="#A83E22"/><rect x="4" y="1" width="1" height="1" fill="#D4532F"/><rect x="4" y="6" width="1" height="1" fill="#A83E22"/><rect x="5" y="0" width="1" height="1" fill="#D4532F"/><rect x="5" y="1" width="1" height="1" fill="#D4532F"/><rect x="5" y="2" width="1" height="1" fill="#D4532F"/><rect x="5" y="3" width="1" height="1" fill="#D4532F"/><rect x="5" y="4" width="1" height="1" fill="#D4532F"/><rect x="5" y="5" width="1" height="1" fill="#D4532F"/><rect x="5" y="6" width="1" height="1" fill="#D4532F"/><rect x="5" y="7" width="1" height="1" fill="#D4532F"/><rect x="5" y="8" width="1" height="1" fill="#D4532F"/><rect x="6" y="1" width="1" height="1" fill="#D4532F"/><rect x="6" y="3" width="1" height="1" fill="#D4532F"/><rect x="6" y="6" width="1" height="1" fill="#A83E22"/><rect x="7" y="0" width="1" height="1" fill="#D4532F"/><rect x="7" y="1" width="1" height="1" fill="#D4532F"/><rect x="7" y="2" width="1" height="1" fill="#D4532F"/><rect x="7" y="3" width="1" height="1" fill="#D4532F"/><rect x="7" y="4" width="1" height="1" fill="#D4532F"/><rect x="7" y="5" width="1" height="1" fill="#D4532F"/><rect x="7" y="6" width="1" height="1" fill="#D4532F"/><rect x="7" y="7" width="1" height="1" fill="#D4532F"/><rect x="7" y="8" width="1" height="1" fill="#D4532F"/><rect x="8" y="1" width="1" height="1" fill="#D4532F"/><rect x="8" y="6" width="1" height="1" fill="#A83E22"/><rect x="9" y="2" width="1" height="1" fill="#D4532F"/><rect x="9" y="3" width="1" height="1" fill="#E39A82"/><rect x="9" y="4" width="1" height="1" fill="#E39A82"/><rect x="9" y="5" width="1" height="1" fill="#E39A82"/><rect x="9" y="6" width="1" height="1" fill="#A83E22"/><rect x="10" y="3" width="1" height="1" fill="#D4532F"/><rect x="10" y="4" width="1" height="1" fill="#E39A82"/><rect x="10" y="5" width="1" height="1" fill="#E39A82"/><rect x="10" y="6" width="1" height="1" fill="#A83E22"/><rect x="10" y="9" width="1" height="1" fill="#9EC4DD"/><rect x="11" y="4" width="1" height="1" fill="#D4532F"/><rect x="11" y="6" width="1" height="1" fill="#A83E22"/><rect x="11" y="9" width="1" height="1" fill="#9EC4DD"/><rect x="12" y="4" width="1" height="1" fill="#D4532F"/><rect x="12" y="6" width="1" height="1" fill="#A83E22"/><rect x="13" y="3" width="1" height="1" fill="#D4532F"/><rect x="13" y="4" width="1" height="1" fill="#E39A82"/><rect x="13" y="5" width="1" height="1" fill="#E39A82"/><rect x="13" y="6" width="1" height="1" fill="#A83E22"/><rect x="13" y="9" width="1" height="1" fill="#9EC4DD"/><rect x="14" y="2" width="1" height="1" fill="#D4532F"/><rect x="14" y="3" width="1" height="1" fill="#E39A82"/><rect x="14" y="4" width="1" height="1" fill="#E39A82"/><rect x="14" y="5" width="1" height="1" fill="#E39A82"/><rect x="14" y="6" width="1" height="1" fill="#A83E22"/><rect x="14" y="9" width="1" height="1" fill="#9EC4DD"/><rect x="15" y="1" width="1" height="1" fill="#D4532F"/><rect x="15" y="6" width="1" height="1" fill="#A83E22"/><rect x="16" y="0" width="1" height="1" fill="#D4532F"/><rect x="16" y="1" width="1" height="1" fill="#D4532F"/><rect x="16" y="2" width="1" height="1" fill="#D4532F"/><rect x="16" y="3" width="1" height="1" fill="#D4532F"/><rect x="16" y="4" width="1" height="1" fill="#D4532F"/><rect x="16" y="5" width="1" height="1" fill="#D4532F"/><rect x="16" y="6" width="1" height="1" fill="#D4532F"/><rect x="16" y="7" width="1" height="1" fill="#D4532F"/><rect x="16" y="8" width="1" height="1" fill="#D4532F"/><rect x="17" y="1" width="1" height="1" fill="#D4532F"/><rect x="17" y="3" width="1" height="1" fill="#D4532F"/><rect x="17" y="6" width="1" height="1" fill="#A83E22"/><rect x="18" y="0" width="1" height="1" fill="#D4532F"/><rect x="18" y="1" width="1" height="1" fill="#D4532F"/><rect x="18" y="2" width="1" height="1" fill="#D4532F"/><rect x="18" y="3" width="1" height="1" fill="#D4532F"/><rect x="18" y="4" width="1" height="1" fill="#D4532F"/><rect x="18" y="5" width="1" height="1" fill="#D4532F"/><rect x="18" y="6" width="1" height="1" fill="#D4532F"/><rect x="18" y="7" width="1" height="1" fill="#D4532F"/><rect x="18" y="8" width="1" height="1" fill="#D4532F"/><rect x="19" y="1" width="1" height="1" fill="#D4532F"/><rect x="19" y="6" width="1" height="1" fill="#A83E22"/><rect x="20" y="2" width="1" height="1" fill="#D4532F"/><rect x="20" y="6" width="1" height="1" fill="#A83E22"/><rect x="21" y="3" width="1" height="1" fill="#D4532F"/><rect x="21" y="6" width="1" height="1" fill="#A83E22"/><rect x="21" y="9" width="1" height="1" fill="#9EC4DD"/><rect x="22" y="4" width="1" height="1" fill="#D4532F"/><rect x="22" y="6" width="1" height="1" fill="#A83E22"/><rect x="22" y="9" width="1" height="1" fill="#9EC4DD"/><rect x="23" y="5" width="1" height="1" fill="#D4532F"/><rect x="23" y="6" width="1" height="1" fill="#A83E22"/></svg><span class="fog"></span></span></span>
+</p>
+</section>
+
+<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px">
+<span class="script" style="font-size: 14px; color: #8B8D93">work</span><span style="flex: 1; height: 1px; background: #E8E8E4"></span>
+</div>
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 68px 20px; padding-bottom: 120px">
+<sc-for list="{{work}}" as="w" hint-placeholder-count="6">
+<div class="tile" role="button" tabindex="0" onClick="{{w.open}}" style="position: relative; display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="position: relative; z-index: 2; aspect-ratio: 16 / 10; border-radius: 18px; background: {{w.tint}}; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(60,45,20,.06), 0 1px 2px rgba(60,45,20,.04)">
+<sc-if value="{{w.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{w.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<sc-if value="{{w.hasVid}}" hint-placeholder-val="{{ false }}"><video src="{{w.vid}}" poster="{{w.poster}}" muted autoplay loop playsinline preload="auto" aria-hidden="true" style="pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video></sc-if>
+<sc-if value="{{w.noImg}}" hint-placeholder-val="{{ false }}"><img src="{{w.logo}}" alt="{{w.company}}" style="width: 26%; height: auto; opacity: .9"></sc-if>
+<span class="pill" style="position: absolute; left: 14px; bottom: 14px; display: inline-flex; gap: 6px; align-items: center; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.82); backdrop-filter: blur(8px); font-family: Figtree, Inter, sans-serif; font-size: 13px; color: #121316"><b style="font-weight: 500">{{w.company}}</b><span style="color: #8B8D93">· {{w.year}}</span></span>
+</div>
+<div class="below" aria-hidden="true"><span class="bt">{{w.title}}</span><span class="br">{{w.role}}</span></div>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{w.title}}, {{w.role}}</span>
+</div>
+</sc-for>
+</section>
+
+<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px">
+<span class="script" style="font-size: 14px; color: #8B8D93">projects</span><span style="flex: 1; height: 1px; background: #E8E8E4"></span>
+</div>
+<section class="plist" style="padding-bottom: 90px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{side}}" as="s" hint-placeholder-count="3">
+<div class="prow {{s.cls}}" role="{{s.role}}" tabindex="{{s.tab}}" onClick="{{s.open}}" style="display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 44px; align-items: center; padding: 18px; margin: 0 -18px; border-radius: 22px">
+<div class="pthumb" style="position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: {{s.tint}}; box-shadow: inset 0 0 0 1px rgba(60,45,20,.06), 0 1px 2px rgba(60,45,20,.05)">
+<sc-if value="{{s.noImg}}" hint-placeholder-val="{{ true }}"><span class="serif" style="position: absolute; left: 22px; bottom: 16px; right: 22px; font-size: 26px; line-height: 1.1; letter-spacing: -0.01em; color: {{s.ink}}; font-style: italic">{{s.name}}</span></sc-if>
+<sc-if value="{{s.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{s.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-right: 12px">
+<span class="serif" style="font-size: 32px; line-height: 1.12; letter-spacing: -0.02em; color: #1C1C21">{{s.name}}</span>
+<span style="font-family: Figtree, Inter, sans-serif; font-size: 16px; line-height: 1.5; color: #8B8D93; max-width: 460px">{{s.desc}}</span>
+<sc-if value="{{s.hasTags}}" hint-placeholder-val="{{ true }}"><span style="font-family: Figtree, Inter, sans-serif; font-size: 13px; color: #A1A1AA; letter-spacing: .01em">{{s.tagLine}}</span></sc-if>
+<sc-if value="{{s.hasCs}}" hint-placeholder-val="{{ false }}"><span class="cslink" style="margin-top: 8px; font-family: Figtree, Inter, sans-serif; font-size: 14px; color: #55575E">Read the case study <span class="arr">→</span></span></sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+
+</div>
+
+<div style="position: fixed; left: 0; right: 0; bottom: 0; height: 0; z-index: 8">
+<button class="door" onClick="{{enter}}" aria-label="Click to enter the playground" style="position: absolute; right: 36px; bottom: 0; width: 76px; height: 108px; padding: 0; border: none; background: none; cursor: pointer">
+<div class="halo" style="position: absolute; left: -45px; right: -45px; top: -30px; bottom: -8px; border-radius: 50% 50% 0 0; background: radial-gradient(ellipse at 50% 70%, rgba(255,196,110,.55), rgba(255,196,110,.18) 45%, rgba(255,196,110,0) 70%); pointer-events: none"></div>
+<div class="note" style="position: absolute; right: 84px; bottom: 62px; width: 150px; height: 70px; pointer-events: none">
+<span class="script" style="position: absolute; right: 30px; top: -2px; font-size: 16px; line-height: 1; white-space: nowrap; transform: rotate(-5deg); transform-origin: 100% 50%">{{doorLabel}}</span>
+<svg width="64" height="54" viewBox="0 0 64 54" fill="none" style="position: absolute; right: -14px; top: 14px; overflow: visible"><path d="M6 6 C 24 6, 44 14, 50 40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 33 L 50.5 41 L 55 30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<img src="assets/da8cbe5c53e0.png" alt="" draggable="false" style="position: absolute; left: 0; bottom: 0; width: 76px; height: 108px; opacity: {{dClosed}}; transition: opacity 0s linear {{dDelay}}s">
+<img src="assets/ab6a5144f628.png" alt="" draggable="false" style="position: absolute; left: 0; bottom: 0; width: 76px; height: 108px; opacity: {{dOpen}}; transition: opacity 0s linear {{dDelay}}s">
+<img src="assets/a30336a360bb.png" alt="" draggable="false" style="position: absolute; left: 0; bottom: 0; width: 76px; height: 108px; opacity: 0; animation: {{dSwing}} .18s steps(1, end)">
+</button>
+</div>
+
+<sc-if value="{{csOpen}}" hint-placeholder-val="{{ false }}">
+<div class="cs-wrap" role="dialog" aria-label="Financial Prediction from Market Mood case study">
+<div style="position: sticky; top: 0; z-index: 2; background: rgba(246,244,241,.72); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(232,232,228,.8)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center">
+<button class="back-btn" onClick="{{csClose}}">← Back home</button>
+<span class="script" style="font-size: 14px; color: #8B8D93">case study</span>
+</div>
+</div>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 40px">
+<span class="cs-eyebrow">Machine learning · NLP · Fall 2025</span>
+<h1 class="serif" style="margin: 0; font-size: 68px; line-height: 1.04; letter-spacing: -0.03em; color: #1C1C21; max-width: 900px">Financial Prediction from <em>Market Mood</em></h1>
+<p class="serif" style="margin: 14px 0 0; font-size: 30px; line-height: 1.25; font-style: italic; color: #8A4630">What the morning’s headlines say about tomorrow’s open.</p>
+<p style="margin: 26px 0 0; font-family: Figtree, Inter, sans-serif; font-size: 20px; line-height: 1.55; color: #6B6B73; max-width: 680px">Can the mood of the morning’s headlines tell you where the market will open? A machine learning pipeline that turns financial news and price history into a next-day forecast for the S&amp;P 500.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E8E8E4">
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Role</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Data pipeline, experiment design &amp; results analysis</span></div>
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Program</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Break Through Tech AI Studio</span></div>
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Timeline</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Fall 2025</span></div>
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Tools</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Python, XGBoost, FinBERT, VADER, SHAP, FastAPI, Plotly</span></div>
+</div>
+<div style="margin-top: 48px; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: #2C2D31; box-shadow: 0 30px 60px -30px rgba(40,30,20,.35)"><img src="assets/0bb319f4bdb9.jpg" alt="Newspaper headline clippings pinned to a chart of SPY’s next-day open from 2018 to 2020, with the model’s predictions over the test period" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 120px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 72px">
+<aside><div style="position: sticky; top: 100px; padding-top: 56px">
+<span class="cs-eyebrow">Contents</span>
+<sc-for list="{{toc}}" as="c" hint-placeholder-count="8"><button class="toc-i" onClick="{{c.go}}">{{c.l}}</button></sc-for>
+</div></aside>
+<div class="cs-body" style="max-width: 720px">
+
+<section id="cs-overview" class="cs-sec" style="border-top: none">
+<span class="cs-eyebrow">Overview</span>
+<h3>News is noisy. Markets react anyway.</h3>
+<p>Financial headlines move prices, but they arrive as a flood of unstructured text that’s hard to act on. The challenge: build a pipeline that reads financial news alongside historical market data and predicts the <strong>next day’s opening price of SPY</strong>, the fund that tracks the S&amp;P 500.</p>
+<p>If it works, analysts get three things:</p>
+<ul><li>Noisy headlines turned into <strong>clear, measurable sentiment signals</strong></li><li>Sharper <strong>short-term forecasts</strong> built from real-time news</li><li>A faster, better-informed response when the market moves</li></ul>
+</section>
+
+<section id="cs-role" class="cs-sec">
+<span class="cs-eyebrow">My role</span>
+<h3>Making the pieces fit, then testing them honestly.</h3>
+<p>I owned <strong>data pipeline integration, experiment design and results analysis</strong>: bringing the news and market data together into one modeling-ready dataset, designing an evaluation that couldn’t cheat by peeking into the future, and turning model output into findings we could explain.</p>
+</section>
+
+<section id="cs-data" class="cs-sec">
+<span class="cs-eyebrow">Data</span>
+<h3>53,330 headlines meet four years of prices.</h3>
+<p>We merged headlines from <strong>CNBC, The Guardian and Reuters</strong> with daily SPY prices from early 2018 to mid-2020. The final months, held out for testing, include the COVID crash, when volatility spiked and prices fell sharply before recovering.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0">
+<div style="padding: 20px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(60,45,20,.05)"><span style="font-family: Figtree, Inter, sans-serif; font-size: 12px; color: #A1A1AA">01</span><div style="font-family: Figtree, Inter, sans-serif; font-size: 16px; color: #26262B; margin: 6px 0 4px">Unify sources</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 14px; line-height: 1.55; color: #8B8D93">Three news datasets in one format with standardized dates.</div></div>
+<div style="padding: 20px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(60,45,20,.05)"><span style="font-family: Figtree, Inter, sans-serif; font-size: 12px; color: #A1A1AA">02</span><div style="font-family: Figtree, Inter, sans-serif; font-size: 16px; color: #26262B; margin: 6px 0 4px">Clean the text</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 14px; line-height: 1.55; color: #8B8D93">Expanded contractions, stripped URLs and symbols, then tokenized, removed stopwords and lemmatized.</div></div>
+<div style="padding: 20px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(60,45,20,.05)"><span style="font-family: Figtree, Inter, sans-serif; font-size: 12px; color: #A1A1AA">03</span><div style="font-family: Figtree, Inter, sans-serif; font-size: 16px; color: #26262B; margin: 6px 0 4px">Align to trading days</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 14px; line-height: 1.55; color: #8B8D93">Weekend and holiday news rolled forward to the next day the market was open.</div></div>
+<div style="padding: 20px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(60,45,20,.05)"><span style="font-family: Figtree, Inter, sans-serif; font-size: 12px; color: #A1A1AA">04</span><div style="font-family: Figtree, Inter, sans-serif; font-size: 16px; color: #26262B; margin: 6px 0 4px">Shift for prediction</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 14px; line-height: 1.55; color: #8B8D93">Moved news forward one day so today’s headlines predict tomorrow’s open, not the past.</div></div>
+</div>
+</section>
+
+<section id="cs-approach" class="cs-sec">
+<span class="cs-eyebrow">Approach</span>
+<h3>43 features, two ways of reading the news.</h3>
+<p>We engineered <strong>43 features</strong> across five families: volatility and returns, sentiment scores, calendar patterns, moving averages and volume-weighted indicators. For sentiment, we compared a general-purpose model (<strong>VADER</strong>) with a finance-specific one (<strong>FinBERT</strong>) to see whether domain language mattered.</p>
+<p>Then we tested models against a deliberately tough baseline: <strong>simply predicting yesterday’s open</strong>. Candidates were Random Forest and XGBoost, evaluated on a chronological 80/20 split so the model never trained on the future. Hyperparameters were tuned with time-series cross-validation, and SHAP showed which features actually drove each prediction.</p>
+<figure style="margin: 28px 0 0"><img src="assets/adacfdf53eca.jpg" alt="SHAP analysis of feature importance" style="width: 100%; border-radius: 14px; display: block; box-shadow: 0 1px 2px rgba(60,45,20,.06)"><figcaption style="font-family: Figtree, Inter, sans-serif; font-size: 13px; color: #A1A1AA; margin-top: 10px">SHAP analysis: which features moved the prediction most.</figcaption></figure>
+</section>
+
+<section id="cs-results" class="cs-sec">
+<span class="cs-eyebrow">Results</span>
+<h3>Beating a baseline that’s hard to beat.</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 8px 0 28px">
+<div style="padding: 22px 20px; border-radius: 16px; background: #EEF0FB"><div class="serif" style="font-size: 44px; line-height: 1; color: #2F3A8F">95.6%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; color: #5B6290; margin-top: 10px">R² on unseen data</div></div>
+<div style="padding: 22px 20px; border-radius: 16px; background: #FBEDE6"><div class="serif" style="font-size: 44px; line-height: 1; color: #8A4630">19.2%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; color: #9A6650; margin-top: 10px">lower error than the baseline</div></div>
+<div style="padding: 22px 20px; border-radius: 16px; background: #F3EEF8"><div class="serif" style="font-size: 44px; line-height: 1; color: #5A3F8A">$3.71</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; color: #75609A; margin-top: 10px">average miss (baseline: $4.60)</div></div>
+</div>
+<p>XGBoost came out on top. The surprise: the <strong>untuned version beat the tuned one</strong>. An extensive grid search added little, a good lesson in diminishing returns. The baseline was strong too, because SPY is a stable, diversified fund with real momentum, which made every point of improvement count.</p>
+<figure style="margin: 28px 0 0"><img src="assets/ad8875c1e495.jpg" alt="Model performance comparison charts" style="width: 100%; border-radius: 14px; display: block; box-shadow: 0 1px 2px rgba(60,45,20,.06)"><figcaption style="font-family: Figtree, Inter, sans-serif; font-size: 13px; color: #A1A1AA; margin-top: 10px">Baseline vs. Random Forest vs. XGBoost on the holdout set.</figcaption></figure>
+</section>
+
+<section id="cs-product" class="cs-sec">
+<span class="cs-eyebrow">The product</span>
+<h3>From notebook to PRISCA.</h3>
+<p>We turned the model into <strong>PRISCA</strong>, a working web app: a FastAPI backend serves predictions to an interactive dashboard with the next-day forecast, market sentiment and model analytics. Next steps would be cloud deployment and live market and news feeds, so predictions update automatically every day.</p>
+</section>
+
+<section id="cs-learn" class="cs-sec">
+<span class="cs-eyebrow">Takeaways</span>
+<h3>What I’m taking with me.</h3>
+<ul><li><strong>Macro beats micro.</strong> Broad market headlines moved the index more than single-company news, and the reaction shows up at the open, when traders act.</li><li><strong>A strong baseline keeps you honest.</strong> Measuring against “just use yesterday” made our gains meaningful.</li><li><strong>Time is a trap.</strong> Careful alignment and chronological splits mattered as much as the model itself.</li><li><strong>Explaining matters.</strong> Using AI in finance carries real responsibility, so clear, explainable results came first.</li></ul>
+</section>
+
+<section id="cs-slides" class="cs-sec">
+<span class="cs-eyebrow">Slides</span>
+<h3>The final presentation.</h3>
+<div style="position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #E9E5DF; box-shadow: 0 20px 40px -24px rgba(40,30,20,.35)"><img src="{{slSrc}}" alt="Presentation slide {{slNo}}" style="width: 100%; height: 100%; object-fit: contain; display: block"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px">
+<button class="sl-btn" onClick="{{slPrev}}" aria-label="Previous slide">←</button>
+<span style="font-family: Figtree, Inter, sans-serif; font-size: 14px; color: #8B8D93">{{slNo}} / {{slCount}}</span>
+<button class="sl-btn" onClick="{{slNext}}" aria-label="Next slide">→</button>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto; margin-top: 16px; padding-bottom: 6px">
+<sc-for list="{{slThumbs}}" as="th" hint-placeholder-count="6"><button class="sl-th" onClick="{{th.go}}" style="opacity: {{th.op}}; border-color: {{th.bc}}"><img src="{{th.src}}" alt=""></button></sc-for>
+</div>
+</section>
+
+<section class="cs-sec">
+<span class="cs-eyebrow">Code</span>
+<h3>Dig into the code.</h3>
+<p>The full pipeline, notebooks and app live on GitHub.</p>
+<a class="gh-btn" href="https://github.com/shaaronl/market-mood-to-financial-moves" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>View on GitHub ↗</a>
+</section>
+
+<div style="padding-top: 40px"><button class="back-btn" onClick="{{csClose}}">← Back home</button></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{exOpen}}" hint-placeholder-val="{{ false }}">
+<div class="cs-wrap" role="dialog" aria-label="Exponent internship case study">
+<div style="position: sticky; top: 0; z-index: 2; background: rgba(246,244,241,.72); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(232,232,228,.8)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center">
+<button class="back-btn" onClick="{{csClose}}">← Back home</button>
+<span class="script" style="font-size: 14px; color: #8B8D93">case study</span>
+</div>
+</div>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 40px">
+<span class="cs-eyebrow">Exponent · AI product management</span>
+<h1 class="serif" style="margin: 0; font-size: 68px; line-height: 1.04; letter-spacing: -0.03em; color: #1C1C21; max-width: 920px">AI product work at <em>Exponent</em></h1>
+<p style="margin: 26px 0 0; font-family: Figtree, Inter, sans-serif; font-size: 20px; line-height: 1.55; color: #6B6B73; max-width: 700px">I interned at Exponent twice. Exponent helps people prepare for tech interviews, and most of my work was finding places where AI could save the team time on content, then building it. These are the four things I spent the most time on.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E8E8E4">
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Role</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">AI Product Management Intern</span></div>
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Timeline</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Apr – Jun 2025<br>Oct 2025 – May 2026</span></div>
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Location</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">San Francisco, CA</span></div>
+<div><span class="cs-eyebrow" style="margin-bottom: 6px">Tools</span><span style="font-family: Figtree, Inter, sans-serif; font-size: 15px; line-height: 1.5; color: #26262B">Claude Code, LLM APIs, Notion, Python</span></div>
+</div>
+<div style="margin-top: 48px; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: #EFECF7; box-shadow: 0 30px 60px -30px rgba(40,30,20,.35)"><img src="assets/8918c4799272.jpg" alt="Exponent" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 120px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 72px">
+<aside><div style="position: sticky; top: 100px; padding-top: 56px">
+<span class="cs-eyebrow">Contents</span>
+<sc-for list="{{exToc}}" as="c" hint-placeholder-count="7"><button class="toc-i" onClick="{{c.go}}">{{c.l}}</button></sc-for>
+</div></aside>
+<div class="cs-body" style="max-width: 760px">
+
+<section id="ex-overview" class="cs-sec" style="border-top: none">
+<span class="cs-eyebrow">Context</span>
+<h3>Lots of content, a small team.</h3>
+<p>Exponent has courses for each role, interview questions that users submit, and recorded calls with people who just finished interviewing somewhere. Keeping all of that accurate and up to date takes a lot of manual work from a small curriculum team.</p>
+<p>I owned several projects at once and saw each one through from scoping to launch: a course recommendation chatbot, an AI workflow that turns interview calls into lessons, an automated APM List and a rebuilt SQL course.</p>
+</section>
+
+<section id="ex-impact" class="cs-sec">
+<span class="cs-eyebrow">Results</span>
+<h3>By the numbers.</h3>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px"><div style="padding: 20px 18px; border-radius: 16px; background: #EEF0FB"><div class="serif" style="font-size: 38px; line-height: 1; color: #2F3A8F">50%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #5B6290; margin-top: 10px">less time to find a relevant course (estimated)</div></div><div style="padding: 20px 18px; border-radius: 16px; background: #FBEDE6"><div class="serif" style="font-size: 38px; line-height: 1; color: #8A4630">+20%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #9A6650; margin-top: 10px">course engagement</div></div><div style="padding: 20px 18px; border-radius: 16px; background: #F3EEF8"><div class="serif" style="font-size: 38px; line-height: 1; color: #5A3F8A">4×</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #75609A; margin-top: 10px">faster lesson drafting</div></div><div style="padding: 20px 18px; border-radius: 16px; background: #EAF1F4"><div class="serif" style="font-size: 38px; line-height: 1; color: #2D5A6B">−60%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #4F7482; margin-top: 10px">time spent on weekly APM List updates</div></div><div style="padding: 20px 18px; border-radius: 16px; background: #F6F0E2"><div class="serif" style="font-size: 38px; line-height: 1; color: #7A5A1E">+15%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #8F7440; margin-top: 10px">course ratings</div></div></div>
+</section>
+
+<section id="ex-concierge" class="cs-sec">
+<span class="cs-eyebrow">01 · Chatbot</span>
+<h3>A chatbot that recommends courses.</h3>
+<p>The course catalog had grown big enough that new users didn’t know where to start. I took a course recommendation chatbot from an idea to launch. You tell it your role and what you’re preparing for, and it gives you a learning plan.</p>
+<div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 22px">
+<div style="padding: 22px 24px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(60,45,20,.05)"><span class="cs-eyebrow" style="margin-bottom: 8px">What I did</span><ul style="margin: 0; font-size: 15px; line-height: 1.6"><li>Scoped the idea and the problem it solves</li><li>Designed the conversation and the learning plan it returns</li><li>Saw it through development and launch</li></ul></div>
+<div style="padding: 22px 24px; border-radius: 16px; background: #EFECF7; display: flex; flex-direction: column; gap: 20px"><span class="cs-eyebrow" style="margin-bottom: 0; color: #7A6FA8">Result</span><div><div class="serif" style="font-size: 40px; line-height: 1; color: #3E3470">50%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #6E6596; margin-top: 6px">less time to find a relevant course (estimated)</div></div><div><div class="serif" style="font-size: 40px; line-height: 1; color: #3E3470">+20%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #6E6596; margin-top: 6px">course engagement</div></div></div>
+</div>
+</section>
+
+<section id="ex-sme" class="cs-sec">
+<span class="cs-eyebrow">02 · Lessons</span>
+<h3>Turning interview calls into lessons.</h3>
+<p>Exponent records calls with people who recently interviewed at a company, where they talk through what they were asked. There are always more of these, and someone had to read every transcript to pull out anything useful.</p>
+<div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 22px">
+<div style="padding: 22px 24px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(60,45,20,.05)"><span class="cs-eyebrow" style="margin-bottom: 8px">What I did</span><ul style="margin: 0; font-size: 15px; line-height: 1.6"><li>Built an automated pipeline with Claude Code, Notion and LLM APIs. When a new call comes in, it pulls out the interview questions, tags each one by company, role, level and AI topic, and drafts the lesson.</li><li>It runs on its own. The only human step is a quality check at the end, before anything is published.</li><li>Used the same pipeline to generate interview guides for Anthropic, OpenAI and NVIDIA, and set it up to do the same for future companies as new calls come in</li><li>Also used it to refresh each track’s welcome lesson with recent hiring trends</li><li>Wrote a handbook on running and maintaining the pipeline</li></ul></div>
+<div style="padding: 22px 24px; border-radius: 16px; background: #EFECF7; display: flex; flex-direction: column; gap: 20px"><span class="cs-eyebrow" style="margin-bottom: 0; color: #7A6FA8">Result</span><div><div class="serif" style="font-size: 40px; line-height: 1; color: #3E3470">4×</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #6E6596; margin-top: 6px">faster lesson drafting</div></div><div><div class="serif" style="font-size: 40px; line-height: 1; color: #3E3470">15+</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #6E6596; margin-top: 6px">tracks</div></div></div>
+</div>
+</section>
+
+<section id="ex-apm" class="cs-sec">
+<span class="cs-eyebrow">03 · Automation</span>
+<h3>Automating the APM List.</h3>
+<p>Exponent keeps a public list of 100+ APM and early-career PM programs. Programs open, close and change links all the time, so every week someone had to go through the whole list, update it by hand and send out an email announcing what changed.</p><p>The list also has to stay relevant. Someone has to decide which companies to add or drop, based on how in-demand they are and whether the roles still exist.</p>
+<div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 22px">
+<div style="padding: 22px 24px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(60,45,20,.05)"><span class="cs-eyebrow" style="margin-bottom: 8px">What I did</span><ul style="margin: 0; font-size: 15px; line-height: 1.6"><li>Set up an automation that checks every link and flags listings that changed</li><li>Had it write a summary of what it did at the end of each run</li><li>Kept a person in the loop before anything gets emailed out</li><li>Wrote a short guide on adding and removing companies</li></ul></div>
+<div style="padding: 22px 24px; border-radius: 16px; background: #EFECF7; display: flex; flex-direction: column; gap: 20px"><span class="cs-eyebrow" style="margin-bottom: 0; color: #7A6FA8">Result</span><div><div class="serif" style="font-size: 40px; line-height: 1; color: #3E3470">−60%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #6E6596; margin-top: 6px">time spent on weekly updates</div></div><div><div class="serif" style="font-size: 40px; line-height: 1; color: #3E3470">100+</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #6E6596; margin-top: 6px">programs tracked</div></div></div>
+</div>
+</section>
+
+<section id="ex-sql" class="cs-sec">
+<span class="cs-eyebrow">04 · Course</span>
+<h3>Reworking the SQL interview course.</h3>
+<p>Exponent wanted a stronger SQL course for data candidates. Before changing anything, I scraped other prep platforms and forums to see what they offered and what people said about them.</p>
+<div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 22px">
+<div style="padding: 22px 24px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(60,45,20,.05)"><span class="cs-eyebrow" style="margin-bottom: 8px">What I did</span><ul style="margin: 0; font-size: 15px; line-height: 1.6"><li>Started each lesson with an example interview question in place of a “Goal” section</li><li>Renamed topics that confused people, for example “has/has-not joins” became semi-joins and anti-joins</li><li>Added a SQL Patterns class with the most common patterns, starter code and when to use each</li><li>Added an intro to every class and a link from each lesson back to the main lesson</li><li>Cleaned up the lesson URLs for search and helped plan how to reach data candidates</li></ul></div>
+<div style="padding: 22px 24px; border-radius: 16px; background: #EFECF7; display: flex; flex-direction: column; gap: 20px"><span class="cs-eyebrow" style="margin-bottom: 0; color: #7A6FA8">Result</span><div><div class="serif" style="font-size: 40px; line-height: 1; color: #3E3470">+15%</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #6E6596; margin-top: 6px">course ratings</div></div><div><div class="serif" style="font-size: 40px; line-height: 1; color: #3E3470">100+</div><div style="font-family: Figtree, Inter, sans-serif; font-size: 13px; line-height: 1.45; color: #6E6596; margin-top: 6px">lessons updated</div></div></div>
+</div>
+</section>
+
+<section id="ex-learn" class="cs-sec">
+<span class="cs-eyebrow">Reflections</span>
+<h3>What I learned.</h3>
+<p>Most of the work wasn’t the AI part. It was deciding what output we could trust enough to publish. A model will happily fill in a plausible-sounding interview question if you let it, which is the last thing an interview prep site should publish, so the prompts had to be strict about only using what was actually said.</p>
+<p>I also got into the habit of treating new content as an experiment. For the AI company guides, I wrote down what we were testing and how we’d know it worked, looking at paid conversions first, then signups, then engagement, before anything went live.</p>
+<p>Everything I built also came with a written guide, so my teammates can understand, replicate and improve each process long after my internship.</p>
+</section>
+
+<div style="padding-top: 40px"><button class="back-btn" onClick="{{csClose}}">← Back home</button></div>
+</div>
+</div>
+</div>
+</sc-if>
+<a data-enter="1" href="playground.html" tabindex="-1" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none">Playground</a>
+
+<footer>
+<div style="max-width: 1040px; margin: 0 auto; padding: 0 24px 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div style="max-width: 600px">
+<h2 class="serif" style="font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; margin: 0">Thanks for visiting my <em>digital corner</em>.</h2>
+<p class="mono" style="font-size: 21px; color: #55575E; margin: 14px 0 0">Don't leave just yet! I'd love to chat and connect with you<svg width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-label="heart" style="display: inline-block; vertical-align: -2px; margin-left: 4px"><g fill="#D9707A"><rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/><rect x="0" y="1" width="9" height="3"/><rect x="1" y="4" width="7" height="1"/><rect x="2" y="5" width="5" height="1"/><rect x="3" y="6" width="3" height="1"/><rect x="4" y="7" width="1" height="1"/></g><rect x="1" y="1" width="1" height="1" fill="#F2B8BE"/></svg></p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 16px">
+<div style="display: flex; gap: 12px">
+<a class="soc" href="https://github.com/aazeltan" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+<a class="soc" href="https://www.linkedin.com/in/aazeltan/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="5.5" width="3" height="9"/><circle cx="3" cy="2.6" r="1.7"/><path d="M6.5 5.5h2.9v1.3c.45-.8 1.45-1.5 2.9-1.5 2.6 0 3.2 1.7 3.2 3.9v5.3h-3V9.9c0-1.1-.1-2.3-1.5-2.3s-1.6 1.1-1.6 2.2v4.7h-2.9z"/></svg></a>
+<a class="soc" href="mailto:aazeltan@gmail.com" aria-label="Email" title="Email"><svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9.5" rx="1.5"/><path d="M2 4.5l6 4.6 6-4.6"/></svg></a>
+</div>
+<a class="resume mono" href="Aazel_Tan_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<div class="made mono" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; margin-top: 72px; font-size: 18px; color: #8B8D93">
+<span>made with a gallon of</span><span class="mug" title="coffee"><svg width="32" height="30" viewBox="0 0 14 13" shape-rendering="crispEdges" aria-hidden="true"><g class="steam" fill="#B9B3AA"><rect x="4" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/></g><g class="steam s2" fill="#B9B3AA"><rect x="7" y="0" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/></g><g fill="#5B3E2E"><rect x="1" y="3" width="10" height="1"/><rect x="1" y="4" width="1" height="7"/><rect x="10" y="4" width="1" height="7"/><rect x="2" y="11" width="8" height="1"/><rect x="11" y="5" width="2" height="1"/><rect x="12" y="6" width="1" height="3"/><rect x="11" y="9" width="2" height="1"/><rect x="0" y="12" width="13" height="1"/></g><rect x="2" y="4" width="8" height="1" fill="#7A4E36"/><rect x="2" y="5" width="8" height="6" fill="#F3E3C3"/><rect x="2" y="7" width="8" height="1" fill="#E8A48C"/><rect x="3" y="5" width="1" height="1" fill="#FFF8EA"/></svg></span><span>and a sprinkle of</span><span class="spark" title="Claude"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#D97757" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="14.20" y1="11.88" x2="22.49" y2="11.45"/><line x1="13.82" y1="13.23" x2="18.63" y2="16.47"/><line x1="13.20" y1="13.85" x2="17.45" y2="20.39"/><line x1="11.85" y1="14.19" x2="11.41" y2="20.48"/><line x1="11.00" y1="13.96" x2="7.01" y2="21.80"/><line x1="10.02" y1="12.96" x2="5.26" y2="15.29"/><line x1="9.80" y1="12.12" x2="2.01" y2="12.52"/><line x1="10.18" y1="10.77" x2="4.54" y2="6.97"/><line x1="10.80" y1="10.15" x2="6.28" y2="3.19"/><line x1="12.15" y1="9.81" x2="12.56" y2="4.02"/><line x1="13.00" y1="10.04" x2="16.31" y2="3.54"/><line x1="13.98" y1="11.04" x2="19.64" y2="8.27"/></svg></span><span><span style="color: #C2673F">Claude</span>, by me</span>
+</div>
+<p style="margin: 14px 0 0; text-align: center; font-family: Silkscreen, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #B4B0A8">last updated · dec 10, 2026</p>
+</div>
+</footer>
+
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: [], go: 0, wf: 0, ax: -100, ay: 300, adur: 0, ease: 'linear', hop: 'none', z: 3, walking: false, op: 0 }; this.hopN = 0; }
+  componentDidMount() {
+    this.tt = [];
+    this.wi = setInterval(() => { if (this.state.walking) this.setState({ wf: 1 - this.state.wf }); }, 140);
+    this.onScroll = () => { clearTimeout(this.st); this.st = setTimeout(() => { if (!this.state.go && !this.busy && !this.inView()) this.arrive(); }, 120); };
+    if (typeof document !== 'undefined') document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+    this.watch = setInterval(() => { if (!this.state.go && !this.arriving && !this.inView()) this.onScroll(); }, 600);
+    // coming back out of the playground: step out of the door instead of walking in from the edge
+    this.dw = setInterval(() => this.checkDoor(), 400);
+    if (!this.checkDoor()) this.wt = setTimeout(() => this.arrive(), 700);
+    // work videos play only while the whole card is on screen, and pause as soon as any of it leaves
+    if (typeof IntersectionObserver !== 'undefined') {
+      const seen = new WeakSet();
+      this.io = { observe: v => { v.muted = true; const p = v.play(); p && p.catch(() => {}); }, disconnect: () => {} };
+      const scan = () => document.querySelectorAll('[data-home] video').forEach(v => { if (!seen.has(v)) { seen.add(v); this.io.observe(v); } });
+      scan(); this.vscan = setInterval(scan, 1000);
+    }
+  }
+  checkDoor() {
+    let t = 0; try { t = +localStorage.getItem('aazel-door') || 0; } catch (e) {}
+    if (!t || Date.now() - t > 8000) return false;
+    try { localStorage.removeItem('aazel-door'); } catch (e) {}
+    this.emerge();
+    return true;
+  }
+  emerge() {
+    clearTimeout(this.wt); (this.tt || []).forEach(clearTimeout); this.tt = [];
+    const v = this.view(), dx = v.W - 74 - 18, dy = v.Y + v.H - 57;
+    // in the doorway, small and see-through, with the door swung open
+    this.setState({ go: 5, dOpen: true, ax: dx, ay: dy, adur: 0, hop: 'none', walking: false, z: 9 });
+    this.tt.push(setTimeout(() => this.setState({ go: 6, op: 1 }), 650));
+    this.tt.push(setTimeout(() => {
+      const g = this.geo(); let sg = g ? this.segs(g) : [];
+      sg = sg.filter(q => q.y < dy - 40);
+      const t = sg.length ? sg.sort((a, b) => Math.hypot((a.x0 + a.x1) / 2 - dx, a.y - dy) - Math.hypot((b.x0 + b.x1) / 2 - dx, b.y - dy))[0] : { y: dy - 140, x0: dx - 220, x1: dx - 220 };
+      this.hopTo(t, () => { this.setState({ go: 0, z: 3 }); this.rest(); });
+      this.setState({ z: 9 });
+    }, 1150));
+    this.tt.push(setTimeout(() => this.setState({ dOpen: false }), 2300));
+  }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); clearInterval(this.vscan); clearInterval(this.wi); clearInterval(this.dw); clearTimeout(this.wt); clearTimeout(this.st); (this.tt || []).forEach(clearTimeout); clearInterval(this.watch); if (typeof document !== 'undefined') document.removeEventListener('scroll', this.onScroll, { capture: true }); }
+  view() {
+    if (typeof document === 'undefined') return { W: 1280, H: 800, Y: 0 };
+    const root = document.querySelector('[data-home]'), de = document.documentElement;
+    return { W: de.clientWidth || 1280, H: de.clientHeight || 800, Y: root ? -Math.round(root.getBoundingClientRect().top) : 0 };
+  }
+  inView() { const v = this.view(); return this.state.ay > v.Y + 40 && this.state.ay < v.Y + v.H - 60; }
+  // every line of text on the page: these are the ground the sprite stands on, and what it must never cover
+  geo() {
+    if (typeof document === 'undefined') return null;
+    const root = document.querySelector('[data-home]'); if (!root) return null;
+    const R0 = root.getBoundingClientRect(), lines = [], walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), rg = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.nodeValue.trim()) continue;
+      const el = n.parentElement; if (!el || el.closest('nav, [aria-hidden="true"], .door')) continue;
+      rg.selectNodeContents(n);
+      for (const r of rg.getClientRects()) if (r.width > 3 && r.height > 3) lines.push({ l: r.left - R0.left, t: r.top - R0.top, r: r.right - R0.left, b: r.bottom - R0.top, card: !!el.closest('.card') });
+    }
+    const cards = Array.from(root.querySelectorAll('.card')).map(c => { const r = c.getBoundingClientRect(); return { l: r.left - R0.left, t: r.top - R0.top, r: r.right - R0.left, b: r.bottom - R0.top }; });
+    return { lines, cards };
+  }
+  // stretches of a text line where the sprite can stand without covering any word
+  segs(g) {
+    const v = this.view(), W = 36, H = 51, out = [];
+    const grounds = g.lines.filter(L => !L.card).concat(g.cards.map(c => ({ l: c.l + 12, r: c.r - 12, t: c.t, b: c.t + 1, ground: true })));
+    for (const L of grounds) {
+      if (L.r - L.l < W + 8) continue;
+      const fy = Math.round(L.t + 1), top = fy - H;
+      if (top < v.Y + 84 || fy > v.Y + v.H - 16) continue;
+      let s0 = null;
+      for (let x = L.l; x <= L.r - W + .1; x += 6) {
+        const bad = (x + W > v.W - 160 && fy > v.Y + v.H - 190) || g.lines.some(o => o !== L && o.l < x + W - 1 && o.r > x + 1 && o.t < fy - 3 && o.b > top + 1) || g.cards.some(c => c.l < x + W - 1 && c.r > x + 1 && c.t < fy - 3 && c.b > top + 1);
+        if (!bad && s0 == null) s0 = x;
+        if ((bad || x + 6 > L.r - W + .1) && s0 != null) { const x1 = bad ? x - 6 : x; if (x1 >= s0) out.push({ y: fy - H, x0: Math.round(s0), x1: Math.round(x1) }); s0 = null; }
+      }
+    }
+    return out;
+  }
+  // an open spot anywhere on screen that doesn't cover any words (used when there's no text to stand on, and now and then for fun)
+  freeSpot(g) {
+    const v = this.view(), W = 36, H = 51;
+    for (let i = 0; i < 40; i++) {
+      const x = Math.round(24 + Math.random() * Math.max(40, v.W - 230)), y = Math.round(v.Y + 90 + Math.random() * Math.max(40, v.H - 170));
+      const clear = !g.lines.some(o => o.l < x + W + 4 && o.r > x - 4 && o.t < y + H + 4 && o.b > y - 4) && !(x + W > v.W - 160 && y + H > v.Y + v.H - 190);
+      if (clear) return { y, x0: x, x1: x };
+    }
+    return { y: v.Y + v.H - 100, x0: 40, x1: Math.max(60, v.W - 240) };
+  }
+  move(x, y, dur, kind, then) {
+    this.setState({ ax: x, ay: y, adur: dur, ease: 'linear', hop: 'none', walking: true });
+    clearTimeout(this.wt);
+    this.wt = setTimeout(() => { this.setState({ walking: false, wf: 0 }); then && then(); }, dur * 1000 + 20);
+  }
+  rest() { clearTimeout(this.wt); this.wt = setTimeout(() => this.step(), 900 + Math.random() * 2000); }
+  hopTo(sg, then) {
+    const near = Math.min(sg.x1, Math.max(sg.x0, this.state.ax)), x = Math.round(Math.abs(sg.y - this.state.ay) > 260 || Math.abs(near - this.state.ax) > 260 ? sg.x0 + Math.random() * (sg.x1 - sg.x0) : Math.min(sg.x1, Math.max(sg.x0, near + (Math.random() - .5) * 160))), d = Math.hypot(x - this.state.ax, sg.y - this.state.ay);
+    this.setState({ z: 3 });
+    this.move(x, sg.y, Math.max(.5, d / 95), 'walk', then);
+  }
+  // where the sprite really is right now (mid-walk included)
+  here() {
+    const el = typeof document !== 'undefined' && document.querySelector('[data-sprite]');
+    if (!el) return { x: this.state.ax, y: this.state.ay };
+    const c = getComputedStyle(el); return { x: parseFloat(c.left) || this.state.ax, y: parseFloat(c.top) || this.state.ay };
+  }
+  // off screen after a scroll: walk back into view from wherever it is, never popping in at an edge
+  arrive() {
+    const g = this.geo(); if (!g) return;
+    let sg = this.segs(g); if (!sg.length) sg = [this.freeSpot(g)];
+    const v = this.view(), st = this.state;
+    if (!st.op) {
+      // first appearance: fade in standing on a line already in view
+      const t = sg[Math.floor(Math.random() * sg.length)], x = Math.round(t.x0 + Math.random() * Math.max(0, t.x1 - t.x0));
+      this.setState({ adur: 0, hop: 'none', ax: x, ay: t.y, op: 1, z: 3 });
+      this.rest(); return;
+    }
+    // catch up out of sight, then stroll in at its normal pace like it just wandered over
+    const p = this.here(), above = p.y < v.Y + v.H / 2, r = (lo, hi) => lo + Math.random() * (hi - lo);
+    const clampX = x => Math.round(Math.min(v.W - 220, Math.max(24, x)));
+    const ex = clampX(p.x + r(-60, 60)), ey = above ? v.Y - 64 : v.Y + v.H + 6;
+    const ix = clampX(ex + r(-150, 150)), iy = Math.round(above ? v.Y + r(110, 260) : v.Y + v.H - r(170, 320));
+    const far = Math.hypot(ex - p.x, ey - p.y);
+    this.setState({ adur: 0, ax: p.x, ay: p.y, z: 3 });
+    clearTimeout(this.wt);
+    this.arriving = true;
+    const stroll = () => { this.arriving = false; this.move(ix, iy, Math.max(.8, Math.hypot(ix - this.state.ax, iy - this.state.ay) / 95), 'walk', () => this.rest()); };
+    this.wt = setTimeout(() => far > 120 ? this.move(ex, ey, Math.min(.6, Math.max(.2, far / 2500)), 'walk', stroll) : stroll(), 30);
+  }
+  step() {
+    if (this.state.go) return;
+    const g = this.geo(); if (!g) return;
+    if (!this.inView()) { this.arrive(); return; }
+    const st = this.state, v = this.view(); let sg = this.segs(g);
+    if (!sg.length || Math.random() < .15) { this.hopTo(this.freeSpot(g), () => this.rest()); return; }
+    const cur = sg.find(q => Math.abs(q.y - st.ay) < 4 && st.ax >= q.x0 - 2 && st.ax <= q.x1 + 2);
+    const r = Math.random();
+    if (cur && cur.x1 - cur.x0 > 70 && r < .3) {
+      let x = Math.round(cur.x0 + Math.random() * (cur.x1 - cur.x0));
+      if (Math.abs(x - st.ax) < 40) x = st.ax - cur.x0 > cur.x1 - st.ax ? cur.x0 : cur.x1;
+      this.move(x, st.ay, Math.max(.4, Math.abs(x - st.ax) / 65), 'walk', () => this.rest());
+      return;
+    }
+    const cards = g.cards.filter(c => c.t > v.Y + 140 && c.t < v.Y + v.H - 40);
+    if (r > .86 && cards.length) { this.peek(cards[Math.floor(Math.random() * cards.length)]); return; }
+    const near = sg.filter(q => q !== cur && Math.abs(q.y - st.ay) < 220 && Math.min(Math.abs(q.x0 - st.ax), Math.abs(q.x1 - st.ax), q.x0 <= st.ax && st.ax <= q.x1 ? 0 : 1e9) < 320);
+    const far = sg.filter(q => q !== cur && Math.hypot((q.x0 + q.x1) / 2 - st.ax, q.y - st.ay) > 260);
+    const pool = (Math.random() < .65 && far.length) ? far : (near.length ? near : sg.filter(q => q !== cur));
+    if (!pool.length) { this.rest(); return; }
+    this.hopTo(pool[Math.floor(Math.random() * pool.length)], () => this.rest());
+  }
+  // hop onto a card's top edge, duck behind it so just the head shows, then pop back up and hop off
+  peek(c) {
+    const x = Math.round(c.l + 30 + Math.random() * Math.max(10, c.r - c.l - 96)), top = Math.round(c.t - 51);
+    this.hopTo({ y: top, x0: x, x1: x }, () => {
+      this.setState({ z: 1 });
+      this.move(x, top + 34, .7, 'walk', () => {
+        clearTimeout(this.wt);
+        this.wt = setTimeout(() => this.move(x, top, .7, 'walk', () => { this.setState({ z: 3 }); this.wt = setTimeout(() => this.step(), 500); }), 1500 + Math.random() * 1200);
+      });
+    });
+  }
+  enter() {
+    if (this.state.go) return;
+    clearTimeout(this.wt);
+    const v = this.view();
+    // 1. the door swings open
+    this.setState({ go: 2, z: 9, op: 1 });
+    // 2. hop down to the doorway (door: 84px wide, 36px from the right, on the bottom edge)
+    this.tt.push(setTimeout(() => this.move(v.W - 74 - 18, v.Y + v.H - 57, Math.min(2.2, Math.max(.5, Math.hypot(v.W - 92 - this.state.ax, v.Y + v.H - 57 - this.state.ay) / 220)), 'walk', () => {
+      // 3. step through: shrink into the light and fade
+      this.setState({ go: 3 });
+      this.tt.push(setTimeout(() => this.setState({ go: 4 }), 450));
+      this.tt.push(setTimeout(() => { const a = typeof document === 'undefined' ? null : document.querySelector('[data-enter]'); if (a) a.click(); }, 880));
+      this.tt.push(setTimeout(() => { this.setState({ go: 0, z: 3, op: 0 }); this.arrive(); }, 1750));
+    }), 350));
+  }
+  // pixel door: closed / half-open / open frames; the half frame flashes for a moment whenever it swings
+  doorVals(open) {
+    if (this.dWas === undefined) this.dWas = open;
+    if (open !== this.dWas) { this.dWas = open; this.dN = (this.dN || 0) + 1; }
+    return { dClosed: open ? 0 : 1, dOpen: open ? 1 : 0, dDelay: this.dN ? .14 : 0, dSwing: this.dN ? (this.dN % 2 ? 'swingA' : 'swingB') : 'none' };
+  }
+  renderVals() {
+    const C = { '.': 'transparent', k: '#121316', h: '#2E2420', s: '#F1C7A1', e: '#121316', r: '#3346D3', b: '#2B2D3A', o: '#121316', p: '#F2A7A0' };
+    const rows = ['...kkkkkk...','..khhhhhhk..','.khhhhhhhhk.','.khhhhhhhhk.','.khhsssshhk.','.kssesssesk.','.ksppssppsk.','..kssssssk..','..krrrrrrk..','.krrrrrrrrk.','ksrrrrrrrrsk','ksrrrrrrrrsk','.kbbbbbbbbk.','.kbbbkkbbbk.','.kbbk..kbbk.','.kook..kook.'];
+    const sprite = rows.join('').split('').map(ch => C[ch]);
+    const L = { '.': 'transparent', k: '#121316', h: '#2E2420', s: '#F1C7A1', e: '#121316' };
+    const logo = ['.kkkk.','khhhhk','khsshk','ksesek','.kssk.','..kk..'].join('').split('').map(ch => L[ch]);
+    const M = 'assets/58a589061f70.png', X = 'assets/e7c6c25114d9.png';
+    const work = [
+      { company: 'Meta', year: '2026 – Present', role: 'Data Scientist, Ads Infra', title: 'Making Meta’s ads serving infrastructure more efficient', logo: M, img: 'assets/73a75e18f5c6.jpg', vid: 'assets/8730ba59420e.mp4', poster: 'assets/73a75e18f5c6.jpg', tint: '#EEF4FD' },
+      { company: 'Exponent', year: '2025 – 2026', role: 'AI Product Manager Intern', title: 'Redesigning 100+ lessons for data science learners', cs: 'ex', img: 'assets/8918c4799272.jpg', vid: 'assets/6a69ee7621bb.mp4', poster: 'assets/eb956f06f249.jpg', tint: '#EFECF7' },
+      { company: 'Meta', year: '2025', role: 'Data Science Intern, Business Messaging', title: 'Closing the gap for Click-to-Messenger ads on Reels', img: 'assets/2ffdc66a9939.jpg', vid: 'assets/5b2d5cea57db.mp4', poster: 'assets/3e6b70029818.jpg', tint: '#4A8FF4' },
+      { company: 'Handshakes', year: '2024', role: 'AI Product Manager Intern', title: 'Flagging risk across 60K+ company feeds', img: 'assets/844e781c568a.jpg', tint: '#E6ECFA' }
+    ].map(w => ({ ...w, open: e => { if (e && e.preventDefault) e.preventDefault(); if (w.cs) this.setState({ cs: w.cs }); }, hasImg: !!w.img && !w.vid, hasVid: !!w.vid, noImg: !w.img && !w.vid, img: w.img || '', vid: w.vid || '', poster: w.poster || '', logo: w.logo || '' }));
+    const side = [
+      { name: 'Financial Prediction from Market Mood', tags: [{ t: 'Python' }, { t: 'NLP' }, { t: 'XGBoost' }, { t: 'FastAPI' }], desc: 'Predicting the S&P 500’s next-day open from the mood of 53,000+ financial news headlines.', tint: '#2C2D31', ink: '#FFFFFF', img: 'assets/0bb319f4bdb9.jpg', cs: 'mm' },
+      { name: 'Steerability Challenge', tags: [{ t: '[tool]' }, { t: '[tool]' }], desc: '[One line on what you built for the steerability challenge.]', tint: '#F2DCD2', ink: '#8A4630' },
+      { name: 'Uber Eats', tags: [], desc: 'Reimagining campus dining on Uber Eats', tint: '#1F2A2A', ink: '#FFFFFF', img: 'assets/15ae851da1a4.jpg' }
+    ].map(s => ({ ...s, img: s.img || '', hasImg: !!s.img, noImg: !s.img, hasTags: !!(s.tags && s.tags.length), tagLine: (s.tags || []).map(g => g.t).join('  ·  '), hasCs: !!s.cs, cls: s.cs ? 'cs' : 'static', role: s.cs ? 'button' : 'presentation', tab: s.cs ? '0' : '-1', open: s.cs ? () => this.setState({ cs: s.cs, sl: 0 }) : () => {} }));
+    const qa = [
+      ['What tools do you work with most often?', 'Mostly Python and SQL for data and backend work, and JavaScript or TypeScript when I’m building frontends. R for research projects, Git for working with teammates, and Figma when I’m sketching product ideas.'],
+      ['What is Mathematics of Computation?', 'A mix of math, computer science and theory. I don’t just code up models: I understand the math that makes them work, so I can build things and explain what’s going on under the hood.'],
+      ['What communities are you part of at UCLA?', 'The Society of Women Engineers, ACM Hack (where I learned web dev and started teaching it), DataRes, The Bruin Group, and the Singapore Students Association, my home away from home.'],
+      ['What motivates you?', 'Being a first-generation student means I’ve lived both sides: knowing what it’s like not to have access, and wanting to change that. I’m always asking: who else could this help?'],
+      ['What’s one skill you’re unexpectedly good at?', 'Braiding hair. I learned to French braid at 9 so I could recreate Katniss Everdeen’s braid for school.']
+    ];
+    const open = this.state.open;
+    const faq = qa.map(([q, a], i) => { const on = open.includes(i); return { q, a, open: on, expanded: on ? 'true' : 'false', rot: on ? 45 : 0,
+      toggle: () => this.setState({ open: on ? open.filter(x => x !== i) : open.concat([i]) }) }; });
+    const AV = [[[15,0,30,5,"#2E2620"],[10,5,5,5,"#2E2620"],[15,5,10,5,"#3A2A24"],[25,5,10,5,"#5C463A"],[35,5,10,5,"#3A2A24"],[45,5,5,5,"#2E2620"],[5,10,5,5,"#2E2620"],[10,10,5,5,"#3A2A24"],[15,10,5,5,"#5C463A"],[20,10,30,5,"#3A2A24"],[50,10,5,5,"#2E2620"],[5,15,5,5,"#2E2620"],[10,15,40,5,"#3A2A24"],[50,15,5,5,"#2E2620"],[5,20,5,5,"#2E2620"],[10,20,5,5,"#3A2A24"],[15,20,30,5,"#F2D0B4"],[45,20,5,5,"#3A2A24"],[50,20,5,5,"#2E2620"],[5,25,5,5,"#2E2620"],[10,25,5,5,"#3A2A24"],[15,25,5,5,"#2E2620"],[20,25,20,5,"#F2D0B4"],[40,25,5,5,"#2E2620"],[45,25,5,5,"#3A2A24"],[50,25,5,5,"#2E2620"],[5,30,5,5,"#2E2620"],[10,30,5,5,"#3A2A24"],[15,30,5,5,"#EFC4AC"],[20,30,20,5,"#F2D0B4"],[40,30,5,5,"#EFC4AC"],[45,30,5,5,"#3A2A24"],[50,30,5,5,"#2E2620"],[5,35,5,5,"#2E2620"],[10,35,5,5,"#3A2A24"],[15,35,30,5,"#F2D0B4"],[45,35,5,5,"#3A2A24"],[50,35,5,5,"#2E2620"],[5,40,5,5,"#2E2620"],[10,40,10,5,"#3A2A24"],[20,40,5,5,"#2E2620"],[25,40,10,5,"#FFF6EA"],[35,40,5,5,"#2E2620"],[40,40,10,5,"#3A2A24"],[50,40,5,5,"#2E2620"],[5,45,5,5,"#2E2620"],[10,45,5,5,"#3A2A24"],[15,45,35,5,"#FFF6EA"],[50,45,5,5,"#3A2A24"],[55,45,5,5,"#2E2620"],[0,50,5,5,"#2E2620"],[5,50,10,5,"#3A2A24"],[15,50,35,5,"#FFF6EA"],[50,50,5,5,"#3A2A24"],[55,50,5,5,"#2E2620"],[0,55,5,5,"#2E2620"],[5,55,5,5,"#F2D0B4"],[10,55,5,5,"#E3D6C0"],[15,55,30,5,"#FFF6EA"],[45,55,5,5,"#E3D6C0"],[50,55,5,5,"#F2D0B4"],[55,55,5,5,"#2E2620"],[5,60,5,5,"#2E2620"],[10,60,5,5,"#E3D6C0"],[15,60,30,5,"#FFF6EA"],[45,60,5,5,"#E3D6C0"],[50,60,5,5,"#2E2620"],[5,65,5,5,"#2E2620"],[10,65,40,5,"#6F8EAD"],[50,65,5,5,"#2E2620"],[5,70,5,5,"#2E2620"],[10,70,5,5,"#5B7A99"],[15,70,10,5,"#6F8EAD"],[25,70,10,5,"#2E2620"],[35,70,10,5,"#6F8EAD"],[45,70,5,5,"#5B7A99"],[50,70,5,5,"#2E2620"],[5,75,5,5,"#2E2620"],[10,75,10,5,"#6F8EAD"],[20,75,5,5,"#2E2620"],[35,75,5,5,"#2E2620"],[40,75,10,5,"#6F8EAD"],[50,75,5,5,"#2E2620"],[5,80,20,5,"#2E2620"],[35,80,20,5,"#2E2620"]],[[15,0,30,5,"#2E2620"],[10,5,5,5,"#2E2620"],[15,5,10,5,"#3A2A24"],[25,5,10,5,"#5C463A"],[35,5,10,5,"#3A2A24"],[45,5,5,5,"#2E2620"],[5,10,5,5,"#2E2620"],[10,10,5,5,"#3A2A24"],[15,10,5,5,"#5C463A"],[20,10,30,5,"#3A2A24"],[50,10,5,5,"#2E2620"],[5,15,5,5,"#2E2620"],[10,15,40,5,"#3A2A24"],[50,15,5,5,"#2E2620"],[5,20,5,5,"#2E2620"],[10,20,5,5,"#3A2A24"],[15,20,30,5,"#F2D0B4"],[45,20,5,5,"#3A2A24"],[50,20,5,5,"#2E2620"],[5,25,5,5,"#2E2620"],[10,25,5,5,"#3A2A24"],[15,25,5,5,"#2E2620"],[20,25,20,5,"#F2D0B4"],[40,25,5,5,"#2E2620"],[45,25,5,5,"#3A2A24"],[50,25,5,5,"#2E2620"],[5,30,5,5,"#2E2620"],[10,30,5,5,"#3A2A24"],[15,30,5,5,"#EFC4AC"],[20,30,20,5,"#F2D0B4"],[40,30,5,5,"#EFC4AC"],[45,30,5,5,"#3A2A24"],[50,30,5,5,"#2E2620"],[5,35,5,5,"#2E2620"],[10,35,5,5,"#3A2A24"],[15,35,30,5,"#F2D0B4"],[45,35,5,5,"#3A2A24"],[50,35,5,5,"#2E2620"],[5,40,5,5,"#2E2620"],[10,40,10,5,"#3A2A24"],[20,40,5,5,"#2E2620"],[25,40,10,5,"#FFF6EA"],[35,40,5,5,"#2E2620"],[40,40,10,5,"#3A2A24"],[50,40,5,5,"#2E2620"],[5,45,5,5,"#2E2620"],[10,45,5,5,"#3A2A24"],[15,45,35,5,"#FFF6EA"],[50,45,5,5,"#3A2A24"],[55,45,5,5,"#2E2620"],[0,50,5,5,"#2E2620"],[5,50,10,5,"#3A2A24"],[15,50,35,5,"#FFF6EA"],[50,50,5,5,"#3A2A24"],[55,50,5,5,"#2E2620"],[0,55,5,5,"#2E2620"],[5,55,5,5,"#F2D0B4"],[10,55,5,5,"#E3D6C0"],[15,55,30,5,"#FFF6EA"],[45,55,5,5,"#E3D6C0"],[50,55,5,5,"#F2D0B4"],[55,55,5,5,"#2E2620"],[5,60,5,5,"#2E2620"],[10,60,5,5,"#E3D6C0"],[15,60,30,5,"#FFF6EA"],[45,60,5,5,"#E3D6C0"],[50,60,5,5,"#2E2620"],[5,65,5,5,"#2E2620"],[10,65,40,5,"#6F8EAD"],[50,65,5,5,"#2E2620"],[5,70,5,5,"#2E2620"],[10,70,5,5,"#5B7A99"],[15,70,10,5,"#6F8EAD"],[25,70,10,5,"#2E2620"],[35,70,10,5,"#6F8EAD"],[45,70,5,5,"#5B7A99"],[50,70,5,5,"#2E2620"],[10,75,5,5,"#2E2620"],[15,75,10,5,"#6F8EAD"],[25,75,10,5,"#2E2620"],[35,75,10,5,"#6F8EAD"],[45,75,5,5,"#2E2620"],[10,80,20,5,"#2E2620"],[35,80,20,5,"#2E2620"]]];
+    const go = this.state.go;
+    const st = this.state;
+    const av = AV[st.walking ? st.wf : 0].map(r => ({ l: r[0], t: r[1], w: r[2], h: r[3], c: r[4] }));
+    const SL = ['assets/ecb881e05537.jpg', 'assets/751378324f55.jpg', 'assets/3f7d315a2d0f.jpg', 'assets/a53d46d1769f.jpg', 'assets/cd86ae0cfe7f.jpg', 'assets/bd12dd0e464b.jpg', 'assets/ccdcf1837c8b.jpg', 'assets/94f7c3357a30.jpg', 'assets/17f388c7d6c7.jpg', 'assets/1bbd9f822a1c.jpg', 'assets/bcc8b15689cd.jpg', 'assets/a86f4b11443f.jpg', 'assets/0325428fbc83.jpg', 'assets/e85bbade139d.jpg', 'assets/bf29548edf23.jpg', 'assets/61d4d9307f05.jpg', 'assets/58e23f201de5.jpg', 'assets/d3fbed11b137.jpg', 'assets/b65d3cc78293.jpg', 'assets/9f9ece96c996.jpg', 'assets/adacfdf53eca.jpg', 'assets/59c6f73ef7b1.jpg', 'assets/2213de638086.jpg', 'assets/d8f7623f48c3.jpg', 'assets/3b69cb7d426c.jpg', 'assets/ad8875c1e495.jpg', 'assets/ebb60f89f383.jpg', 'assets/7fdf2558761e.jpg', 'assets/d1061b06d3d9.jpg', 'assets/2fad9c7369a0.jpg', 'assets/c1169d596dd0.jpg'];
+    const sl = st.sl || 0, csOpen = st.cs === 'mm';
+    const slThumbs = SL.map((src, i) => ({ src, op: i === sl ? 1 : .45, bc: i === sl ? '#26262B' : 'transparent', go: () => this.setState({ sl: i }) }));
+    const jump = id => () => { const el = document.getElementById(id), w = el && el.closest('.cs-wrap'); if (w) w.scrollTo({ top: w.scrollTop + el.getBoundingClientRect().top - w.getBoundingClientRect().top - 70, behavior: 'smooth' }); };
+    const toc = [['Overview','cs-overview'],['My role','cs-role'],['Data','cs-data'],['Approach','cs-approach'],['Results','cs-results'],['The product','cs-product'],['Takeaways','cs-learn'],['Slides','cs-slides']].map(([l, id]) => ({ l, go: jump(id) }));
+    const exOpen = st.cs === 'ex';
+    const exToc = [['Context','ex-overview'],['Results','ex-impact'],['Course chatbot','ex-concierge'],['Calls to lessons','ex-sme'],['APM List','ex-apm'],['SQL course','ex-sql'],['What I learned','ex-learn']].map(([l, id]) => ({ l, go: jump(id) }));
+    return { exOpen, exToc, csOpen, csClose: () => this.setState({ cs: null }), toc, slThumbs, slSrc: SL[sl], slNo: sl + 1, slCount: SL.length, slPrev: () => this.setState({ sl: (sl + SL.length - 1) % SL.length }), slNext: () => this.setState({ sl: (sl + 1) % SL.length }), sprite, logo, work, side, faq, av, avX: st.ax, avY: st.ay, avZ: go ? 9 : st.z, avS: go >= 3 && go <= 5 ? .82 : 1, avDur: st.adur, avEase: st.ease, avHop: st.hop, avOp: go >= 3 && go <= 5 ? 0 : st.op, ...this.doorVals(go === 2 || go === 3 || !!st.dOpen), doorLabel: go && go < 5 ? 'see you inside!' : 'come on in', enter: () => this.enter(), navEnter: e => { e && e.preventDefault && e.preventDefault(); this.enter(); } };
+  }
+}
+</script>
+<script src="js/preact.min.js"></script>
+<script src="js/dc.js"></script>
+</body>
+</html>
