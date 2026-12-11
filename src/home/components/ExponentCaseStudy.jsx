@@ -144,11 +144,15 @@ export default function ExponentCaseStudy({ v }) {
                 boxShadow: '0 30px 60px -30px rgba(40,30,20,.35)',
               }}
             >
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/media/8918c4799272.webp"
-                alt="Exponent"
+              <video
+                src="/media/6a69ee7621bb.mp4"
+                poster="/media/eb956f06f249.webp"
+                muted
+                autoPlay
+                loop
+                playsInline
+                preload="auto"
+                aria-hidden="true"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
             </div>

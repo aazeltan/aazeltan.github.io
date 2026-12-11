@@ -189,7 +189,17 @@ export default function MetaInternCaseStudy({ v }) {
             boxShadow: '0 30px 60px -30px rgba(40,30,20,.35)',
           }}
         >
-          <img src="/media/3e6b70029818.webp" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+          <video
+            src="/media/5b2d5cea57db.mp4"
+            poster="/media/3e6b70029818.webp"
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            style={{ display: 'block', width: '100%', height: 'auto' }}
+          />
         </div>
       </div>
       <div

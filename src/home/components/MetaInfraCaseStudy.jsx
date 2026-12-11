@@ -175,7 +175,17 @@ export default function MetaInfraCaseStudy({ v }) {
             boxShadow: '0 30px 60px -30px rgba(40,30,20,.35)',
           }}
         >
-          <img src="/media/73a75e18f5c6.webp" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+          <video
+            src="/media/8730ba59420e.mp4"
+            poster="/media/73a75e18f5c6.webp"
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            style={{ display: 'block', width: '100%', height: 'auto' }}
+          />
         </div>
       </div>
       <div
