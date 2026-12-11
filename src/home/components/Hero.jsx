@@ -35,7 +35,7 @@ export default function Hero({ v }) {
         >
           data scientist
         </span>{' '}
-        who designs experiments and A/B tests, builds data tools and models people{' '}
+        who uses data to shape strategy and optimize products, builds things people{' '}
         <span
           style={{
             background: 'linear-gradient(transparent 56%, #F1D2C4 56%, #F1D2C4 92%, transparent 92%)',
