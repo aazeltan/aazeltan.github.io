@@ -162,15 +162,29 @@ export default class Home extends Component {
     // coming back out of the playground: step out of the door instead of walking in from the edge
     this.dw = setInterval(() => this.checkDoor(), 400);
     if (!this.checkDoor()) this.wt = setTimeout(() => this.arrive(), 700);
-    // work videos loop forever: some browsers (Safari, Low Power Mode) stop muted
-    // videos at the end or when the tab is hidden, so restart any that stop
-    const seen = new WeakSet();
+    // work videos loop forever. Browsers can stop muted videos at the end, when the tab is hidden, after
+    // going back to this page (back/forward cache), or in Low Power Mode. Some of those leave a video frozen
+    // while it still reports that it is playing, so check that time is actually moving, not just `paused`.
+    const seen = new WeakSet(),
+      last = new WeakMap();
     const play = (v) => {
       v.muted = true;
+      v.playsInline = true;
       const p = v.play();
       p && p.catch(() => {});
     };
-    const scan = () =>
+    const kick = (v) => {
+      // a frozen decoder needs a fresh start: reload from the current point, then play
+      const t = v.currentTime;
+      v.load();
+      try {
+        v.currentTime = t;
+      } catch (e) {
+        /* not seekable yet */
+      }
+      play(v);
+    };
+    const scan = (hard) =>
       document.querySelectorAll('[data-home] video').forEach((v) => {
         if (!seen.has(v)) {
           seen.add(v);
@@ -180,12 +194,27 @@ export default class Home extends Component {
             play(v);
           });
         }
-        if (v.paused && document.visibilityState === 'visible') play(v);
+        if (document.visibilityState !== 'visible') return;
+        if (hard === true) return kick(v);
+        if (v.paused || v.ended) return play(v);
+        const prev = last.get(v) || { t: -1, n: 0, k: 0 };
+        const n = prev.t === v.currentTime ? prev.n + 1 : 0;
+        last.set(v, { t: v.currentTime, n, k: prev.k });
+        // says it's playing but hasn't moved: nudge it, and if it stays stuck, restart it (at most every 10s)
+        if (n === 1) play(v);
+        else if (n >= 3 && Date.now() - prev.k > 10000) {
+          last.set(v, { t: v.currentTime, n: 0, k: Date.now() });
+          kick(v);
+        }
       });
     scan();
-    this.vscan = setInterval(scan, 1000);
+    this.vscan = setInterval(scan, 1500);
     this.onVis = () => document.visibilityState === 'visible' && scan();
     document.addEventListener('visibilitychange', this.onVis);
+    // coming back with the back/forward buttons or a swipe: restart every video from where it was
+    this.onShow = (e) => scan(!!(e && e.persisted));
+    window.addEventListener('pageshow', this.onShow);
+    window.addEventListener('focus', this.onVis);
   }
   checkDoor() {
     let t = 0;
@@ -230,6 +259,8 @@ export default class Home extends Component {
   }
   componentWillUnmount() {
     document.removeEventListener('visibilitychange', this.onVis);
+    window.removeEventListener('pageshow', this.onShow);
+    window.removeEventListener('focus', this.onVis);
     clearInterval(this.vscan);
     clearInterval(this.wi);
     clearInterval(this.dw);
