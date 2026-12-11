@@ -33,17 +33,24 @@ export default class Home extends Component {
     };
     this.hopN = 0;
   }
-  // Click on a case study card: it lifts forward, flips over, and its back grows into the case study page.
-  flipOpen(src, cs, title) {
-    const open = () => this.setState({ cs, sl: 0 });
+  // Click on a case study card: the card lifts and turns, and its other side is the case study itself,
+  // which then zooms out to fill the screen.
+  flipOpen(src, cs) {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!src || reduce || this._flipping || !src.animate) return open();
+    if (!src || reduce || this._flipping || !src.animate) return this.setState({ cs, sl: 0 });
     this._flipping = true;
     const r = src.getBoundingClientRect(),
       W = window.innerWidth,
-      H = window.innerHeight,
-      BG = '#F6F4F1';
+      H = window.innerHeight;
     const rad = parseFloat(getComputedStyle(src).borderTopLeftRadius) || 16;
+    // Mid-air size: the card and the case study page meet at this width, in the middle of the screen.
+    const mid = Math.min(W * 0.5, H * 0.5 * (W / H)),
+      s = mid / r.width,
+      k = mid / W,
+      dx = W / 2 - (r.left + r.width / 2),
+      dy = H / 2 - (r.top + r.height / 2);
+
+    // A copy of the card to animate, with videos swapped for their poster and no blur effects.
     const stage = document.createElement('div');
     Object.assign(stage.style, {
       position: 'fixed',
@@ -52,112 +59,76 @@ export default class Home extends Component {
       pointerEvents: 'none',
       perspective: '1600px',
     });
-    const card = document.createElement('div');
+    const card = src.cloneNode(true);
+    card.querySelectorAll('video').forEach((v) => {
+      const img = document.createElement('img');
+      img.src = v.getAttribute('poster') || '';
+      img.style.cssText = v.style.cssText;
+      v.replaceWith(img);
+    });
+    card.querySelectorAll('*').forEach((el) => {
+      if (el.style.backdropFilter) el.style.backdropFilter = 'none';
+    });
     Object.assign(card.style, {
       position: 'absolute',
       left: r.left + 'px',
       top: r.top + 'px',
       width: r.width + 'px',
       height: r.height + 'px',
-      transformStyle: 'preserve-3d',
+      margin: '0',
       willChange: 'transform',
+      boxShadow: '0 24px 50px -24px rgba(40,30,20,.4)',
     });
-    const face = (el, back) =>
-      Object.assign(el.style, {
-        position: 'absolute',
-        inset: '0',
-        width: '100%',
-        height: '100%',
-        margin: '0',
-        borderRadius: rad + 'px',
-        overflow: 'hidden',
-        backfaceVisibility: 'hidden',
-        WebkitBackfaceVisibility: 'hidden',
-        boxShadow: '0 24px 50px -24px rgba(40,30,20,.4)',
-        transform: back ? 'rotateY(180deg)' : 'translateZ(0)',
-      });
-    // Front: a copy of the card, with videos swapped for their current frame's poster and no blur effects.
-    const front = src.cloneNode(true);
-    front.querySelectorAll('video').forEach((v) => {
-      const img = document.createElement('img');
-      img.src = v.getAttribute('poster') || '';
-      img.style.cssText = v.style.cssText;
-      v.replaceWith(img);
-    });
-    front.querySelectorAll('*').forEach((el) => {
-      if (el.style.backdropFilter) el.style.backdropFilter = 'none';
-    });
-    face(front, false);
-    // Back: the case study title on the page colour.
-    const back = document.createElement('div');
-    face(back, true);
-    Object.assign(back.style, {
-      background: BG,
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-      padding: '0 ' + r.width * 0.09 + 'px',
-      boxSizing: 'border-box',
-      gap: r.width * 0.015 + 'px',
-    });
-    const k = document.createElement('span');
-    k.className = 'script';
-    k.textContent = 'case study';
-    Object.assign(k.style, { fontSize: r.width * 0.032 + 'px', color: '#C4472A' });
-    const t = document.createElement('span');
-    t.className = 'serif';
-    t.textContent = title || '';
-    Object.assign(t.style, {
-      fontSize: r.width * 0.06 + 'px',
-      lineHeight: '1.12',
-      letterSpacing: '-0.02em',
-      color: '#1C1C21',
-    });
-    back.append(k, t);
-    card.append(front, back);
-    // Cover: a page-coloured sheet that grows from the flipped card to the full screen.
-    const cover = document.createElement('div');
-    Object.assign(cover.style, { position: 'absolute', inset: '0', background: BG, visibility: 'hidden' });
-    stage.append(cover, card);
-    document.body.appendChild(stage);
-    src.style.visibility = 'hidden';
-    window.dispatchEvent(new Event('scroll'));
+    stage.appendChild(card);
 
-    const s = Math.min((W * 0.6) / r.width, (H * 0.6) / r.height),
-      dx = W / 2 - (r.left + r.width / 2),
-      dy = H / 2 - (r.top + r.height / 2);
-    const flip = card.animate(
-      [
-        { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg)' },
-        { offset: 0.28, transform: `translate3d(${dx * 0.22}px,${dy * 0.22}px,60px) scale(1.06) rotateY(0deg)` },
-        { transform: `translate3d(${dx}px,${dy}px,0) scale(${s}) rotateY(180deg)` },
-      ],
-      { duration: 720, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' },
-    );
-    const cleanup = () => {
-      stage.remove();
-      src.style.visibility = '';
-      this._flipping = false;
-    };
-    flip.finished.then(() => {
-      const w = r.width * s,
-        h = r.height * s,
-        x = (W - w) / 2,
-        y = (H - h) / 2;
-      cover.style.visibility = 'visible';
-      const grow = cover.animate(
-        [
-          { clipPath: `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${rad * s}px)` },
-          { clipPath: 'inset(0px 0px 0px 0px round 0px)' },
-        ],
-        { duration: 380, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' },
-      );
-      card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
-      grow.finished.then(() => {
-        // The screen is now plain page colour: mount the case study underneath, let it fade in, then clear the stage.
-        stage.style.zIndex = '59';
-        open();
-        setTimeout(cleanup, 520);
+    // Mount the case study first, hidden, so its render cost lands before any motion starts.
+    this.setState({ cs, sl: 0 }, () => {
+      const page = document.querySelector('.cs-wrap');
+      if (!page) {
+        this._flipping = false;
+        return;
+      }
+      Object.assign(page.style, { animation: 'none', visibility: 'hidden' });
+      page.scrollTop = 0;
+      document.body.appendChild(stage);
+      src.style.visibility = 'hidden';
+      window.dispatchEvent(new Event('scroll'));
+      requestAnimationFrame(() => {
+        const half = card.animate(
+          [
+            { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg)' },
+            { offset: 0.4, transform: `translate3d(${dx * 0.3}px,${dy * 0.3}px,50px) scale(1.05) rotateY(0deg)` },
+            { transform: `translate3d(${dx}px,${dy}px,0) scale(${s}) rotateY(90deg)` },
+          ],
+          { duration: 560, easing: 'cubic-bezier(.55,0,.6,1)', fill: 'forwards' },
+        );
+        half.finished.then(() => {
+          stage.remove();
+          src.style.visibility = '';
+          Object.assign(page.style, {
+            visibility: 'visible',
+            overflow: 'hidden',
+            boxShadow: '0 30px 80px -20px rgba(40,30,20,.45)',
+          });
+          const P = 'perspective(' + 1600 / k + 'px) ';
+          const turn = page.animate(
+            [
+              { transform: P + `scale(${k}) rotateY(-90deg)`, borderRadius: rad / k + 'px' },
+              {
+                offset: 0.3,
+                transform: P + `scale(${k}) rotateY(0deg)`,
+                borderRadius: rad / k + 'px',
+                easing: 'cubic-bezier(.3,.6,.25,1)',
+              },
+              { transform: P + 'scale(1) rotateY(0deg)', borderRadius: '0px' },
+            ],
+            { duration: 1500, easing: 'cubic-bezier(.2,.7,.3,1)' },
+          );
+          turn.finished.then(() => {
+            Object.assign(page.style, { overflow: '', boxShadow: '' });
+            this._flipping = false;
+          });
+        });
       });
     });
   }
@@ -574,7 +545,7 @@ export default class Home extends Component {
       ...w,
       open: (e) => {
         if (e && e.preventDefault) e.preventDefault();
-        if (w.cs) this.flipOpen(e && e.currentTarget && e.currentTarget.querySelector('.card'), w.cs, w.title);
+        if (w.cs) this.flipOpen(e && e.currentTarget && e.currentTarget.querySelector('.card'), w.cs);
       },
       hasCs: !!w.cs,
       hasImg: !!w.img && !w.vid,
@@ -597,7 +568,7 @@ export default class Home extends Component {
       role: s.cs ? 'button' : 'presentation',
       tab: s.cs ? '0' : '-1',
       open: s.cs
-        ? (e) => this.flipOpen(e && e.currentTarget && e.currentTarget.querySelector('.pthumb'), s.cs, s.name)
+        ? (e) => this.flipOpen(e && e.currentTarget && e.currentTarget.querySelector('.pthumb'), s.cs)
         : () => {},
     }));
     const AV = [
