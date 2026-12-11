@@ -106,7 +106,7 @@ export default class Home extends Component {
             },
             { transform: `translate3d(${dx}px,${dy}px,0) scale(${s}) rotateY(90deg)` },
           ],
-          { duration: 540, fill: 'forwards' },
+          { duration: 460, fill: 'forwards' },
         );
         half.finished.then(() => {
           stage.remove();
@@ -132,7 +132,7 @@ export default class Home extends Component {
               },
               { transform: P + 'scale(1) rotateY(0deg)', borderRadius: '0px' },
             ],
-            { duration: 1200 },
+            { duration: 1020 },
           );
           turn.finished.then(() => {
             Object.assign(page.style, { overflow: '', boxShadow: '', willChange: '' });
