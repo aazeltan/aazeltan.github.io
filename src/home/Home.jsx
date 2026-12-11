@@ -94,13 +94,19 @@ export default class Home extends Component {
       src.style.visibility = 'hidden';
       window.dispatchEvent(new Event('scroll'));
       requestAnimationFrame(() => {
+        // One continuous motion: the card speeds up into its turn, and the page carries on at the same speed
+        // out of it, then eases into the full-screen zoom.
         const half = card.animate(
           [
-            { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg)' },
-            { offset: 0.4, transform: `translate3d(${dx * 0.3}px,${dy * 0.3}px,50px) scale(1.05) rotateY(0deg)` },
+            { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg)', easing: 'cubic-bezier(.3,0,.4,1)' },
+            {
+              offset: 0.35,
+              transform: `translate3d(${dx * 0.25}px,${dy * 0.25}px,40px) scale(1.04) rotateY(0deg)`,
+              easing: 'cubic-bezier(.45,0,.95,.6)',
+            },
             { transform: `translate3d(${dx}px,${dy}px,0) scale(${s}) rotateY(90deg)` },
           ],
-          { duration: 560, easing: 'cubic-bezier(.55,0,.6,1)', fill: 'forwards' },
+          { duration: 600, fill: 'forwards' },
         );
         half.finished.then(() => {
           stage.remove();
@@ -108,24 +114,29 @@ export default class Home extends Component {
           Object.assign(page.style, {
             visibility: 'visible',
             overflow: 'hidden',
+            willChange: 'transform',
             boxShadow: '0 30px 80px -20px rgba(40,30,20,.45)',
           });
           const P = 'perspective(' + 1600 / k + 'px) ';
           const turn = page.animate(
             [
-              { transform: P + `scale(${k}) rotateY(-90deg)`, borderRadius: rad / k + 'px' },
               {
-                offset: 0.3,
+                transform: P + `scale(${k}) rotateY(-90deg)`,
+                borderRadius: rad / k + 'px',
+                easing: 'cubic-bezier(.05,.6,.35,1)',
+              },
+              {
+                offset: 0.32,
                 transform: P + `scale(${k}) rotateY(0deg)`,
                 borderRadius: rad / k + 'px',
-                easing: 'cubic-bezier(.3,.6,.25,1)',
+                easing: 'cubic-bezier(.5,0,.2,1)',
               },
               { transform: P + 'scale(1) rotateY(0deg)', borderRadius: '0px' },
             ],
-            { duration: 1500, easing: 'cubic-bezier(.2,.7,.3,1)' },
+            { duration: 1600 },
           );
           turn.finished.then(() => {
-            Object.assign(page.style, { overflow: '', boxShadow: '' });
+            Object.assign(page.style, { overflow: '', boxShadow: '', willChange: '' });
             this._flipping = false;
           });
         });
