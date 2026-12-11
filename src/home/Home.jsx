@@ -117,21 +117,6 @@ export default class Home extends Component {
             willChange: 'transform',
             boxShadow: '0 30px 80px -20px rgba(40,30,20,.45)',
           });
-          // fade the homepage out behind the zooming page, so only the case study is left
-          const veil = document.createElement('div');
-          Object.assign(veil.style, {
-            position: 'fixed',
-            inset: '0',
-            zIndex: '59',
-            background: '#F6F4F1',
-            pointerEvents: 'none',
-          });
-          page.parentNode.insertBefore(veil, page);
-          veil.animate([{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1, offset: 0.7 }, { opacity: 1 }], {
-            duration: 1200,
-            easing: 'ease-in-out',
-            fill: 'forwards',
-          });
           const P = 'perspective(' + 1600 / k + 'px) ';
           const turn = page.animate(
             [
@@ -152,7 +137,6 @@ export default class Home extends Component {
           );
           turn.finished.then(() => {
             Object.assign(page.style, { overflow: '', boxShadow: '', willChange: '' });
-            veil.remove();
             this._flipping = false;
           });
         });
