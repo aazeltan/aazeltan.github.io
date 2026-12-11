@@ -1603,7 +1603,7 @@ export default class Playground extends Component {
     // stirring (stage 13) blends the espresso and milk into one latte colour
     const mix = st < 13 ? 0 : st === 13 ? Math.max(0, Math.min(1, (f - 5) / 26)) : 1;
     const hx2 = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)),
-      LATTE = hx2('#C9A07A');
+      LATTE = hx2('#DDB68C');
     const lerpC = (c, t) => {
       const a = hx2(c);
       return 'rgb(' + a.map((v, i) => Math.round(v + (LATTE[i] - v) * t)).join(',') + ')';
@@ -1621,9 +1621,9 @@ export default class Playground extends Component {
       }
       R(142, top, 16, 1, lerpC('#E9D4B8', 1 - mix));
       if (mix >= 1) {
-        R(142, top, 16, 1, '#E3C8A6');
-        R(144, top + 1, 3, 1, '#D6B38E');
-        R(151, top + 1, 4, 1, '#D6B38E');
+        R(142, top, 16, 1, '#F1E0C8');
+        R(144, top + 1, 3, 1, '#E3C49F');
+        R(151, top + 1, 4, 1, '#E3C49F');
       }
     } else {
       if (milkL) {
