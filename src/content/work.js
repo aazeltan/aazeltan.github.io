@@ -19,7 +19,7 @@ export const work = [
     company: 'Exponent',
     year: '2025 – 2026',
     role: 'AI Product Manager Intern',
-    title: 'Building the AI tools behind how Exponent makes its courses',
+    title: 'Rebuilding Exponent’s course workflow with AI',
     cs: 'ex',
     img: '/media/8918c4799272.webp',
     vid: '/media/6a69ee7621bb.mp4',
