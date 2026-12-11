@@ -8,6 +8,7 @@ import Door from './components/Door.jsx';
 import MarketMoodCaseStudy from './components/MarketMoodCaseStudy.jsx';
 import ExponentCaseStudy from './components/ExponentCaseStudy.jsx';
 import MetaInternCaseStudy from './components/MetaInternCaseStudy.jsx';
+import CaseHint from './components/CaseHint.jsx';
 import SteerabilityCaseStudy from './components/SteerabilityCaseStudy.jsx';
 import Footer from './components/Footer.jsx';
 import './home.css';
@@ -814,6 +815,7 @@ export default class Home extends Component {
         </div>
         <Sprite v={v} />
         <Nav v={v} />
+        <CaseHint />
         <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 24px' }}>
           <Hero v={v} />
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
