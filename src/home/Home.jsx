@@ -33,7 +33,7 @@ export default class Home extends Component {
     };
     this.hopN = 0;
   }
-  // Click on a case study card: it lifts forward, flips over, then the case study opens from its back.
+  // Click on a case study card: it lifts forward, flips over, and its back grows into the case study page.
   flipOpen(src, cs, title) {
     const open = () => this.setState({ cs, sl: 0 });
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,18 +41,26 @@ export default class Home extends Component {
     this._flipping = true;
     const r = src.getBoundingClientRect(),
       W = window.innerWidth,
-      H = window.innerHeight;
-    const radius = getComputedStyle(src).borderRadius;
+      H = window.innerHeight,
+      BG = '#F6F4F1';
+    const rad = parseFloat(getComputedStyle(src).borderTopLeftRadius) || 16;
+    const stage = document.createElement('div');
+    Object.assign(stage.style, {
+      position: 'fixed',
+      inset: '0',
+      zIndex: '70',
+      pointerEvents: 'none',
+      perspective: '1600px',
+    });
     const card = document.createElement('div');
     Object.assign(card.style, {
-      position: 'fixed',
+      position: 'absolute',
       left: r.left + 'px',
       top: r.top + 'px',
       width: r.width + 'px',
       height: r.height + 'px',
-      zIndex: '70',
       transformStyle: 'preserve-3d',
-      pointerEvents: 'none',
+      willChange: 'transform',
     });
     const face = (el, back) =>
       Object.assign(el.style, {
@@ -61,23 +69,30 @@ export default class Home extends Component {
         width: '100%',
         height: '100%',
         margin: '0',
-        borderRadius: radius,
+        borderRadius: rad + 'px',
         overflow: 'hidden',
         backfaceVisibility: 'hidden',
         WebkitBackfaceVisibility: 'hidden',
-        boxShadow: '0 30px 60px -20px rgba(40,30,20,.35)',
-        transform: back ? 'rotateY(180deg)' : 'none',
+        boxShadow: '0 24px 50px -24px rgba(40,30,20,.4)',
+        transform: back ? 'rotateY(180deg)' : 'translateZ(0)',
       });
+    // Front: a copy of the card, with videos swapped for their current frame's poster and no blur effects.
     const front = src.cloneNode(true);
     front.querySelectorAll('video').forEach((v) => {
-      v.muted = true;
-      v.play && v.play().catch(() => {});
+      const img = document.createElement('img');
+      img.src = v.getAttribute('poster') || '';
+      img.style.cssText = v.style.cssText;
+      v.replaceWith(img);
+    });
+    front.querySelectorAll('*').forEach((el) => {
+      if (el.style.backdropFilter) el.style.backdropFilter = 'none';
     });
     face(front, false);
+    // Back: the case study title on the page colour.
     const back = document.createElement('div');
     face(back, true);
-    back.style.background = '#F6F4F1';
     Object.assign(back.style, {
+      background: BG,
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'center',
@@ -100,38 +115,49 @@ export default class Home extends Component {
     });
     back.append(k, t);
     card.append(front, back);
-    document.body.appendChild(card);
+    // Cover: a page-coloured sheet that grows from the flipped card to the full screen.
+    const cover = document.createElement('div');
+    Object.assign(cover.style, { position: 'absolute', inset: '0', background: BG, visibility: 'hidden' });
+    stage.append(cover, card);
+    document.body.appendChild(stage);
     src.style.visibility = 'hidden';
     window.dispatchEvent(new Event('scroll'));
-    const s = Math.min((W * 0.62) / r.width, (H * 0.62) / r.height),
+
+    const s = Math.min((W * 0.6) / r.width, (H * 0.6) / r.height),
       dx = W / 2 - (r.left + r.width / 2),
       dy = H / 2 - (r.top + r.height / 2);
-    const P = 'perspective(1800px) ';
     const flip = card.animate(
       [
-        { transform: P + 'translate(0,0) scale(1) rotateY(0deg)' },
-        {
-          offset: 0.35,
-          transform: P + `translate(${dx * 0.45}px,${dy * 0.45}px) scale(${1 + (s - 1) * 0.55}) rotateY(0deg)`,
-        },
-        { transform: P + `translate(${dx}px,${dy}px) scale(${s}) rotateY(180deg)` },
+        { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg)' },
+        { offset: 0.28, transform: `translate3d(${dx * 0.22}px,${dy * 0.22}px,60px) scale(1.06) rotateY(0deg)` },
+        { transform: `translate3d(${dx}px,${dy}px,0) scale(${s}) rotateY(180deg)` },
       ],
-      { duration: 850, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' },
+      { duration: 720, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' },
     );
+    const cleanup = () => {
+      stage.remove();
+      src.style.visibility = '';
+      this._flipping = false;
+    };
     flip.finished.then(() => {
-      open();
-      const sc = Math.max(W / (r.width * s), H / (r.height * s)) * 1.05;
-      const grow = card.animate(
+      const w = r.width * s,
+        h = r.height * s,
+        x = (W - w) / 2,
+        y = (H - h) / 2;
+      cover.style.visibility = 'visible';
+      const grow = cover.animate(
         [
-          { transform: P + `translate(${dx}px,${dy}px) scale(${s}) rotateY(180deg)`, opacity: 1 },
-          { transform: P + `translate(${dx}px,${dy}px) scale(${s * sc}) rotateY(180deg)`, opacity: 0 },
+          { clipPath: `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${rad * s}px)` },
+          { clipPath: 'inset(0px 0px 0px 0px round 0px)' },
         ],
-        { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' },
+        { duration: 380, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' },
       );
+      card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
       grow.finished.then(() => {
-        card.remove();
-        src.style.visibility = '';
-        this._flipping = false;
+        // The screen is now plain page colour: mount the case study underneath, let it fade in, then clear the stage.
+        stage.style.zIndex = '59';
+        open();
+        setTimeout(cleanup, 520);
       });
     });
   }
