@@ -33,6 +33,108 @@ export default class Home extends Component {
     };
     this.hopN = 0;
   }
+  // Click on a case study card: it lifts forward, flips over, then the case study opens from its back.
+  flipOpen(src, cs, title) {
+    const open = () => this.setState({ cs, sl: 0 });
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!src || reduce || this._flipping || !src.animate) return open();
+    this._flipping = true;
+    const r = src.getBoundingClientRect(),
+      W = window.innerWidth,
+      H = window.innerHeight;
+    const radius = getComputedStyle(src).borderRadius;
+    const card = document.createElement('div');
+    Object.assign(card.style, {
+      position: 'fixed',
+      left: r.left + 'px',
+      top: r.top + 'px',
+      width: r.width + 'px',
+      height: r.height + 'px',
+      zIndex: '70',
+      transformStyle: 'preserve-3d',
+      pointerEvents: 'none',
+    });
+    const face = (el, back) =>
+      Object.assign(el.style, {
+        position: 'absolute',
+        inset: '0',
+        width: '100%',
+        height: '100%',
+        margin: '0',
+        borderRadius: radius,
+        overflow: 'hidden',
+        backfaceVisibility: 'hidden',
+        WebkitBackfaceVisibility: 'hidden',
+        boxShadow: '0 30px 60px -20px rgba(40,30,20,.35)',
+        transform: back ? 'rotateY(180deg)' : 'none',
+      });
+    const front = src.cloneNode(true);
+    front.querySelectorAll('video').forEach((v) => {
+      v.muted = true;
+      v.play && v.play().catch(() => {});
+    });
+    face(front, false);
+    const back = document.createElement('div');
+    face(back, true);
+    back.style.background = '#F6F4F1';
+    Object.assign(back.style, {
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      padding: '0 ' + r.width * 0.09 + 'px',
+      boxSizing: 'border-box',
+      gap: r.width * 0.015 + 'px',
+    });
+    const k = document.createElement('span');
+    k.className = 'script';
+    k.textContent = 'case study';
+    Object.assign(k.style, { fontSize: r.width * 0.032 + 'px', color: '#C4472A' });
+    const t = document.createElement('span');
+    t.className = 'serif';
+    t.textContent = title || '';
+    Object.assign(t.style, {
+      fontSize: r.width * 0.06 + 'px',
+      lineHeight: '1.12',
+      letterSpacing: '-0.02em',
+      color: '#1C1C21',
+    });
+    back.append(k, t);
+    card.append(front, back);
+    document.body.appendChild(card);
+    src.style.visibility = 'hidden';
+    window.dispatchEvent(new Event('scroll'));
+    const s = Math.min((W * 0.62) / r.width, (H * 0.62) / r.height),
+      dx = W / 2 - (r.left + r.width / 2),
+      dy = H / 2 - (r.top + r.height / 2);
+    const P = 'perspective(1800px) ';
+    const flip = card.animate(
+      [
+        { transform: P + 'translate(0,0) scale(1) rotateY(0deg)' },
+        {
+          offset: 0.35,
+          transform: P + `translate(${dx * 0.45}px,${dy * 0.45}px) scale(${1 + (s - 1) * 0.55}) rotateY(0deg)`,
+        },
+        { transform: P + `translate(${dx}px,${dy}px) scale(${s}) rotateY(180deg)` },
+      ],
+      { duration: 850, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' },
+    );
+    flip.finished.then(() => {
+      open();
+      const sc = Math.max(W / (r.width * s), H / (r.height * s)) * 1.05;
+      const grow = card.animate(
+        [
+          { transform: P + `translate(${dx}px,${dy}px) scale(${s}) rotateY(180deg)`, opacity: 1 },
+          { transform: P + `translate(${dx}px,${dy}px) scale(${s * sc}) rotateY(180deg)`, opacity: 0 },
+        ],
+        { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' },
+      );
+      grow.finished.then(() => {
+        card.remove();
+        src.style.visibility = '';
+        this._flipping = false;
+      });
+    });
+  }
   componentDidMount() {
     this.tt = [];
     this.wi = setInterval(() => {
@@ -446,7 +548,7 @@ export default class Home extends Component {
       ...w,
       open: (e) => {
         if (e && e.preventDefault) e.preventDefault();
-        if (w.cs) this.setState({ cs: w.cs });
+        if (w.cs) this.flipOpen(e && e.currentTarget && e.currentTarget.querySelector('.card'), w.cs, w.title);
       },
       hasCs: !!w.cs,
       hasImg: !!w.img && !w.vid,
@@ -468,7 +570,9 @@ export default class Home extends Component {
       cls: s.cs ? 'cs' : 'static',
       role: s.cs ? 'button' : 'presentation',
       tab: s.cs ? '0' : '-1',
-      open: s.cs ? () => this.setState({ cs: s.cs, sl: 0 }) : () => {},
+      open: s.cs
+        ? (e) => this.flipOpen(e && e.currentTarget && e.currentTarget.querySelector('.pthumb'), s.cs, s.name)
+        : () => {},
     }));
     const AV = [
       [

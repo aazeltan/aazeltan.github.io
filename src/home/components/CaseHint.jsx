@@ -15,7 +15,8 @@ export default function CaseHint() {
     if (window.matchMedia && window.matchMedia('(hover: none)').matches) return undefined;
     const move = (e) => {
       const el = e.target.closest && e.target.closest('[data-hint]');
-      const id = el && !el.closest('.cs-wrap') ? el.getAttribute('data-hint') : null;
+      const id =
+        el && !el.closest('.cs-wrap') && !document.querySelector('.cs-wrap') ? el.getAttribute('data-hint') : null;
       setHint(id && HINTS[id] ? { id, x: e.clientX, y: e.clientY } : null);
     };
     const leave = () => setHint(null);
