@@ -98,15 +98,15 @@ export default class Home extends Component {
         // out of it, then eases into the full-screen zoom.
         const half = card.animate(
           [
-            { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg)', easing: 'cubic-bezier(.3,0,.4,1)' },
+            { transform: 'translate3d(0,0,0) scale(1) rotateY(0deg)', easing: 'cubic-bezier(.4,0,.8,.6)' },
             {
-              offset: 0.35,
+              offset: 0.33,
               transform: `translate3d(${dx * 0.25}px,${dy * 0.25}px,40px) scale(1.04) rotateY(0deg)`,
-              easing: 'cubic-bezier(.45,0,.95,.6)',
+              easing: 'linear',
             },
             { transform: `translate3d(${dx}px,${dy}px,0) scale(${s}) rotateY(90deg)` },
           ],
-          { duration: 600, fill: 'forwards' },
+          { duration: 540, fill: 'forwards' },
         );
         half.finished.then(() => {
           stage.remove();
@@ -123,17 +123,17 @@ export default class Home extends Component {
               {
                 transform: P + `scale(${k}) rotateY(-90deg)`,
                 borderRadius: rad / k + 'px',
-                easing: 'cubic-bezier(.05,.6,.35,1)',
+                easing: 'linear',
               },
               {
-                offset: 0.32,
+                offset: 0.3,
                 transform: P + `scale(${k}) rotateY(0deg)`,
                 borderRadius: rad / k + 'px',
-                easing: 'cubic-bezier(.5,0,.2,1)',
+                easing: 'cubic-bezier(.3,0,.2,1)',
               },
               { transform: P + 'scale(1) rotateY(0deg)', borderRadius: '0px' },
             ],
-            { duration: 1600 },
+            { duration: 1200 },
           );
           turn.finished.then(() => {
             Object.assign(page.style, { overflow: '', boxShadow: '', willChange: '' });
