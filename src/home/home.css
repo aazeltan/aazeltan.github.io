@@ -20,6 +20,9 @@ label,
 .obj,
 .obj *,
 [role='button'],
+[role='button'] *,
+.prow.cs,
+.prow.cs *,
 [style*='cursor: pointer'],
 [style*='cursor: pointer'] * {
   cursor:
