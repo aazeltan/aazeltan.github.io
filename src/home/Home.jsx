@@ -8,6 +8,7 @@ import Door from './components/Door.jsx';
 import MarketMoodCaseStudy from './components/MarketMoodCaseStudy.jsx';
 import ExponentCaseStudy from './components/ExponentCaseStudy.jsx';
 import MetaInternCaseStudy from './components/MetaInternCaseStudy.jsx';
+import MetaInfraCaseStudy from './components/MetaInfraCaseStudy.jsx';
 import CaseHint from './components/CaseHint.jsx';
 import SteerabilityCaseStudy from './components/SteerabilityCaseStudy.jsx';
 import Footer from './components/Footer.jsx';
@@ -829,6 +830,18 @@ export default class Home extends Component {
       ['SQL course', 'ex-sql'],
       ['What I learned', 'ex-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
+    const mfOpen = st.cs === 'mf';
+    const mfToc = [
+      ['Overview', 'mf-overview'],
+      ['Pricing regressions', 'mf-reg'],
+      ['Capacity experiments', 'mf-cap'],
+      ['Launch measurement', 'mf-launch'],
+      ['GPU experiment costs', 'mf-gpu'],
+      ['Durability', 'mf-dur'],
+      ['Data tools', 'mf-tools'],
+      ['Rigor', 'mf-rigor'],
+      ['Takeaways', 'mf-learn'],
+    ].map(([l, id]) => ({ l, go: jump(id) }));
     const miOpen = st.cs === 'mi';
     const miToc = [
       ['Overview', 'mi-overview'],
@@ -854,6 +867,8 @@ export default class Home extends Component {
       ['Takeaways', 'st-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
     return {
+      mfOpen,
+      mfToc,
       miOpen,
       miToc,
       stOpen,
@@ -978,7 +993,7 @@ export default class Home extends Component {
         </div>
         <Door v={v} />
         <MarketMoodCaseStudy v={v} /> <ExponentCaseStudy v={v} /> <SteerabilityCaseStudy v={v} />{' '}
-        <MetaInternCaseStudy v={v} />{' '}
+        <MetaInternCaseStudy v={v} /> <MetaInfraCaseStudy v={v} />{' '}
         <a
           data-enter="1"
           href="/playground.html"

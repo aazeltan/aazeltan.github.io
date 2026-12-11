@@ -8,6 +8,7 @@ export const work = [
     company: 'Meta',
     year: '2026 – Present',
     role: 'Data Scientist, Ads Infra',
+    cs: 'mf',
     title: 'Making Meta’s ads serving infrastructure more efficient',
     logo: META_LOGO,
     img: '/media/73a75e18f5c6.webp',
