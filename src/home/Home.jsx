@@ -110,7 +110,6 @@ export default class Home extends Component {
         );
         half.finished.then(() => {
           stage.remove();
-          src.style.visibility = '';
           Object.assign(page.style, {
             visibility: 'visible',
             overflow: 'hidden',
@@ -137,6 +136,7 @@ export default class Home extends Component {
           );
           turn.finished.then(() => {
             Object.assign(page.style, { overflow: '', boxShadow: '', willChange: '' });
+            src.style.visibility = '';
             this._flipping = false;
           });
         });
