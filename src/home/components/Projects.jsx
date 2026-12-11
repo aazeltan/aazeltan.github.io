@@ -9,7 +9,6 @@ export default function Projects({ v }) {
           role={s.role}
           tabIndex={s.tab}
           onClick={s.open}
-          data-hint={s.cs || undefined}
           style={{
             display: 'grid',
             gridTemplateColumns: '400px minmax(0, 1fr)',
@@ -84,6 +83,18 @@ export default function Projects({ v }) {
                     {g.t}
                   </span>
                 ))}
+              </span>
+            )}{' '}
+            {s.hasCs && (
+              <span
+                className="cslink"
+                style={{
+                  marginTop: '8px',
+                  fontFamily: 'Figtree, Inter, sans-serif',
+                  fontSize: '14px',
+                }}
+              >
+                Read the case study <span className="arr">→</span>
               </span>
             )}{' '}
           </div>
