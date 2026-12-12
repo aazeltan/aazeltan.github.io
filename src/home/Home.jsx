@@ -975,7 +975,16 @@ export default class Home extends Component {
         <CaseHint />
         <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 24px' }}>
           <Hero v={v} />
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '16px',
+              marginBottom: '32px',
+              width: 'min(1240px, calc(100vw - 48px))',
+              marginLeft: 'calc(50% - min(620px, 50vw - 24px))',
+            }}
+          >
             <span className="script" style={{ fontSize: '14px', color: '#686A71' }}>
               work
             </span>

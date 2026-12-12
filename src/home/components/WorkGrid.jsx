@@ -5,8 +5,10 @@ export default function WorkGrid({ v }) {
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-        gap: '68px 20px',
+        gap: '76px 24px',
         paddingBottom: '120px',
+        width: 'min(1240px, calc(100vw - 48px))',
+        marginLeft: 'calc(50% - min(620px, 50vw - 24px))',
       }}
     >
       {work.map((w, wIndex) => (
