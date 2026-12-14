@@ -2,7 +2,7 @@ export default function Footer({ v }) {
   return (
     <footer>
       <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 24px 36px' }}>
-        <div style={{ height: '1px', background: '#D2CEC6', marginBottom: '56px' }} />
+        <div style={{ height: '1px', background: '#BFB9AF', marginBottom: '56px' }} />
         <div
           style={{
             display: 'flex',
