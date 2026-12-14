@@ -150,6 +150,13 @@ export default class Home extends Component {
       if (this.state.walking) this.setState({ wf: 1 - this.state.wf });
     }, 140);
     this.onScroll = () => {
+      if (this.state.go >= 2 && this.state.go <= 4 && !this.chasing) {
+        this.chasing = true;
+        requestAnimationFrame(() => {
+          this.chasing = false;
+          this.chaseDoor();
+        });
+      }
       clearTimeout(this.st);
       this.st = setTimeout(() => {
         if (!this.state.go && !this.busy && !this.inView()) this.arrive();
@@ -494,41 +501,57 @@ export default class Home extends Component {
       });
     });
   }
+  // the doorway in page coordinates. The door is pinned to the window, so this changes as the page scrolls.
+  doorXY() {
+    const v = this.view();
+    return [v.W - 74 - 18, v.Y + v.H - 57];
+  }
+  // the page scrolled while the sprite is heading for the door: aim at where the door is now, keeping the
+  // original arrival time, and keep it in the doorway while it steps through
+  chaseDoor() {
+    const go = this.state.go;
+    if (go !== 2 && go !== 3 && go !== 4) return;
+    const [tx, ty] = this.doorXY();
+    if (go !== 2) {
+      if (this.state.ax !== tx || this.state.ay !== ty) this.setState({ adur: 0, ax: tx, ay: ty });
+      return;
+    }
+    if (!this.doorThen) return;
+    // a CSS transition that gets a new target carries on from wherever it is now
+    this.move(tx, ty, Math.max(0.15, (this.doorEnd - Date.now()) / 1000), 'walk', this.doorThen);
+  }
   enter() {
     if (this.state.go) return;
     clearTimeout(this.wt);
-    const v = this.view();
+    this.doorThen = null;
     // 1. the door swings open
     this.setState({ go: 2, z: 9, op: 1 });
     // 2. hop down to the doorway (door: 84px wide, 36px from the right, on the bottom edge)
     this.tt.push(
-      setTimeout(
-        () =>
-          this.move(
-            v.W - 74 - 18,
-            v.Y + v.H - 57,
-            Math.min(2.2, Math.max(0.5, Math.hypot(v.W - 92 - this.state.ax, v.Y + v.H - 57 - this.state.ay) / 220)),
-            'walk',
-            () => {
-              // 3. step through: shrink into the light and fade
-              this.setState({ go: 3 });
-              this.tt.push(setTimeout(() => this.setState({ go: 4 }), 450));
-              this.tt.push(
-                setTimeout(() => {
-                  const a = typeof document === 'undefined' ? null : document.querySelector('[data-enter]');
-                  if (a) a.click();
-                }, 880),
-              );
-              this.tt.push(
-                setTimeout(() => {
-                  this.setState({ go: 0, z: 3, op: 0 });
-                  this.arrive();
-                }, 1750),
-              );
-            },
-          ),
-        350,
-      ),
+      setTimeout(() => {
+        const [tx, ty] = this.doorXY(),
+          dur = Math.min(2.2, Math.max(0.5, Math.hypot(tx - this.state.ax, ty - this.state.ay) / 220));
+        this.doorEnd = Date.now() + dur * 1000;
+        this.doorThen = () => {
+          // 3. step through: shrink into the light and fade
+          this.setState({ go: 3 });
+          this.tt.push(setTimeout(() => this.setState({ go: 4 }), 450));
+          this.tt.push(
+            setTimeout(() => {
+              const a = typeof document === 'undefined' ? null : document.querySelector('[data-enter]');
+              if (a) a.click();
+            }, 880),
+          );
+          this.tt.push(
+            setTimeout(() => {
+              this.doorThen = null;
+              this.setState({ go: 0, z: 3, op: 0 });
+              this.arrive();
+            }, 1750),
+          );
+        };
+        this.move(tx, ty, dur, 'walk', this.doorThen);
+      }, 350),
     );
   }
   // pixel door: closed / half-open / open frames; the half frame flashes for a moment whenever it swings
