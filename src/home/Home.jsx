@@ -988,14 +988,14 @@ export default class Home extends Component {
             <span className="script" style={{ fontSize: '14px', color: '#686A71' }}>
               work
             </span>
-            <span style={{ flex: '1', height: '1px', background: '#BFB9AF' }} />
+            <span style={{ flex: '1', height: '1px', background: '#C9C4BB' }} />
           </div>
           <WorkGrid v={v} />
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
             <span className="script" style={{ fontSize: '14px', color: '#686A71' }}>
               projects
             </span>
-            <span style={{ flex: '1', height: '1px', background: '#BFB9AF' }} />
+            <span style={{ flex: '1', height: '1px', background: '#C9C4BB' }} />
           </div>
           <Projects v={v} />
         </div>
