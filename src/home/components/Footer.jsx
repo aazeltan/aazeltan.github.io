@@ -86,9 +86,6 @@ export default function Footer({ v }) {
                 </svg>
               </a>
             </div>
-            <a className="resume mono" href="/Aazel_Tan_Resume.pdf" target="_blank" rel="noopener">
-              Resume <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </div>
         <div
