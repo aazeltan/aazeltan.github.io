@@ -856,12 +856,13 @@ export default class Home extends Component {
     const mfOpen = st.cs === 'mf';
     const mfToc = [
       ['Overview', 'mf-overview'],
-      ['Measuring losses', 'mf-reg'],
+      ['Pricing regressions', 'mf-reg'],
       ['Capacity experiments', 'mf-cap'],
-      ['Launch tests', 'mf-launch'],
-      ['GPU costs', 'mf-gpu'],
-      ['Long-term value', 'mf-dur'],
+      ['Launch measurement', 'mf-launch'],
+      ['GPU experiment costs', 'mf-gpu'],
+      ['Durability', 'mf-dur'],
       ['Data tools', 'mf-tools'],
+      ['Rigor', 'mf-rigor'],
       ['Takeaways', 'mf-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
     const miOpen = st.cs === 'mi';
