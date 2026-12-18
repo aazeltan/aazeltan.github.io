@@ -119,15 +119,6 @@ const tools = [
   ],
 ];
 
-const rigor = [
-  'Audited launch records one by one before they could enter the attribution, and excluded launches that were reverted, abandoned or never shipped.',
-  'Caught a query comparing against a date that didn’t exist yet, which showed up as a blank bar rather than an error.',
-  'Fixed a chart that showed values at one-hundredth of their real size, and a rounding bug that turned exactly 10% into just under 10%.',
-  'Found that a dashboard explainer overstated how completely costs were allocated, and reported it.',
-  'Reviewed partners’ code and flagged double counting in a GPU efficiency calculation, which changed the reviewed default.',
-  'When a change I shipped affected a leadership-facing number more broadly than intended, I wrote the rollbacks for both dashboard versions and checked everything was restored.',
-];
-
 // the main judgment call in each workstream, shown at the end of its section
 const calls = {
   'mf-reg': [
@@ -536,20 +527,6 @@ export default function MetaInfraCaseStudy({ v }) {
               source control with tests and rollback docs.
             </p>
             <Call id="mf-tools" />
-          </section>
-          <section id="mf-rigor" className="cs-sec">
-            <span className="cs-eyebrow">Rigor</span>
-            <h3>The less visible work.</h3>
-            <p>
-              A lot of the job was making sure an answer was right before anyone used it. I worked with infrastructure
-              engineers, capacity planners, finance partners and launch owners, including following up with around 20
-              launch owners one by one.
-            </p>
-            <ul>
-              {rigor.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
           </section>
           <section id="mf-learn" className="cs-sec">
             <span className="cs-eyebrow">Takeaways</span>

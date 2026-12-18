@@ -862,7 +862,6 @@ export default class Home extends Component {
       ['GPU experiment costs', 'mf-gpu'],
       ['Durability', 'mf-dur'],
       ['Data tools', 'mf-tools'],
-      ['Rigor', 'mf-rigor'],
       ['Takeaways', 'mf-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
     const miOpen = st.cs === 'mi';
