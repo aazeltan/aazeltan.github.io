@@ -2112,19 +2112,34 @@ export default class Playground extends Component {
     const fd = [
       [
         'Pink coconut water',
-        'The pink kind',
+        'Harmless Harvest, with pulp',
         'It turns pink on its own. Nothing is added, which I still find very cool.',
         'bottle',
       ],
-      ['2% lactose-free milk', 'For the iced latte', 'There is always a spare carton behind this one.', 'carton'],
-      ['Chobani Greek yogurt', 'Plain or vanilla', 'Breakfast most days, with whatever fruit is around.', 'cups'],
-      ['Kimchi', 'A big jar', 'Kimchi fried rice is never more than ten minutes away.', 'jar'],
+      [
+        '2% lactose-free milk',
+        'Trader Joe’s organic',
+        'For the iced latte. There is always a spare carton behind this one.',
+        'carton',
+      ],
+      [
+        'Chobani Greek yogurt',
+        'Nonfat plain, the big tub',
+        'Breakfast most days, with whatever fruit is around.',
+        'cups',
+      ],
+      ['Kimchi', 'bibigo napa cabbage', 'Kimchi fried rice is never more than ten minutes away.', 'jar'],
       ['Chili crisp', 'Lao Gan Ma', 'Eggs, noodles, rice. It goes on most things.', 'crisp'],
-      ['Dark chocolate', 'Trader Joe’s', 'One square after dinner. Sometimes three.', 'bar'],
+      [
+        'Dark chocolate bark',
+        'Trader Joe’s, with almond, pretzel & sea salt',
+        'One piece after dinner. Sometimes three.',
+        'bar',
+      ],
       [
         'Lay’s sour cream & onion',
-        'Not a fridge thing',
-        'It lives in here so I have to open a door to get to it. It doesn’t help.',
+        'Kept in the fridge on purpose',
+        'Chips are better cold. Try it once and you’ll get it.',
         'chips',
       ],
     ];
