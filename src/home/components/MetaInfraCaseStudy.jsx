@@ -235,9 +235,10 @@ export default function MetaInfraCaseStudy({ v }) {
             maxWidth: '700px',
           }}
         >
-          Every ad you see was picked by a ranking system running on a huge fleet of CPUs and GPUs. My team tracks how
-          much ranking work that fleet does and what it’s worth. In my first six months I built the methods that put a
-          dollar value on it, ran the experiments behind them, and shipped them as tools other people use every day.
+          Every ad on Facebook and Instagram is picked by a ranking system that runs on thousands of CPUs and GPUs. My
+          team keeps track of how much ranking those machines do and how much revenue comes from it. A lot of my work is
+          figuring out what extra computing power is actually worth, and putting those numbers on dashboards the team
+          checks every day.
         </p>
         <div
           style={{
