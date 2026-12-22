@@ -3,9 +3,8 @@
 // each item: which shelf, where along it, and how big its button is
 const SPOTS = {
   bottle: [0, 34, 44, 128],
-  carton: [0, 96, 64, 138],
-  yakult: [0, 180, 74, 52],
-  cups: [0, 276, 104, 58],
+  carton: [0, 116, 64, 138],
+  cups: [0, 240, 104, 58],
   jar: [1, 34, 92, 96],
   crisp: [1, 148, 64, 76],
   bar: [1, 238, 132, 40],
@@ -71,27 +70,10 @@ function Drawing({ kind }) {
               lineHeight: '20px',
             })}
           >
-            OAT
+            2%
           </div>
         </>
       );
-    case 'yakult':
-      return [0, 1, 2].map((i) => (
-        <div key={i} style={abs({ left: i * 25, top: 0, width: 22, height: 52 })}>
-          <div style={abs({ left: 3, top: 0, width: 16, height: 6, borderRadius: 2, background: '#D8403A' })} />
-          <div
-            style={abs({
-              left: 1,
-              top: 6,
-              width: 20,
-              height: 46,
-              borderRadius: '9px 9px 5px 5px',
-              background: 'linear-gradient(90deg,#E7E2DA,#FFFFFF 45%,#EDE8E0)',
-              clipPath: 'polygon(10% 0,90% 0,100% 30%,80% 55%,100% 80%,100% 100%,0 100%,0 80%,20% 55%,0 30%)',
-            })}
-          />
-        </div>
-      ));
     case 'cups':
       return [0, 1].map((i) => (
         <div key={i} style={abs({ left: i * 54, top: 0, width: 50, height: 58 })}>

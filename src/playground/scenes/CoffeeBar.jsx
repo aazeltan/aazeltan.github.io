@@ -119,7 +119,7 @@ export default function CoffeeBar({ v }) {
             <div style={{ fontFamily: 'Newsreader, serif', fontSize: '32px', lineHeight: '1.1' }}>
               Make an iced latte
             </div>
-            <div style={{ fontSize: '15px', color: '#5E5850' }}>My usual: iced latte, oat milk, extra shot.</div>
+            <div style={{ fontSize: '15px', color: '#5E5850' }}>My usual: iced latte, lactose-free milk, extra shot.</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', margin: '8px 0 4px' }}>
               {cSteps.map((c, cIndex) => (
                 <div
