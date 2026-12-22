@@ -1,3 +1,4 @@
+/* global __BUILD_DATE__ */
 export default function Footer({ v }) {
   return (
     <footer>
@@ -170,7 +171,7 @@ export default function Footer({ v }) {
             color: '#8C8880',
           }}
         >
-          last updated · dec 10, 2026
+          last updated · {__BUILD_DATE__}
         </p>
       </div>
     </footer>
