@@ -880,13 +880,13 @@ export default class Home extends Component {
     const stOpen = st.cs === 'st';
     const stToc = [
       ['Overview', 'st-overview'],
-      ['My role', 'st-role'],
       ['The tests', 'st-tests'],
       ['Approach', 'st-approach'],
       ['The rules', 'st-rules'],
       ['Evaluation', 'st-eval'],
       ['Results', 'st-results'],
       ['Takeaways', 'st-learn'],
+      ['Open questions', 'st-next'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
     return {
       mfOpen,

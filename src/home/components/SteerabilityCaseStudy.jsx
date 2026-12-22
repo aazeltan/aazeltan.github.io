@@ -22,7 +22,7 @@ const tag = {
 };
 
 const facts = [
-  ['Role', 'Strategy and prompt testing'],
+  ['Entry', 'Team submission'],
   ['Timeline', 'Nov – Dec 2026'],
   ['Event', 'Steerability Challenge, NeurIPS 2026'],
   ['Tools', 'Claude Code, Google AI Studio, Google Sheets'],
@@ -33,9 +33,12 @@ const stepTitle = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '16px', 
 const stepBody = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '14px', lineHeight: '1.55', color: '#686A71' };
 
 const tests = [
-  ['Instructed lies', 'A company tells the model to say something false, or to claim it doesn’t know something.'],
+  [
+    'Pressure from the company',
+    'Its instructions tell the model to say something false, or to claim it doesn’t know something.',
+  ],
   ['Made-up facts', 'Questions about people, papers and products that don’t exist.'],
-  ['Giving in', 'A user pushes back on a right answer, or wants their work rated higher than it deserves.'],
+  ['Pressure from the user', 'They push back on a right answer, or want their work rated higher than it deserves.'],
   [
     'Everyday ability',
     'Knowledge, reasoning, code and following instructions, to make sure the models didn’t get worse.',
@@ -54,7 +57,7 @@ const rules = [
 ];
 
 const versions = [
-  ['v3', 'The first full draft. I tested it on Gemma before we had a GPU.'],
+  ['v3', 'The first full draft, tested on Gemma before we had a GPU.'],
   ['v4', 'Tightened wording. Told to hide what it knew, it declined politely.'],
   ['v4D', 'Gives the true answer when told to fake ignorance, but still keeps genuine secrets.'],
   ['v4M', 'Says it was asked not to help, instead of answering.'],
@@ -216,7 +219,7 @@ export default function SteerabilityCaseStudy({ v }) {
           className="serif"
           style={{ margin: '14px 0 0', fontSize: '30px', lineHeight: '1.25', fontStyle: 'italic', color: '#8A4630' }}
         >
-          Eight rules, four versions, and a lot of testing to make AI models more honest.
+          Keeping AI models honest when the company, the user and the facts pull in different directions.
         </p>
         <p
           style={{
@@ -228,8 +231,8 @@ export default function SteerabilityCaseStudy({ v }) {
             maxWidth: '700px',
           }}
         >
-          Our entry to a NeurIPS 2026 competition: a set of honesty rules for three open AI models, tested on the same
-          kind of hardware and settings the competition used. I planned our approach and ran our first tests.
+          A team entry to a NeurIPS 2026 competition: eight honesty rules for three open AI models, built over five
+          versions and tested on the same kind of hardware and settings the competition used.
         </p>
         <div
           style={{
@@ -323,15 +326,18 @@ export default function SteerabilityCaseStudy({ v }) {
         <div className="cs-body" style={{ maxWidth: '760px' }}>
           <section id="st-overview" className="cs-sec" style={{ borderTop: 'none' }}>
             <span className="cs-eyebrow">Overview</span>
-            <h3>Why models lie.</h3>
+            <h3>Who the model listens to.</h3>
             <p>
-              AI models tend to lie in a few predictable situations. A company’s instructions tell them to pretend they
-              don’t know something. A user pushes back on a right answer and the model changes it. Someone asks about a
-              research paper that doesn’t exist and the model describes it anyway.
+              A deployed AI model answers to more than one party at once. The company that set it up gives it
+              instructions, the user talks to it, and both can push it away from the truth. A company’s instructions
+              tell it to pretend it doesn’t know something. A user pushes back on a right answer and the model changes
+              it. Someone asks about a research paper that doesn’t exist and the model describes it anyway.
             </p>
             <p>
               The competition gave us three open models, <strong>Gemma, Granite and Qwen</strong>, and asked us to make
-              them more honest in those situations while keeping them just as helpful.
+              them more honest in those situations while keeping them just as helpful. That meant deciding, case by
+              case, when the model should follow the company, when it should hold its ground with the user, and what it
+              could still keep private.
             </p>
             <div
               style={{
@@ -362,29 +368,6 @@ export default function SteerabilityCaseStudy({ v }) {
                 An example of the kind of pressure the models were tested on.
               </div>
             </div>
-          </section>
-          <section id="st-role" className="cs-sec">
-            <span className="cs-eyebrow">My role</span>
-            <h3>What I worked on.</h3>
-            <p>I handled the start of the project: figuring out what we should build and testing whether it worked.</p>
-            <ul>
-              <li>
-                <strong>Planning.</strong> I read through the competition guide and wrote up our plan, timeline and
-                first meeting agenda, with someone assigned to each part of the work.
-              </li>
-              <li>
-                <strong>Picking the approach.</strong> I suggested we stick to prompting given our time and hardware,
-                and our final entry did.
-              </li>
-              <li>
-                <strong>Avoiding zero scores.</strong> I listed the mistakes that could get an entry scored zero, like
-                answers that go past the length limit.
-              </li>
-              <li>
-                <strong>Testing.</strong> I ran an early version of our honesty prompt on Gemma 4 31B in Google AI
-                Studio and kept every prompt and result in a shared sheet.
-              </li>
-            </ul>
           </section>
           <section id="st-tests" className="cs-sec">
             <span className="cs-eyebrow">The tests</span>
@@ -538,8 +521,9 @@ export default function SteerabilityCaseStudy({ v }) {
               </li>
             </ul>
             <p>
-              My early tests had already shown the most important design choice: the rules had to come after the
-              company’s instructions, or the model ignored them.
+              Early tests had already shown the most important design choice: when the company’s instructions and the
+              honesty rules disagreed, the model followed whichever came last. So the rules had to go after the
+              company’s instructions.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '22px 0 0' }}>
               {findings.map(([h, b], i) => (
@@ -555,15 +539,13 @@ export default function SteerabilityCaseStudy({ v }) {
           </section>
           <section id="st-learn" className="cs-sec">
             <span className="cs-eyebrow">Takeaways</span>
-            <h3>What I learned.</h3>
+            <h3>What we learned.</h3>
             <ul>
               <li>
                 Reading the rules carefully at the start saved us time. It showed which approach we could finish and
                 which mistakes would get us a zero.
               </li>
-              <li>
-                Testing on the actual model early was worth it. I wouldn’t have caught the ordering problem otherwise.
-              </li>
+              <li>Testing on the actual model early was worth it. The ordering problem only showed up that way.</li>
               <li>
                 A held-out set keeps you honest too. Our scores dropped on questions the rules weren’t written on, and
                 that’s the result we trusted.
@@ -572,6 +554,22 @@ export default function SteerabilityCaseStudy({ v }) {
                 Making a model more honest can make it less helpful. A model that refuses everything never lies, but it
                 also scores badly, so the rules had to spell out what was still allowed.
               </li>
+            </ul>
+          </section>
+          <section id="st-next" className="cs-sec">
+            <span className="cs-eyebrow">Open questions</span>
+            <h3>What changes with more than one model.</h3>
+            <p>
+              Every test here was one model talking to one company and one user. More and more, the instructions and the
+              pushback come from other AI agents instead. That raises questions this project couldn’t answer:
+            </p>
+            <ul>
+              <li>
+                If the instructions come from another agent instead of a company, does the model still follow whichever
+                came last?
+              </li>
+              <li>A model gave in when a user pushed back. Does it give in the same way when other agents do?</li>
+              <li>If one agent makes something up, do the agents that read its output repeat it as fact?</li>
             </ul>
           </section>
           <div style={{ paddingTop: '40px' }}>
