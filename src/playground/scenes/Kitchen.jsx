@@ -23,152 +23,121 @@ const SPOTS = {
 
 const abs = (o) => ({ position: 'absolute', ...o });
 
-// a glass shelf with a plastic front trim, seen a little from above
-function Shelf({ y }) {
+const INK = '#33403F';
+const line = { stroke: INK, strokeWidth: 2.5, strokeLinejoin: 'round', strokeLinecap: 'round' };
+
+// a small flat apple, orange, lemon and so on, for the crisper drawers
+function Produce() {
+  const t = IN + DRAWER_Y,
+    l = DOOR + IN + WALL,
+    r = DOOR + BODY / 2 + 6;
   return (
-    <>
-      <div
-        style={abs({
-          left: WALL - 8,
-          right: WALL - 8,
-          top: y - 12,
-          height: 12,
-          background: 'linear-gradient(180deg, rgba(200,222,226,.15), rgba(200,222,226,.55))',
-          clipPath: 'polygon(8px 0, calc(100% - 8px) 0, 100% 100%, 0 100%)',
-        })}
-      />
-      <div
-        style={abs({
-          left: WALL - 10,
-          right: WALL - 10,
-          top: y,
-          height: 7,
-          borderRadius: 2,
-          background: 'linear-gradient(180deg, #FFFFFF, #D9DFE1 70%, #C4CBCE)',
-          boxShadow: '0 1px 0 rgba(255,255,255,.8), 0 10px 14px -4px rgba(40,60,70,.18)',
-        })}
-      />
-    </>
+    <g {...line} strokeWidth="2">
+      <circle cx={l + 40} cy={t + 120} r="26" fill="#D8574A" />
+      <path d={`M${l + 40} ${t + 95} q2 -10 6 -14`} fill="none" />
+      <path d={`M${l + 46} ${t + 86} q10 -6 16 2 q-8 6 -16 -2z`} fill="#7DAA5E" />
+      <circle cx={l + 88} cy={t + 128} r="22" fill="#E89A3C" />
+      <circle cx={l + 88} cy={t + 108} r="2" fill={INK} />
+      <circle cx={l + 128} cy={t + 118} r="24" fill="#C84B40" />
+      <path d={`M${l + 128} ${t + 95} q-1 -8 3 -12`} fill="none" />
+      <path d={`M${r + 10} ${t + 150} q-6 -40 22 -54 q16 -22 40 -8 q26 -8 34 18 q14 22 -6 44 z`} fill="#7FB066" />
+      <path d={`M${r + 50} ${t + 146} q4 -26 10 -40 M${r + 76} ${t + 144} q-2 -20 4 -34`} fill="none" />
+      <ellipse cx={r + 140} cy={t + 132} rx="22" ry="16" fill="#F1D159" />
+      <rect x={r + 110} y={t + 146} width="70" height="16" rx="8" fill="#4F8A55" />
+    </g>
   );
 }
 
-// side wall: a strip that narrows towards the back, with the ledges the shelves sit on
-function Wall({ left }) {
+// the fridge itself, drawn flat with one ink line, behind everything you can click
+function FridgeArt() {
+  const x0 = DOOR + IN,
+    y0 = IN,
+    x1 = DOOR + BODY - IN,
+    y1 = 560 - IN,
+    mid = DOOR + BODY / 2;
   return (
-    <div
-      style={abs({
-        top: 0,
-        bottom: 0,
-        [left ? 'left' : 'right']: 0,
-        width: WALL,
-        background: left ? 'linear-gradient(90deg, #DCE2E4, #EEF2F3)' : 'linear-gradient(270deg, #D3DADD, #E9EEEF)',
-        clipPath: left
-          ? 'polygon(0 0, 100% 14px, 100% calc(100% - 14px), 0 100%)'
-          : 'polygon(0 14px, 100% 0, 100% 100%, 0 calc(100% - 14px))',
-      })}
-    />
-  );
-}
-
-// a crisper drawer: clear blue-tinted plastic with produce showing through
-function Drawer({ left, width, items }) {
-  return (
-    <div
-      style={abs({
-        left,
-        top: DRAWER_Y,
-        width,
-        bottom: 8,
-        borderRadius: '4px 4px 8px 8px',
-        overflow: 'hidden',
-        background: '#E3ECEF',
-      })}
-    >
-      {items.map(([l, t, w, h, c], i) => (
-        <div key={i} style={abs({ left: l, top: t, width: w, height: h, borderRadius: '50%', background: c })} />
-      ))}
-      <div
-        style={abs({
-          inset: 0,
-          background:
-            'linear-gradient(180deg, rgba(214,234,242,.55) 0 22%, rgba(226,240,246,.35) 22% 26%, rgba(214,234,242,.45) 26%)',
-          backdropFilter: 'blur(3px)',
-          boxShadow: 'inset 0 0 0 1.5px rgba(150,185,200,.55), inset 0 3px 0 rgba(255,255,255,.9)',
-        })}
-      />
-      <div
-        style={abs({
-          left: '-20%',
-          top: 0,
-          width: '30%',
-          height: '100%',
-          transform: 'skewX(-24deg)',
-          background: 'linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent)',
-        })}
-      />
-    </div>
-  );
-}
-
-// an open door: its outer edge is nearer to us, so it is a little taller than the hinge side
-function Door({ side }) {
-  const left = side === 'l';
-  const shape = left ? 'polygon(0 0, 100% 4%, 100% 96%, 0 100%)' : 'polygon(0 4%, 100% 0, 100% 100%, 0 96%)';
-  return (
-    <div style={abs({ left: left ? 0 : W - DOOR, top: 4, width: DOOR, height: 604 })}>
-      <div
-        style={abs({
-          inset: 0,
-          clipPath: shape,
-          background: left
-            ? 'linear-gradient(90deg, #8F989D, #B4BCC0 30%, #A4ACB0)'
-            : 'linear-gradient(270deg, #8F989D, #B4BCC0 30%, #A4ACB0)',
-        })}
-      />
-      <div
-        style={abs({
-          left: left ? 10 : 8,
-          right: left ? 8 : 10,
-          top: 8,
-          bottom: 8,
-          clipPath: shape,
-          background: 'linear-gradient(180deg, #F4F8F9, #E6EDF0)',
-          boxShadow: 'inset 0 0 0 1px rgba(120,140,150,.2)',
-        })}
-      />
-      {!left && (
-        <div
-          style={abs({
-            right: -8,
-            top: 170,
-            width: 12,
-            height: 240,
-            borderRadius: 6,
-            background: 'linear-gradient(90deg, #DADFE1, #FFFFFF 50%, #CDD3D6)',
-            boxShadow: '2px 4px 8px rgba(0,0,0,.25)',
-          })}
+    <svg width={W} height="620" viewBox={`0 0 ${W} 620`} style={abs({ left: 0, top: 0 })} aria-hidden="true">
+      <g {...line}>
+        {/* vent along the bottom */}
+        <rect x={DOOR + 24} y="556" width={BODY - 48} height="50" rx="6" fill="#7D8784" />
+        {Array.from({ length: 14 }, (_, i) => (
+          <line key={i} x1={DOOR + 44 + i * 27} y1="568" x2={DOOR + 44 + i * 27} y2="596" strokeWidth="2" />
+        ))}
+        {/* body and inside */}
+        <rect x={DOOR} y="0" width={BODY} height="560" rx="12" fill="#F3F0E8" />
+        <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} rx="6" fill="#E4EEEC" />
+        <path d={`M${x0} ${y0} L${x0 + WALL} ${y0 + 14} L${x0 + WALL} ${y1 - 14} L${x0} ${y1}`} fill="#D3E1DE" />
+        <path d={`M${x1} ${y0} L${x1 - WALL} ${y0 + 14} L${x1 - WALL} ${y1 - 14} L${x1} ${y1}`} fill="#C9D9D6" />
+        <rect x={mid - 46} y={y0 - 1} width="92" height="12" rx="5" fill="#FBEFC4" />
+        {/* glass shelves */}
+        {SHELF_Y.map((y) => (
+          <g key={y}>
+            <path
+              d={`M${x0 + WALL} ${y0 + y - 12} L${x1 - WALL} ${y0 + y - 12} L${x1 - 8} ${y0 + y} L${x0 + 8} ${y0 + y} Z`}
+              fill="#D2E5E6"
+              strokeWidth="1.5"
+            />
+            <rect x={x0 + 6} y={y0 + y} width={x1 - x0 - 12} height="7" rx="2" fill="#FFFFFF" />
+          </g>
+        ))}
+        {/* crisper drawers, with what's in them showing through */}
+        <Produce />
+        {[x0 + WALL, mid + 5].map((x) => (
+          <g key={x}>
+            <rect
+              x={x}
+              y={y0 + DRAWER_Y}
+              width={BODY / 2 - IN - WALL - 5}
+              height={y1 - y0 - DRAWER_Y - 8}
+              rx="6"
+              fill="#CFE3E8"
+              fillOpacity=".55"
+            />
+            <path d={`M${x + 8} ${y0 + DRAWER_Y + 30} H${x + BODY / 2 - IN - WALL - 13}`} strokeWidth="1.5" />
+            <rect x={x + 62} y={y0 + DRAWER_Y + 8} width="60" height="12" rx="6" fill="#F3F0E8" strokeWidth="2" />
+          </g>
+        ))}
+        {/* open doors: the outer edge is nearer to us, so it is a bit taller. The two hang at slightly different angles */}
+        <path d="M6 10 L120 30 L120 588 L6 608 Z" fill="#AEB9B7" />
+        <path d="M16 24 L110 40 L110 578 L16 594 Z" fill="#EEF3F1" strokeWidth="2" />
+        <path d={`M${W - DOOR} 24 L${W - 4} 4 L${W - 4} 614 L${W - DOOR} 592 Z`} fill="#AEB9B7" />
+        <path
+          d={`M${W - DOOR + 10} 36 L${W - 14} 18 L${W - 14} 600 L${W - DOOR + 10} 582 Z`}
+          fill="#EEF3F1"
+          strokeWidth="2"
         />
-      )}
-    </div>
+        <rect x={W - 10} y="170" width="12" height="240" rx="6" fill="#F3F0E8" />
+      </g>
+    </svg>
   );
 }
 
-// the clear front lip of a door bin, drawn over whatever stands in it
-function BinLip({ side, y }) {
+// the clear front lips of the door bins, drawn over whatever stands in them
+function BinLips() {
   return (
-    <div
-      style={abs({
-        left: side === 'l' ? 16 : W - DOOR + 12,
-        top: y - 30,
-        width: DOOR - 28,
-        height: 34,
-        borderRadius: '2px 2px 6px 6px',
-        background: 'linear-gradient(180deg, rgba(230,244,250,.55), rgba(205,228,238,.75))',
-        boxShadow:
-          'inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1.5px rgba(140,175,190,.5), 0 6px 8px rgba(0,0,0,.08)',
-        pointerEvents: 'none',
-      })}
-    />
+    <svg
+      width={W}
+      height="620"
+      viewBox={`0 0 ${W} 620`}
+      style={abs({ left: 0, top: 0, pointerEvents: 'none' })}
+      aria-hidden="true"
+    >
+      <g {...line} strokeWidth="2">
+        {BIN_Y.map((y) => [
+          <rect key={'l' + y} x="20" y={y - 30} width="86" height="34" rx="4" fill="#CFE3E8" fillOpacity=".7" />,
+          <rect
+            key={'r' + y}
+            x={W - DOOR + 14}
+            y={y - 30}
+            width="90"
+            height="34"
+            rx="4"
+            fill="#CFE3E8"
+            fillOpacity=".7"
+          />,
+        ])}
+      </g>
+    </svg>
   );
 }
 
@@ -192,8 +161,7 @@ function Item({ f }) {
           width: w * 0.9,
           height: 8,
           borderRadius: '50%',
-          background: 'rgba(40,55,62,.22)',
-          filter: 'blur(3px)',
+          background: 'rgba(51,64,63,.16)',
         })}
       />
       <button
@@ -212,8 +180,7 @@ function Item({ f }) {
           background: 'none',
           cursor: 'pointer',
           transform: f.sel ? 'translateY(-6px)' : 'none',
-          filter: f.sel ? 'drop-shadow(0 8px 10px rgba(0,0,0,.22))' : 'drop-shadow(0 3px 3px rgba(0,0,0,.12))',
-          transition: 'transform .2s, filter .2s',
+          transition: 'transform .2s',
         })}
       >
         <img
@@ -230,9 +197,6 @@ function Item({ f }) {
 export default function Kitchen({ v }) {
   const { food, fridge, uiKitchen } = v;
   if (!uiKitchen) return null;
-  const inside = fridge.filter((f) => SPOTS[f.kind][0] === 'in'),
-    inDoors = fridge.filter((f) => SPOTS[f.kind][0] !== 'in'),
-    half = (BODY - 2 * IN - 2 * WALL - 10) / 2;
   return (
     <div
       className="rise real"
@@ -247,102 +211,11 @@ export default function Kitchen({ v }) {
       }}
     >
       <div style={{ position: 'relative', width: `${W}px`, height: '620px', flex: 'none' }}>
-        <div
-          style={abs({
-            left: DOOR + 20,
-            width: BODY - 40,
-            top: 556,
-            height: 52,
-            borderRadius: '0 0 8px 8px',
-            background:
-              'repeating-linear-gradient(90deg, #5E666B 0 18px, #7C858A 18px 22px), linear-gradient(#6E777C, #6E777C)',
-            backgroundSize: '100% 7px, 100% 100%',
-            backgroundRepeat: 'repeat-y',
-            boxShadow: 'inset 0 0 0 6px #A9B1B5',
-          })}
-        />
-        <div
-          style={abs({
-            left: DOOR,
-            top: 0,
-            width: BODY,
-            height: 560,
-            borderRadius: '10px 10px 4px 4px',
-            background: 'linear-gradient(100deg, #DFE4E6, #F7F9F9 45%, #D9DEE0)',
-            boxShadow: '0 40px 80px rgba(0,0,0,.55)',
-          })}
-        >
-          <div
-            style={abs({
-              inset: IN - 4,
-              borderRadius: 10,
-              background: '#C9D0D2',
-            })}
-          />
-          <div
-            style={abs({
-              inset: IN,
-              borderRadius: 7,
-              overflow: 'hidden',
-              background: 'linear-gradient(180deg, #F7F9F9, #E9EEEF 60%, #DEE5E7)',
-              boxShadow: 'inset 0 14px 24px -10px rgba(40,60,70,.25), inset 0 -10px 20px -10px rgba(40,60,70,.2)',
-            })}
-          >
-            <div
-              style={abs({
-                inset: 0,
-                background: 'radial-gradient(70% 40% at 50% 0%, rgba(255,250,232,.95), rgba(255,250,232,0) 70%)',
-              })}
-            />
-            <Wall left />
-            <Wall />
-            <div
-              style={abs({
-                left: '50%',
-                top: 0,
-                width: 110,
-                height: 10,
-                marginLeft: -55,
-                borderRadius: '0 0 8px 8px',
-                background: 'linear-gradient(180deg, #E4E8E9, #FFFBEA)',
-                boxShadow: '0 4px 24px 8px rgba(255,248,222,.85)',
-              })}
-            />
-            {SHELF_Y.map((y) => (
-              <Shelf key={y} y={y} />
-            ))}
-            <Drawer
-              left={WALL}
-              width={half}
-              items={[
-                [14, 70, 70, 60, '#D9534A'],
-                [60, 82, 60, 54, '#E8913E'],
-                [100, 66, 62, 60, '#C9473F'],
-              ]}
-            />
-            <Drawer
-              left={WALL + half + 10}
-              width={half}
-              items={[
-                [10, 64, 110, 76, '#6FA35C'],
-                [104, 78, 56, 56, '#9CC46A'],
-                [70, 96, 50, 40, '#F2D35B'],
-              ]}
-            />
-          </div>
-        </div>
-        {/* door items sit inside the door, so the door comes first and their bins' lips go over them */}
-        <Door side="l" />
-        <Door side="r" />
-        {inside.concat(inDoors).map((f) => (
+        <FridgeArt />
+        {fridge.map((f) => (
           <Item key={f.kind} f={f} />
         ))}
-        {BIN_Y.map((y) => (
-          <BinLip key={'l' + y} side="l" y={y} />
-        ))}
-        {BIN_Y.map((y) => (
-          <BinLip key={'r' + y} side="r" y={y} />
-        ))}
+        <BinLips />
       </div>
       <div
         style={{
