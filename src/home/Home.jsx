@@ -883,8 +883,9 @@ export default class Home extends Component {
       ['The tests', 'st-tests'],
       ['Approach', 'st-approach'],
       ['The rules', 'st-rules'],
-      ['Evaluation', 'st-eval'],
+      ['Experiment design', 'st-eval'],
       ['Results', 'st-results'],
+      ['Limitations', 'st-limits'],
       ['Takeaways', 'st-learn'],
       ['Open questions', 'st-next'],
     ].map(([l, id]) => ({ l, go: jump(id) }));

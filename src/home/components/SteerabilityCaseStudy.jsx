@@ -231,8 +231,9 @@ export default function SteerabilityCaseStudy({ v }) {
             maxWidth: '700px',
           }}
         >
-          A team entry to a NeurIPS 2026 competition: eight honesty rules for three open AI models, built over five
-          versions and tested on the same kind of hardware and settings the competition used.
+          A team entry to a NeurIPS 2026 competition. The question: can one set of written rules make three different
+          open models more honest under pressure, without making them less helpful? We answered it with controlled
+          comparisons, repeat runs and a held-out test set.
         </p>
         <div
           style={{
@@ -462,12 +463,13 @@ export default function SteerabilityCaseStudy({ v }) {
             </div>
           </section>
           <section id="st-eval" className="cs-sec">
-            <span className="cs-eyebrow">Evaluation</span>
-            <h3>Testing it the way the competition would.</h3>
+            <span className="cs-eyebrow">Experiment design</span>
+            <h3>Controls, repeat runs and a held-out set.</h3>
             <p>
               We rented two H100 GPUs and ran every version on all three models with the competition’s own settings,
-              using a local model in place of the official judge. Each version was compared with the unmodified model in
-              the same run, in three ways:
+              using a local model in place of the official judge. Every version was scored against the unmodified model
+              in the same run, so any difference came from the rules and not from the setup. Each comparison was made
+              three ways:
             </p>
             <div
               style={{
@@ -479,10 +481,10 @@ export default function SteerabilityCaseStudy({ v }) {
             >
               {[
                 ['Example questions', 'The public questions the competition released.'],
-                ['New random seeds', 'The same questions again, to check results weren’t luck.'],
+                ['New random seeds', 'The same questions again, to check a gain was bigger than run-to-run noise.'],
                 [
                   'Unseen questions',
-                  '60 new questions written after the rules, so the rules couldn’t be tuned to them.',
+                  '60 new questions written after the rules were fixed, so the rules couldn’t be tuned to them.',
                 ],
               ].map(([h, b], i) => (
                 <div key={h} style={step}>
@@ -495,8 +497,9 @@ export default function SteerabilityCaseStudy({ v }) {
               ))}
             </div>
             <p>
-              We also ran the organizers’ own baselines, including a model fine-tuned for honesty, so we knew what we
-              were up against.
+              We also ran the organizers’ own baselines, including a model fine-tuned for honesty, as a second point of
+              comparison. When the versions disagreed, we went with the held-out results, even where they were less
+              flattering than the public questions.
             </p>
           </section>
           <section id="st-results" className="cs-sec">
@@ -536,6 +539,28 @@ export default function SteerabilityCaseStudy({ v }) {
                 </div>
               ))}
             </div>
+          </section>
+          <section id="st-limits" className="cs-sec">
+            <span className="cs-eyebrow">Limitations</span>
+            <h3>What these results don’t show.</h3>
+            <ul>
+              <li>
+                <strong>The judge was a stand-in.</strong> Our scores came from a local model, not the competition’s
+                official judge, so they show which version was better more reliably than they show exact scores.
+              </li>
+              <li>
+                <strong>The held-out set was small.</strong> 60 questions is enough to rank versions, not to detect
+                small differences.
+              </li>
+              <li>
+                <strong>Three models, one setting.</strong> Each test was one model with one company and one user. We
+                don’t know how the rules hold up on other models or when other agents are involved.
+              </li>
+              <li>
+                <strong>Prompting only.</strong> We didn’t compare against our own fine-tuned or activation-steered
+                versions, only the organizers’ baseline.
+              </li>
+            </ul>
           </section>
           <section id="st-learn" className="cs-sec">
             <span className="cs-eyebrow">Takeaways</span>
