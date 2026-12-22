@@ -778,7 +778,7 @@ export default class Playground extends Component {
         -40,
       ),
       obj('tv', 'TV · shows & films', 'TV: favourite shows and films', tv, 147, 54, 147, 57, W1, -42),
-      obj('kitchen', 'Kitchen · fridge & recipes', 'Kitchen: fridge and recipes', k, 298, 53, 298, 57, W1, -42),
+      obj('kitchen', 'Kitchen · what’s in my fridge', 'Kitchen: what’s in my fridge', k, 298, 53, 298, 57, W1, -42),
       obj(
         'coffee',
         'Coffee bar · make an iced latte',
@@ -2108,11 +2108,26 @@ export default class Playground extends Component {
         '/media/ceab0cdb1f74.mp4',
       ],
     ];
+    // what's in the fridge: [name, brand or detail, note, drawing]
     const fd = [
-      ['[Signature recipe]', '[time] · [cuisine]', 'Recipe card', 'Ingredients\n[…]\nSteps\n1. […]\n2. […]\n3. […]'],
-      ['[Comfort food from Singapore]', '[time] · Singaporean', 'Recipe card', '[Ingredients and steps.]'],
-      ['[Go-to snack]', 'Always in the fridge', 'Fridge staple', '[Why it’s always there.]'],
-      ['[Weekend bake]', '[time] · [cuisine]', 'Recipe card', '[Ingredients and steps.]'],
+      [
+        'Pink coconut water',
+        'The pink kind',
+        'It turns pink on its own. Nothing is added, which I still find very cool.',
+        'bottle',
+      ],
+      ['Oat milk', 'For the iced latte', 'There is always a spare carton behind this one.', 'carton'],
+      ['Yakult', 'Five-pack', 'A childhood drink I never grew out of.', 'yakult'],
+      ['Chobani Greek yogurt', 'Plain or vanilla', 'Breakfast most days, with whatever fruit is around.', 'cups'],
+      ['Kimchi', 'A big jar', 'Kimchi fried rice is never more than ten minutes away.', 'jar'],
+      ['Chili crisp', 'Lao Gan Ma', 'Eggs, noodles, rice. It goes on most things.', 'crisp'],
+      ['Dark chocolate', 'Trader Joe’s', 'One square after dinner. Sometimes three.', 'bar'],
+      [
+        'Lay’s sour cream & onion',
+        'Not a fridge thing',
+        'It lives in here so I have to open a door to get to it. It doesn’t help.',
+        'chips',
+      ],
     ];
     const pk = st.pick,
       pickF = (i) => () => this.setState({ pick: i });
@@ -2654,15 +2669,8 @@ export default class Playground extends Component {
           this.setState({ snd: false });
         }
       },
-      f0: fd[0][0],
-      f1: fd[1][0],
-      f2: fd[2][0],
-      f3: fd[3][0],
-      pickF0: pickF(0),
-      pickF1: pickF(1),
-      pickF2: pickF(2),
-      pickF3: pickF(3),
-      food: { kind: food[2], name: food[0], sub: food[1], note: food[3] },
+      fridge: fd.map((f, i) => ({ name: f[0], kind: f[3], sel: i === pk % fd.length, pick: pickF(i) })),
+      food: { name: food[0], sub: food[1], note: food[2] },
     };
   }
 
@@ -2719,14 +2727,11 @@ export default class Playground extends Component {
       dish,
       dishNo,
       exit,
-      f0,
-      f1,
-      f2,
-      f3,
       face,
       floorClick,
       fly,
       food,
+      fridge,
       hBooks,
       hCoffee,
       hDine,
@@ -2740,10 +2745,6 @@ export default class Playground extends Component {
       pickD1,
       pickD2,
       pickD3,
-      pickF0,
-      pickF1,
-      pickF2,
-      pickF3,
       rackNote,
       rackParts,
       rackSink,
