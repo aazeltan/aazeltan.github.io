@@ -10,7 +10,132 @@ const SPOTS = {
   bar: [1, 238, 132, 40],
   chips: [2, 136, 150, 116],
 };
-const SHELF_Y = [186, 350, 520];
+const SHELF_Y = [176, 322, 452];
+const WALL = 26; // how deep the side walls look
+
+// a glass shelf with a plastic front trim, seen a little from above
+function Shelf({ y }) {
+  return (
+    <>
+      <div
+        style={{
+          position: 'absolute',
+          left: `${WALL - 8}px`,
+          right: `${WALL - 8}px`,
+          top: `${y - 12}px`,
+          height: '12px',
+          background: 'linear-gradient(180deg, rgba(200,222,226,.15), rgba(200,222,226,.55))',
+          clipPath: `polygon(8px 0, calc(100% - 8px) 0, 100% 100%, 0 100%)`,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: `${WALL - 10}px`,
+          right: `${WALL - 10}px`,
+          top: `${y}px`,
+          height: '7px',
+          borderRadius: '2px',
+          background: 'linear-gradient(180deg, #FFFFFF, #D9DFE1 70%, #C4CBCE)',
+          boxShadow: '0 1px 0 rgba(255,255,255,.8), 0 10px 14px -4px rgba(40,60,70,.18)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: `${WALL - 10}px`,
+          right: `${WALL - 10}px`,
+          top: `${y + 7}px`,
+          height: '18px',
+          background: 'linear-gradient(180deg, rgba(150,175,185,.16), transparent)',
+        }}
+      />
+    </>
+  );
+}
+
+// side wall: a strip that narrows towards the back, with the little ledges the shelves sit on
+function Wall({ side }) {
+  const left = side === 'l';
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: '0',
+        bottom: '0',
+        [left ? 'left' : 'right']: '0',
+        width: `${WALL}px`,
+        background: left ? 'linear-gradient(90deg, #DCE2E4, #EEF2F3)' : 'linear-gradient(270deg, #D3DADD, #E9EEEF)',
+        clipPath: left
+          ? `polygon(0 0, 100% 14px, 100% calc(100% - 14px), 0 100%)`
+          : `polygon(0 14px, 100% 0, 100% 100%, 0 calc(100% - 14px))`,
+      }}
+    >
+      {SHELF_Y.map((y) => (
+        <div
+          key={y}
+          style={{
+            position: 'absolute',
+            top: `${y + 1}px`,
+            [left ? 'left' : 'right']: '6px',
+            width: '14px',
+            height: '4px',
+            borderRadius: '2px',
+            background: 'rgba(160,175,182,.35)',
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+// the crisper drawer: frosted plastic with a few greens and a lemon showing through
+function Drawer({ top }) {
+  const blob = (l, t, w, h, c, r = '50%') => (
+    <div style={{ position: 'absolute', left: l, top: t, width: w, height: h, borderRadius: r, background: c }} />
+  );
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: `${WALL - 4}px`,
+        right: `${WALL - 4}px`,
+        top: `${top}px`,
+        bottom: '10px',
+        borderRadius: '6px 6px 10px 10px',
+        overflow: 'hidden',
+        background: '#E6ECEE',
+      }}
+    >
+      {blob(30, 22, 90, 70, '#7FAF6A')}
+      {blob(84, 30, 70, 60, '#9BC47F')}
+      {blob(250, 40, 46, 38, '#F2D35B')}
+      {blob(300, 30, 54, 50, '#C9503E')}
+      {blob(180, 50, 60, 40, '#E8A04A')}
+      <div
+        style={{
+          position: 'absolute',
+          inset: '0',
+          background: 'linear-gradient(180deg, rgba(240,246,248,.55), rgba(225,234,237,.75))',
+          backdropFilter: 'blur(6px)',
+          boxShadow: 'inset 0 2px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(150,170,178,.3)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '10px',
+          width: '96px',
+          height: '12px',
+          marginLeft: '-48px',
+          borderRadius: '0 0 10px 10px',
+          background: 'rgba(150,170,178,.35)',
+        }}
+      />
+    </div>
+  );
+}
 
 function Drawing({ kind }) {
   const abs = (o) => ({ position: 'absolute', ...o });
@@ -227,55 +352,64 @@ export default function Kitchen({ v }) {
         <div
           style={{
             position: 'absolute',
+            inset: '14px',
+            borderRadius: '16px',
+            background: '#C9D0D2',
+            boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.06)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
             inset: '18px',
-            borderRadius: '14px',
+            borderRadius: '12px',
             overflow: 'hidden',
-            background: 'radial-gradient(120% 60% at 50% 0%, #FFFDF4, #EEF3F4 55%, #DDE5E8)',
-            boxShadow: 'inset 0 0 0 2px rgba(0,0,0,.05), inset 0 10px 30px rgba(0,0,0,.06)',
+            background: 'linear-gradient(180deg, #F7F9F9, #E9EEEF 60%, #DEE5E7)',
+            boxShadow: 'inset 0 14px 24px -10px rgba(40,60,70,.25), inset 0 -10px 20px -10px rgba(40,60,70,.2)',
           }}
         >
           <div
             style={{
               position: 'absolute',
-              left: '50%',
-              top: '0',
-              width: '120px',
-              height: '6px',
-              marginLeft: '-60px',
-              borderRadius: '0 0 6px 6px',
-              background: '#FFF6D8',
-              boxShadow: '0 0 30px 10px rgba(255,246,216,.9)',
+              inset: '0',
+              background: 'radial-gradient(70% 45% at 50% 0%, rgba(255,250,232,.95), rgba(255,250,232,0) 70%)',
             }}
           />
-          {SHELF_Y.slice(0, 2).map((y) => (
-            <div
-              key={y}
-              style={{
-                position: 'absolute',
-                left: '0',
-                right: '0',
-                top: `${y}px`,
-                height: '8px',
-                background: 'linear-gradient(180deg, rgba(255,255,255,.9), rgba(190,205,210,.7))',
-                boxShadow: '0 6px 10px rgba(0,0,0,.08)',
-              }}
-            />
-          ))}
+          <Wall side="l" />
+          <Wall side="r" />
           <div
             style={{
               position: 'absolute',
-              left: '14px',
-              right: '14px',
-              top: '384px',
-              bottom: '14px',
-              borderRadius: '10px',
-              background: 'rgba(255,255,255,.35)',
-              boxShadow: 'inset 0 0 0 2px rgba(255,255,255,.7)',
+              left: '50%',
+              top: '0',
+              width: '110px',
+              height: '10px',
+              marginLeft: '-55px',
+              borderRadius: '0 0 8px 8px',
+              background: 'linear-gradient(180deg, #E4E8E9, #FFFBEA)',
+              boxShadow: '0 4px 24px 8px rgba(255,248,222,.85)',
             }}
           />
+          {SHELF_Y.map((y) => (
+            <Shelf key={y} y={y} />
+          ))}
+          <Drawer top={SHELF_Y[2] + 14} />
           {fridge.map((f) => {
             const [shelf, x, w, h] = SPOTS[f.kind];
-            return (
+            return [
+              <div
+                key={f.kind + 's'}
+                style={{
+                  position: 'absolute',
+                  left: `${x + w * 0.05}px`,
+                  top: `${SHELF_Y[shelf] - 5}px`,
+                  width: `${w * 0.9}px`,
+                  height: '8px',
+                  borderRadius: '50%',
+                  background: 'rgba(40,55,62,.22)',
+                  filter: 'blur(3px)',
+                }}
+              />,
               <button
                 key={f.kind}
                 onClick={f.pick}
@@ -299,8 +433,8 @@ export default function Kitchen({ v }) {
                 }}
               >
                 <Drawing kind={f.kind} />
-              </button>
-            );
+              </button>,
+            ];
           })}
         </div>
       </div>
