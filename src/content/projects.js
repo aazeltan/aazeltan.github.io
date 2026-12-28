@@ -1,6 +1,15 @@
 // Projects listed under the work grid. `cs` opens a case study.
 export const projects = [
   {
+    name: 'Financial Prediction from Market Mood',
+    tags: ['Python', 'XGBoost', 'FinBERT', 'VADER', 'SHAP', 'FastAPI'].map((t) => ({ t })),
+    desc: 'Predicting the S&P 500’s next-day open from the mood of 53,000+ financial news headlines.',
+    tint: '#2C2D31',
+    ink: '#FFFFFF',
+    img: '/media/0bb319f4bdb9.webp',
+    cs: 'mm',
+  },
+  {
     name: 'Steerability Challenge',
     tags: ['Claude Code', 'Google AI Studio', 'Gemma 4 31B', 'LLM evaluation'].map((t) => ({
       t,
@@ -10,16 +19,6 @@ export const projects = [
     ink: '#8A4630',
     img: '/media/steerability-thumb.webp',
     cs: 'st',
-    pinned: true,
-  },
-  {
-    name: 'Financial Prediction from Market Mood',
-    tags: ['Python', 'XGBoost', 'FinBERT', 'VADER', 'SHAP', 'FastAPI'].map((t) => ({ t })),
-    desc: 'Predicting the S&P 500’s next-day open from the mood of 53,000+ financial news headlines.',
-    tint: '#2C2D31',
-    ink: '#FFFFFF',
-    img: '/media/0bb319f4bdb9.webp',
-    cs: 'mm',
   },
   {
     name: 'Uber Eats',
