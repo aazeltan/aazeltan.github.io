@@ -59,6 +59,25 @@ export default function Projects({ v }) {
             )}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: '0', paddingRight: '12px' }}>
+            {s.pinned && (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontFamily: 'Figtree, Inter, sans-serif',
+                  fontSize: '11px',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: '#8A4630',
+                }}
+              >
+                <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                  <path d="M10.5 1.5l4 4-2 1-2.5 2.5.5 3-1.5 1.5-3-3L2 14.5 1.5 14l4-4-3-3L4 5.5l3 .5L9.5 3.5z" />
+                </svg>
+                Pinned
+              </span>
+            )}
             <span
               className="serif"
               style={{ fontSize: '32px', lineHeight: '1.12', letterSpacing: '-0.02em', color: '#1C1C21' }}
