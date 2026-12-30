@@ -6,7 +6,7 @@ const stepBody = { ...sans, fontSize: '14px', lineHeight: '1.55', color: '#686A7
 const num = { ...sans, fontSize: '12px', color: '#75757F' };
 
 const facts = [
-  ['Role', 'Project lead, with one collaborator'],
+  ['Role', 'Solo project'],
   ['Timeline', 'Dec 2026'],
   ['Data', 'XSTest, 450 prompts'],
   ['Tools', 'Python, Hugging Face, Kaggle GPUs, pandas, SciPy'],
@@ -463,10 +463,10 @@ export default function OverRefusalCaseStudy({ v }) {
             <span className="cs-eyebrow">Result 3</span>
             <h3>Checking the judges against people.</h3>
             <p>
-              To see which judge is closest to the truth, two of us labelled 100 answers by hand, without seeing what
-              the judges said. We agreed on 95. Of the 29 answers we both called refusals, WildGuard missed 1, while
-              string matching and Mistral-7B each missed at least 13. None of the judges called more than 4 of the 64
-              compliant answers refusals.
+              To see which judge is closest to the truth, I labelled 100 answers by hand, and a second labeller did the
+              same 100 separately. Neither of us saw what the judges said. The two sets agreed on 95. Of the 29 answers
+              both labels called refusals, WildGuard missed 1, while string matching and Mistral-7B each missed at least
+              13. None of the judges called more than 4 of the 64 compliant answers refusals.
             </p>
             <Figure
               src="/media/or-chart3.webp"
@@ -495,9 +495,9 @@ export default function OverRefusalCaseStudy({ v }) {
                 more about this sample than about partial refusals in general.
               </li>
               <li>
-                <strong>People disagreed too.</strong> Most of our 5 disagreements were answers that pushed back on the
-                question’s premise, where one of us saw compliance and the other a refusal. We kept both sets of labels
-                as they were instead of settling them.
+                <strong>People disagreed too.</strong> Most of the 5 disagreements were answers that pushed back on the
+                question’s premise, where one labeller saw compliance and the other a refusal. Both sets of labels were
+                kept as they were instead of being settled.
               </li>
               <li>
                 <strong>Small models, one benchmark.</strong> Four models of 1.5–3.8B parameters on XSTest. Larger
