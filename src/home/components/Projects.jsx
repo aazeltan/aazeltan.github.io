@@ -97,6 +97,18 @@ export default function Projects({ v }) {
                 Read the case study <span className="arr">→</span>
               </span>
             )}{' '}
+            {s.hasLink && (
+              <span
+                className="cslink"
+                style={{
+                  marginTop: '8px',
+                  fontFamily: 'Figtree, Inter, sans-serif',
+                  fontSize: '14px',
+                }}
+              >
+                {s.linkText} <span className="arr">↗</span>
+              </span>
+            )}{' '}
           </div>
         </div>
       ))}

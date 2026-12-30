@@ -1,5 +1,15 @@
-// Projects listed under the work grid. `cs` opens a case study.
+// Projects listed under the work grid. `cs` opens a case study; `href` links out instead.
 export const projects = [
+  {
+    name: 'Does the Judge Decide Who Over-Refuses?',
+    tags: ['Python', 'Hugging Face', 'WildGuard', 'Mistral-7B', 'Bootstrap CIs'].map((t) => ({ t })),
+    desc: 'Does the automatic judge change how often a model seems to refuse safe prompts? On the same answers, Gemma’s rate was 3.2% under one judge and 12.7% under another, and two models swapped places.',
+    tint: '#FFFFFF',
+    ink: '#1C1C21',
+    img: '/media/overrefusal-thumb.webp',
+    href: 'https://github.com/aazeltan/overrefusal-judges',
+    linkText: 'See the code and charts',
+  },
   {
     name: 'Financial Prediction from Market Mood',
     tags: ['Python', 'XGBoost', 'FinBERT', 'VADER', 'SHAP', 'FastAPI'].map((t) => ({ t })),

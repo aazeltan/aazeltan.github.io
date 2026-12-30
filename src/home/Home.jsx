@@ -630,12 +630,15 @@ export default class Home extends Component {
       hasTags: !!(s.tags && s.tags.length),
       tagLine: (s.tags || []).map((g) => g.t).join('  ·  '),
       hasCs: !!s.cs,
-      cls: s.cs ? 'cs' : 'static',
-      role: s.cs ? 'button' : 'presentation',
-      tab: s.cs ? '0' : '-1',
+      hasLink: !s.cs && !!s.href,
+      cls: s.cs || s.href ? 'cs' : 'static',
+      role: s.cs ? 'button' : s.href ? 'link' : 'presentation',
+      tab: s.cs || s.href ? '0' : '-1',
       open: s.cs
         ? (e) => this.flipOpen(e && e.currentTarget && e.currentTarget.querySelector('.pthumb'), s.cs)
-        : () => {},
+        : s.href
+          ? () => window.open(s.href, '_blank', 'noopener')
+          : () => {},
     }));
     const AV = [
       [
