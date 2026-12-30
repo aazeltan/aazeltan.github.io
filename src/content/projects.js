@@ -3,7 +3,7 @@ export const projects = [
   {
     name: 'Singapore Flat Price Predictor',
     tags: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'Vercel'].map((t) => ({ t })),
-    desc: 'Prices any HDB resale flat, explains why, and shows where the price could go next. Trained on 990,000+ sales, with a 3.55% average error.',
+    desc: 'Prices any HDB resale flat, explains why, and shows where the price could go next. Trained on 247,000 recent sales, with a 3.55% average error.',
     tint: '#FFFFFF',
     ink: '#1C1C21',
     img: '/media/hdb-thumb.webp',
