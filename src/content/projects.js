@@ -18,6 +18,11 @@ export const projects = [
     img: '/media/0bb319f4bdb9.webp',
     cs: 'mm',
   },
+];
+
+// Taken off the project list on 2026-12-30. Move an entry back into `projects` to show it again.
+// The Steerability case study (SteerabilityCaseStudy.jsx) is still in the code, so its `cs: 'st'` works if restored.
+export const archivedProjects = [
   {
     name: 'Steerability Challenge',
     tags: ['Claude Code', 'Google AI Studio', 'Gemma 4 31B', 'LLM evaluation'].map((t) => ({
