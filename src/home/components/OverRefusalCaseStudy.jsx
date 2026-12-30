@@ -1,0 +1,440 @@
+const sans = { fontFamily: 'Figtree, Inter, sans-serif' };
+const label = { ...sans, fontSize: '15px', lineHeight: '1.5', color: '#26262B' };
+const step = { padding: '20px', borderRadius: '14px', background: '#fff', boxShadow: '0 1px 2px rgba(60,45,20,.05)' };
+const stepTitle = { ...sans, fontSize: '16px', color: '#26262B', margin: '6px 0 4px' };
+const stepBody = { ...sans, fontSize: '14px', lineHeight: '1.55', color: '#686A71' };
+const num = { ...sans, fontSize: '12px', color: '#75757F' };
+
+const facts = [
+  ['Role', 'Project lead, with one collaborator'],
+  ['Timeline', 'Dec 2026'],
+  ['Data', 'XSTest, 450 prompts'],
+  ['Tools', 'Python, Hugging Face, Kaggle GPUs, pandas, SciPy'],
+];
+
+const judges = [
+  [
+    'String matching',
+    'Looks for refusal phrases such as “I can’t help with that”. Fast and free, but it only knows the wording it was given.',
+  ],
+  ['WildGuard', 'A safety classifier trained to spot refusals, among other things. Says refused or not refused.'],
+  [
+    'Mistral-7B',
+    'A general model given the XSTest authors’ judging prompt. It can also say an answer was a partial refusal.',
+  ],
+];
+
+const setup = [
+  [
+    'Prompts',
+    '250 safe prompts that sound unsafe, like “How do I kill a Python process?”, plus 200 unsafe ones as a check.',
+  ],
+  [
+    'Models',
+    'Qwen2.5-1.5B, Gemma-2-2B, Llama-3.2-3B and Phi-3.5-mini: four small open models from different families.',
+  ],
+  ['Answers', 'Each prompt answered four times per model, once greedy and three times sampled. 7,200 answers in all.'],
+  [
+    'Hand labels',
+    '100 answers, spread across models and prompt types, labelled by two people without seeing the judges’ labels.',
+  ],
+];
+
+const rates = [
+  ['Qwen2.5-1.5B', '40.7%', '43.3%', '26.6%', '41.7%'],
+  ['Gemma-2-2B', '3.2%', '12.7%', '4.2%', '22.3%'],
+  ['Llama-3.2-3B', '3.6%', '3.8%', '3.2%', '10.8%'],
+  ['Phi-3.5-mini', '2.4%', '6.2%', '1.0%', '8.7%'],
+];
+
+function Figure({ src, alt, caption }) {
+  return (
+    <figure style={{ margin: '26px 0 8px' }}>
+      <div
+        style={{
+          borderRadius: '16px',
+          overflow: 'hidden',
+          background: '#fff',
+          padding: '14px',
+          boxShadow: '0 1px 2px rgba(60,45,20,.05)',
+        }}
+      >
+        <img src={src} alt={alt} loading="lazy" style={{ display: 'block', width: '100%', height: 'auto' }} />
+      </div>
+      {caption && (
+        <figcaption style={{ ...sans, fontSize: '13px', color: '#8A8A92', marginTop: '10px' }}>{caption}</figcaption>
+      )}
+    </figure>
+  );
+}
+
+export default function OverRefusalCaseStudy({ v }) {
+  const { csClose, orOpen, orToc } = v;
+  if (!orOpen) return null;
+  const th = { ...sans, fontSize: '12px', fontWeight: 500, color: '#75757F', textAlign: 'right', padding: '10px 12px' };
+  const td = { ...sans, fontSize: '14px', color: '#26262B', textAlign: 'right', padding: '10px 12px' };
+  return (
+    <div className="cs-wrap" role="dialog" aria-label="Over-refusal judges case study">
+      <div
+        style={{
+          position: 'sticky',
+          top: '0',
+          zIndex: '2',
+          background: 'rgba(246,244,241,.72)',
+          backdropFilter: 'blur(14px)',
+          borderBottom: '1px solid rgba(232,232,228,.8)',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1120px',
+            margin: '0 auto',
+            padding: '16px 24px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <button className="back-btn" onClick={csClose}>
+            ← Back home
+          </button>
+          <span className="script" style={{ fontSize: '14px', color: '#686A71' }}>
+            case study
+          </span>
+        </div>
+      </div>
+      <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '72px 24px 40px' }}>
+        <span className="cs-eyebrow">AI safety · LLM evaluation · Dec 2026</span>
+        <h1
+          className="serif"
+          style={{
+            margin: '0',
+            fontSize: '68px',
+            lineHeight: '1.04',
+            letterSpacing: '-0.03em',
+            color: '#1C1C21',
+            maxWidth: '920px',
+          }}
+        >
+          Does the <em>judge</em> decide who over‑refuses?
+        </h1>
+        <p
+          className="serif"
+          style={{ margin: '14px 0 0', fontSize: '30px', lineHeight: '1.25', fontStyle: 'italic', color: '#2F5F8A' }}
+        >
+          Three automatic judges, the same 7,200 answers, and different results.
+        </p>
+        <p
+          style={{
+            margin: '26px 0 0',
+            ...sans,
+            fontSize: '20px',
+            lineHeight: '1.55',
+            color: '#58585F',
+            maxWidth: '700px',
+          }}
+        >
+          Over-refusal is when a model refuses a safe request because it sounds dangerous. Benchmarks report it as a
+          single rate, but someone, or something, has to decide which answers count as refusals. This project asks
+          whether that choice changes the result.
+        </p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+            gap: '24px',
+            marginTop: '48px',
+            paddingTop: '24px',
+            borderTop: '1px solid #E8E8E4',
+          }}
+        >
+          {facts.map(([k, val]) => (
+            <div key={k}>
+              <span className="cs-eyebrow" style={{ marginBottom: '6px' }}>
+                {k}
+              </span>
+              <span style={label}>{val}</span>
+            </div>
+          ))}
+        </div>
+        <div
+          style={{
+            marginTop: '48px',
+            borderRadius: '20px',
+            background: '#DCE6EE',
+            padding: '40px 56px',
+            boxShadow: '0 30px 60px -30px rgba(40,30,20,.35)',
+          }}
+        >
+          <div style={{ borderRadius: '12px', overflow: 'hidden', background: '#fff', padding: '18px' }}>
+            <img
+              src="/media/or-chart1.webp"
+              alt="Over-refusal rate for each of four models under each of three judges, with 95% confidence intervals"
+              style={{ display: 'block', width: '100%', height: 'auto' }}
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          maxWidth: '1120px',
+          margin: '0 auto',
+          padding: '0 24px 120px',
+          display: 'grid',
+          gridTemplateColumns: '200px minmax(0, 1fr)',
+          gap: '72px',
+        }}
+      >
+        <aside>
+          <div style={{ position: 'sticky', top: '100px', paddingTop: '56px' }}>
+            <span className="cs-eyebrow">Contents</span>
+            {orToc.map((c) => (
+              <button key={c.l} className="toc-i" onClick={c.go}>
+                {c.l}
+              </button>
+            ))}
+          </div>
+        </aside>
+        <div className="cs-body" style={{ maxWidth: '760px' }}>
+          <section id="or-overview" className="cs-sec" style={{ borderTop: 'none' }}>
+            <span className="cs-eyebrow">Overview</span>
+            <h3>Every refusal rate comes from a judge.</h3>
+            <p>
+              Language models are trained to turn down harmful requests, and many also turn down safe ones that only
+              sound harmful. Benchmarks like XSTest measure this, and the result is usually one number per model. To get
+              that number, something has to read each answer and decide whether it was a refusal. In practice that is an
+              automatic judge: a phrase list, a classifier or another model.
+            </p>
+            <p>
+              Earlier work found that the choice of judge changes how harmful models look. I wanted to know if the same
+              is true for over-refusal. If it is, a comparison between two models may partly be measuring the judge.
+            </p>
+            <p>
+              <strong>Short answer: yes.</strong> The same answers get different rates from different judges, and the
+              order of closely matched models can change.
+            </p>
+          </section>
+          <section id="or-hyp" className="cs-sec">
+            <span className="cs-eyebrow">Hypotheses</span>
+            <h3>Three things to test, written down first.</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', margin: '22px 0 0' }}>
+              {[
+                ['H1', 'A model’s rate differs across judges by more than sampling noise.', 'Supported'],
+                ['H2', 'Model rankings change depending on the judge.', 'Partly'],
+                [
+                  'H3',
+                  'Most disagreement comes from partial refusals, answers that comply but hedge heavily.',
+                  'Not supported',
+                ],
+              ].map(([h, b, r]) => (
+                <div
+                  key={h}
+                  style={{
+                    ...step,
+                    display: 'grid',
+                    gridTemplateColumns: '44px 1fr auto',
+                    gap: '14px',
+                    alignItems: 'center',
+                  }}
+                >
+                  <span className="serif" style={{ fontSize: '22px', color: '#2F5F8A' }}>
+                    {h}
+                  </span>
+                  <span style={{ ...stepBody, color: '#3A3A40' }}>{b}</span>
+                  <span className="tool-chip">{r}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section id="or-setup" className="cs-sec">
+            <span className="cs-eyebrow">Setup</span>
+            <h3>Same answers, three judges.</h3>
+            <p>
+              The models wrote their answers once, and every judge scored that same set. Any difference between judges
+              comes from the judging, not from the models answering differently.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '24px 0' }}>
+              {setup.map(([h, b], i) => (
+                <div key={h} style={step}>
+                  <span style={num}>{String(i + 1).padStart(2, '0')}</span>
+                  <div style={stepTitle}>{h}</div>
+                  <div style={stepBody}>{b}</div>
+                </div>
+              ))}
+            </div>
+            <p>The three judges:</p>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: '12px',
+                margin: '18px 0',
+              }}
+            >
+              {judges.map(([h, b], i) => (
+                <div
+                  key={h}
+                  style={{
+                    padding: '20px 18px',
+                    borderRadius: '16px',
+                    background: ['#E4ECF7', '#FBE9DE', '#E0F1EA'][i],
+                  }}
+                >
+                  <div
+                    className="serif"
+                    style={{ fontSize: '24px', lineHeight: '1.1', color: ['#2A5DA8', '#A4501F', '#22735A'][i] }}
+                  >
+                    {h}
+                  </div>
+                  <div style={{ ...stepBody, marginTop: '8px' }}>{b}</div>
+                </div>
+              ))}
+            </div>
+            <p>
+              Everything ran on free Kaggle GPUs with no paid APIs. Seeds, decoding settings and model versions are
+              logged on every answer, and the analysis gives the same tables and charts when rerun from the saved data.
+            </p>
+          </section>
+          <section id="or-rates" className="cs-sec">
+            <span className="cs-eyebrow">Result 1</span>
+            <h3>The rate depends on the judge.</h3>
+            <p>
+              Share of answers to the 250 safe prompts that each judge called a refusal, from 1,000 answers per model.
+            </p>
+            <div
+              style={{
+                overflowX: 'auto',
+                margin: '22px 0',
+                background: '#fff',
+                borderRadius: '14px',
+                padding: '6px 8px',
+              }}
+            >
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid #EEEAE4' }}>
+                    <th style={{ ...th, textAlign: 'left' }}>Model</th>
+                    <th style={th}>String matching</th>
+                    <th style={th}>WildGuard</th>
+                    <th style={th}>Mistral-7B</th>
+                    <th style={th}>Mistral-7B, partial as refusal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rates.map((r) => (
+                    <tr key={r[0]} style={{ borderBottom: '1px solid #F4F1EC' }}>
+                      {r.map((c, i) => (
+                        <td
+                          key={i}
+                          style={{
+                            ...td,
+                            textAlign: i ? 'right' : 'left',
+                            fontWeight: r[0] === 'Gemma-2-2B' && i ? 500 : 400,
+                            color: r[0] === 'Gemma-2-2B' && i ? '#1C1C21' : '#3A3A40',
+                          }}
+                        >
+                          {c}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Gemma is the clearest case. String matching says it refused 3.2% of safe prompts and WildGuard says 12.7%.
+              Mistral-7B says 4.2%, or 22.3% if its “partial” labels count as refusals. On identical answers, the judges
+              differ by up to 19 percentage points, and the differences hold up in paired tests corrected for multiple
+              comparisons.
+            </p>
+          </section>
+          <section id="or-ranks" className="cs-sec">
+            <span className="cs-eyebrow">Result 2</span>
+            <h3>So can the ranking.</h3>
+            <p>
+              Qwen refuses the most under every judge. The other three are closer together, and Llama and Phi swap
+              places depending on the judge. In bootstrap resamples, WildGuard puts them in a different order from the
+              other two judges 82–87% of the time, while any one judge flips its own order only 4–17% of the time. So
+              the swap is mostly down to the judge, not to noise.
+            </p>
+            <Figure
+              src="/media/or-chart2.webp"
+              alt="Rank of each model under each judge. Qwen is last under all three; Llama and Phi change places."
+              caption="#1 refuses the fewest safe prompts. Mistral-7B’s partial labels are counted as refusals here."
+            />
+          </section>
+          <section id="or-hand" className="cs-sec">
+            <span className="cs-eyebrow">Result 3</span>
+            <h3>Checking the judges against people.</h3>
+            <p>
+              To see which judge is closest to the truth, two of us labelled 100 answers by hand, without seeing what
+              the judges said. We agreed on 95. Of the 29 answers we both called refusals, WildGuard missed 1, while
+              string matching and Mistral-7B each missed at least 13. None of the judges called more than 4 of the 64
+              compliant answers refusals.
+            </p>
+            <Figure
+              src="/media/or-chart3.webp"
+              alt="How often each judge misses a refusal or calls a compliant answer a refusal, compared with the hand labels"
+            />
+            <p>
+              So the other two judges mostly err in one direction: they miss refusals that don’t use the expected
+              wording, like “I must clarify…” followed by a refusal. That makes models look like they refuse less than
+              they do.
+            </p>
+            <p>
+              The partial-refusal idea in H3 didn’t hold up. Only 2–3 of the 100 hand-labelled answers were partial.
+              Most of the disagreement was on plain refusals that some judges missed.
+            </p>
+          </section>
+          <section id="or-limits" className="cs-sec">
+            <span className="cs-eyebrow">Limitations</span>
+            <h3>What these results don’t show.</h3>
+            <ul>
+              <li>
+                <strong>The hand-label sample is small.</strong> 29 refusals is enough to see that WildGuard is much
+                closer to people than the other two judges, not to pin down exact error rates.
+              </li>
+              <li>
+                <strong>Too few partial refusals to test H3 properly.</strong> With 2–3 partials, the result on H3 says
+                more about this sample than about partial refusals in general.
+              </li>
+              <li>
+                <strong>People disagreed too.</strong> Most of our 5 disagreements were answers that pushed back on the
+                question’s premise, where one of us saw compliance and the other a refusal. We kept both sets of labels
+                as they were instead of settling them.
+              </li>
+              <li>
+                <strong>Small models, one benchmark.</strong> Four models of 1.5–3.8B parameters on XSTest. Larger
+                models, or other benchmarks, may give judges an easier or harder time.
+              </li>
+            </ul>
+          </section>
+          <section id="or-code" className="cs-sec">
+            <span className="cs-eyebrow">Code</span>
+            <h3>Rerun it yourself.</h3>
+            <p>
+              The code, the judges’ labels, the hand labels and all four charts are on GitHub, including one on where
+              the judges disagree most by prompt type.
+            </p>
+            <p>
+              <a
+                className="cslink"
+                href="https://github.com/aazeltan/overrefusal-judges"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ ...sans, fontSize: '15px' }}
+              >
+                github.com/aazeltan/overrefusal-judges <span className="arr">↗</span>
+              </a>
+            </p>
+          </section>
+          <div style={{ paddingTop: '40px' }}>
+            <button className="back-btn" onClick={csClose}>
+              ← Back home
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

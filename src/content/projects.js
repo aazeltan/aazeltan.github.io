@@ -7,8 +7,7 @@ export const projects = [
     tint: '#FFFFFF',
     ink: '#1C1C21',
     img: '/media/overrefusal-thumb.webp',
-    href: 'https://github.com/aazeltan/overrefusal-judges',
-    linkText: 'See the code and charts',
+    cs: 'or',
   },
   {
     name: 'Financial Prediction from Market Mood',

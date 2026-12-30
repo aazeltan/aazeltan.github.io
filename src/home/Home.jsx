@@ -11,6 +11,7 @@ import MetaInternCaseStudy from './components/MetaInternCaseStudy.jsx';
 import MetaInfraCaseStudy from './components/MetaInfraCaseStudy.jsx';
 import CaseHint from './components/CaseHint.jsx';
 import SteerabilityCaseStudy from './components/SteerabilityCaseStudy.jsx';
+import OverRefusalCaseStudy from './components/OverRefusalCaseStudy.jsx';
 import Footer from './components/Footer.jsx';
 import './home.css';
 import { work as workEntries } from '../content/work.js';
@@ -880,6 +881,17 @@ export default class Home extends Component {
       ['Stretch work', 'mi-stretch'],
       ['Takeaways', 'mi-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
+    const orOpen = st.cs === 'or';
+    const orToc = [
+      ['Overview', 'or-overview'],
+      ['Hypotheses', 'or-hyp'],
+      ['Setup', 'or-setup'],
+      ['Rates', 'or-rates'],
+      ['Rankings', 'or-ranks'],
+      ['Hand labels', 'or-hand'],
+      ['Limitations', 'or-limits'],
+      ['Code', 'or-code'],
+    ].map(([l, id]) => ({ l, go: jump(id) }));
     const stOpen = st.cs === 'st';
     const stToc = [
       ['Overview', 'st-overview'],
@@ -899,6 +911,8 @@ export default class Home extends Component {
       miToc,
       stOpen,
       stToc,
+      orOpen,
+      orToc,
       exOpen,
       exToc,
       csOpen,
@@ -1028,7 +1042,7 @@ export default class Home extends Component {
         </div>
         <Door v={v} />
         <MarketMoodCaseStudy v={v} /> <ExponentCaseStudy v={v} /> <SteerabilityCaseStudy v={v} />{' '}
-        <MetaInternCaseStudy v={v} /> <MetaInfraCaseStudy v={v} />{' '}
+        <OverRefusalCaseStudy v={v} /> <MetaInternCaseStudy v={v} /> <MetaInfraCaseStudy v={v} />{' '}
         <a
           data-enter="1"
           href="/playground.html"
