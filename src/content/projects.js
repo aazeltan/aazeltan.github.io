@@ -1,6 +1,15 @@
 // Projects listed under the work grid. `cs` opens a case study; `href` links out instead.
 export const projects = [
   {
+    name: 'Singapore Flat Price Predictor',
+    tags: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'Vercel'].map((t) => ({ t })),
+    desc: 'Prices any HDB resale flat, explains why, and shows where the price could go next. Trained on 990,000+ sales, with a 3.55% average error.',
+    tint: '#FFFFFF',
+    ink: '#1C1C21',
+    img: '/media/hdb-thumb.webp',
+    cs: 'hdb',
+  },
+  {
     name: 'Does the Judge Decide Who Over-Refuses?',
     tags: ['Python', 'Hugging Face', 'WildGuard', 'Mistral-7B', 'Bootstrap CIs'].map((t) => ({ t })),
     desc: 'Does the automatic judge change how often a model seems to refuse safe prompts? On the same answers, Gemma’s rate was 3.2% under one judge and 12.7% under another, and two models swapped places.',

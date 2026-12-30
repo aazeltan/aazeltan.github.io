@@ -12,6 +12,7 @@ import MetaInfraCaseStudy from './components/MetaInfraCaseStudy.jsx';
 import CaseHint from './components/CaseHint.jsx';
 import SteerabilityCaseStudy from './components/SteerabilityCaseStudy.jsx';
 import OverRefusalCaseStudy from './components/OverRefusalCaseStudy.jsx';
+import HdbCaseStudy from './components/HdbCaseStudy.jsx';
 import Footer from './components/Footer.jsx';
 import './home.css';
 import { work as workEntries } from '../content/work.js';
@@ -881,6 +882,18 @@ export default class Home extends Component {
       ['Stretch work', 'mi-stretch'],
       ['Takeaways', 'mi-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
+    const hdbOpen = st.cs === 'hdb';
+    const hdbToc = [
+      ['The problem', 'hdb-problem'],
+      ['What it does', 'hdb-what'],
+      ['The data', 'hdb-data'],
+      ['The model', 'hdb-model'],
+      ['Results', 'hdb-results'],
+      ['Tried and dropped', 'hdb-dropped'],
+      ['Engineering', 'hdb-eng'],
+      ['Limits', 'hdb-limits'],
+      ['Try it', 'hdb-links'],
+    ].map(([l, id]) => ({ l, go: jump(id) }));
     const orOpen = st.cs === 'or';
     const orToc = [
       ['Overview', 'or-overview'],
@@ -913,6 +926,8 @@ export default class Home extends Component {
       stToc,
       orOpen,
       orToc,
+      hdbOpen,
+      hdbToc,
       exOpen,
       exToc,
       csOpen,
@@ -1042,7 +1057,7 @@ export default class Home extends Component {
         </div>
         <Door v={v} />
         <MarketMoodCaseStudy v={v} /> <ExponentCaseStudy v={v} /> <SteerabilityCaseStudy v={v} />{' '}
-        <OverRefusalCaseStudy v={v} /> <MetaInternCaseStudy v={v} /> <MetaInfraCaseStudy v={v} />{' '}
+        <OverRefusalCaseStudy v={v} /> <HdbCaseStudy v={v} /> <MetaInternCaseStudy v={v} /> <MetaInfraCaseStudy v={v} />{' '}
         <a
           data-enter="1"
           href="/playground.html"
