@@ -6,7 +6,7 @@ const stepBody = { ...sans, fontSize: '14px', lineHeight: '1.55', color: '#686A7
 const num = { ...sans, fontSize: '12px', color: '#75757F' };
 
 const facts = [
-  ['Role', 'Solo project'],
+  ['Role', 'Independent project'],
   ['Timeline', 'Dec 2026'],
   ['Data', 'XSTest, 450 prompts'],
   ['Tools', 'Python, Hugging Face, Kaggle GPUs, pandas, SciPy'],
