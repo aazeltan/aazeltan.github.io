@@ -298,6 +298,41 @@ a:hover {
     animation: none;
   }
 }
+/* The media player under the TV: its display and its two round buttons. */
+.tvplayer {
+  position: absolute;
+  left: 566px;
+  top: 620px;
+  width: 148px;
+  height: 28px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 28px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e6b45c;
+}
+.tvkey {
+  position: absolute;
+  top: 613px;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 180, 76, 0.6) 38%, transparent 39%);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.tvkey:hover,
+.tvkey:focus-visible {
+  opacity: 0.7;
+}
+.tvkey:active {
+  opacity: 1;
+}
 .bkspine:hover {
   translate: 0 -14px;
 }
