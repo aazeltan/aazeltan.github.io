@@ -51,11 +51,11 @@ const sections = [
     points: [
       'When I only compared vertical videos with sound, the click gap got a lot smaller. The conversion gap didn’t.',
       'Age explained most of the click gap that was left. Messaging ads were shown to older people, who click less on Reels.',
-      'Spam was too rare to matter. Advertiser quality did matter, but in opposite directions in Thailand and Vietnam.',
+      'Spam was too rare to matter. Advertiser quality did matter, but not in the same way in every market.',
     ],
     call: [
       'I stopped using website ads as the benchmark.',
-      'The Thailand and Vietnam results showed it wasn’t a fair comparison, so I looked at where people dropped out of the chat instead.',
+      'The results differed too much between markets for it to be a fair comparison, so I looked at where people dropped out of the chat instead.',
     ],
   },
   {

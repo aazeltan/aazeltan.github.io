@@ -27,15 +27,15 @@ const sections = [
     eyebrow: '01 · Experimentation',
     h: 'A/B testing how much capacity to run',
     intro:
-      'The team runs A/B tests where some traffic gets more or less computing power than the control group, then measures the change in revenue. I used those tests to fit the first return-on-capacity curve for a new serving platform.',
+      'The team runs A/B tests where some traffic gets more or less computing power than the control group, then measures the change in revenue. I used those tests to estimate how much revenue extra capacity brings in.',
     points: [
-      'Before using a test, I checked whether each group got the capacity change it was supposed to, whether traffic was balanced between groups, and whether failed requests were biasing the results.',
-      'The tests ran months apart, so I adjusted the revenue numbers for what had changed in production in between, and used bootstrapping to get confidence intervals.',
-      'I also compared pre-launch A/B tests with the end-of-half holdout for hundreds of launches. Most of them matched within the margin of error, but one group of launches had looked several times better before launch than after.',
+      'Before using a test, I checked that it ran as planned and that the test and control groups were comparable.',
+      'The tests ran months apart, so I adjusted the results to make them comparable and added confidence intervals.',
+      'I also compared pre-launch A/B tests with a later holdout across hundreds of launches, to see whether the results lasted. Most did.',
     ],
     call: [
       'I dropped one test period completely instead of removing a few bad days.',
-      'A test group on the older platform got noticeably less capacity than it asked for, and taking out individual days wouldn’t have fixed it.',
+      'The test group hadn’t received the change it was supposed to, so the results weren’t reliable.',
     ],
   },
   {
@@ -45,9 +45,9 @@ const sections = [
     intro:
       'The team’s main metric counts how many ads the system ranks. I worked on three others that estimate revenue and cost.',
     points: [
-      'Revenue lost to incidents: how much each slowdown cost per day, with a range when the cause was unclear.',
-      'GPU spend on experiments: the old number was too high because it included launches and hardware moves. I changed it to compare each experiment with what the production model would have spent on the same traffic.',
-      'Return on capacity: how much revenue extra ranking brings in, updated daily so the team can see if it’s dropping.',
+      'Revenue lost to incidents: how much a slowdown costs the business each day.',
+      'GPU spend on experiments: how much of the computing budget goes to testing new models. The old number was too high, so I changed how it was calculated.',
+      'Return on capacity: how much revenue extra computing power brings in, and whether that’s changing.',
     ],
     call: [
       'When incidents overlapped, I estimated the total loss for the day and then split it between them.',
@@ -58,23 +58,24 @@ const sections = [
     id: 'mf-deep',
     eyebrow: '03 · Deep-dive analysis',
     h: 'Why the return on capacity was falling',
-    intro:
-      'Extra capacity seemed to be bringing in less revenue than before, and the team wanted to know why. I looked at the hardware and the revenue separately, since each would need a different fix.',
+    intro: 'Extra capacity seemed to be bringing in less revenue than before, and the team wanted to know why.',
     points: [
-      'The same hardware was ranking fewer ads. Most of that came from one serving stage on one type of machine, and changes in traffic or hardware mix didn’t explain it.',
-      'Each extra ad ranked was also bringing in less revenue. I found roughly when that started and which ad surfaces it came from.',
-      'The readings use overlapping 14-day windows, so I noted that the trend was based on less independent data than it seemed.',
+      'I split it into two questions: was the hardware doing less work, and was that work bringing in less revenue? Both turned out to be true.',
+      'For each one, I looked at when the change started and where it was coming from, so the team knew where to look first.',
+      'I was clear about which findings the data supported and which were still uncertain.',
     ],
   },
   {
     id: 'mf-data',
-    eyebrow: '04 · Pipelines and dashboards',
-    h: 'Building the data behind the dashboard',
-    intro: 'I turned these analyses into pipelines and added the results to the team’s dashboard.',
+    eyebrow: '04 · Dashboards and pipelines',
+    h: 'Making the dashboards more reliable',
+    intro:
+      'The team uses dashboards to track performance and cost. I worked on making them more reliable, more complete and less manual.',
     points: [
-      'I wrote the daily jobs, backfilled past data, added tests, and checked the output against the original analysis.',
-      'On the dashboard, I added trend charts, breakdowns by region, hardware and page type, and notes on how each number is calculated.',
-      'I built an LLM assistant that answers questions about the dashboard using live data. It got 65 out of 65 test questions right, and another team now uses it too.',
+      'I automated the data behind them with daily pipelines, so the numbers update without someone constantly having to step in.',
+      'I added tests and checks to catch missing or incorrect data.',
+      'I made the uncertainty in the estimates clearer, and added trends, breakdowns and notes on how each number is calculated.',
+      'I built an LLM assistant that answers common questions about the dashboard, so people don’t have to ask the team each time.',
     ],
     call: [
       'The assistant won’t give one fixed dollar value for ranking more ads.',
@@ -88,9 +89,9 @@ const sections = [
     intro:
       'I presented the capacity curve at the infrastructure review and added it to the team’s capacity calculator.',
     points: [
-      'I recommended running all the test groups at the same time in the next round, so the results won’t need adjusting.',
+      'I recommended running all the test groups at the same time in the next round, so the results are easier to compare.',
       'I recommended keeping both the pre-launch tests and the holdout. Most launches had a tiny effect individually, but together they made up most of the total.',
-      'I wrote up the method for other data scientists, and kept a log of what the team did each time the return on capacity crossed its threshold.',
+      'I wrote up the method for other data scientists and tracked what the team did with the results.',
     ],
   },
 ];
@@ -288,9 +289,7 @@ export default function MetaInfraCaseStudy({ v }) {
                 Dashboards need tests and documentation too. I caught a few mistakes by checking the numbers against the
                 original analysis.
               </li>
-              <li>
-                Check the code as well as the docs. Twice, the rule people described wasn’t the one actually running.
-              </li>
+              <li>Check the code as well as the docs. They didn’t always match.</li>
             </ul>
           </section>
           <div style={{ paddingTop: '40px' }}>

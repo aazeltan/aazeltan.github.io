@@ -864,7 +864,7 @@ export default class Home extends Component {
       ['Experimentation', 'mf-exp'],
       ['Metrics', 'mf-metrics'],
       ['Deep-dive analysis', 'mf-deep'],
-      ['Pipelines and dashboards', 'mf-data'],
+      ['Dashboards and pipelines', 'mf-data'],
       ['Recommendations', 'mf-comm'],
       ['Takeaways', 'mf-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
