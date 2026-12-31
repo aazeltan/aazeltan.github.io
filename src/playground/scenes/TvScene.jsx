@@ -1,4 +1,5 @@
-// The room is drawn in public/media/tv-room.svg. The screen and the player's buttons and display sit on top of it.
+// The room is drawn in public/media/tv-room.svg and the plant in tv-plant.svg, so the plant can stand in front of the TV.
+// The player's buttons and display sit on top of the drawing.
 export default function TvScene({ v }) {
   const { chNext, chPrev, show, snd, sndLabel, sndOff, toggleSnd, tvAll, uiTv } = v;
   return (
@@ -16,16 +17,16 @@ export default function TvScene({ v }) {
           <div
             style={{
               position: 'absolute',
-              left: '225px',
-              top: '40px',
+              left: '218px',
+              top: '14px',
               width: '900px',
               height: '486px',
               boxSizing: 'border-box',
-              padding: '7px 7px 17px',
-              borderRadius: '5px',
-              background: '#17181B',
-              boxShadow: 'inset 0 0 0 2px #2F3137',
-              transform: 'scale(.9)',
+              padding: '9px 9px 20px',
+              borderRadius: '16px',
+              background: '#4A4552',
+              boxShadow: 'inset 0 0 0 4px #2E1F1A, inset 0 -9px 0 4px #37323D',
+              transform: 'scale(1.06)',
               transformOrigin: '0 0',
             }}
           >
@@ -34,8 +35,9 @@ export default function TvScene({ v }) {
                 position: 'relative',
                 width: '100%',
                 height: '100%',
-                borderRadius: '1px',
+                borderRadius: '8px',
                 overflow: 'hidden',
+                boxShadow: '0 0 0 3px #2E1F1A',
                 background: '#111014',
                 color: '#FFFFFF',
                 fontFamily: 'Inter, sans-serif',
@@ -275,20 +277,32 @@ export default function TvScene({ v }) {
               />
             </div>
           </div>
+          <img
+            src="/media/tv-plant.svg"
+            alt=""
+            style={{
+              position: 'absolute',
+              left: '1066px',
+              top: '312px',
+              width: '200px',
+              height: '250px',
+              pointerEvents: 'none',
+            }}
+          />
           <div className="tvplayer">{show.name}</div>
           <button
             className="tvkey"
             onClick={chPrev}
             aria-label="Previous title"
             title="Previous title"
-            style={{ left: '488px' }}
+            style={{ left: '498px' }}
           />
           <button
             className="tvkey"
             onClick={chNext}
             aria-label="Next title"
             title="Next title"
-            style={{ left: '740px' }}
+            style={{ left: '730px' }}
           />
         </div>
       )}

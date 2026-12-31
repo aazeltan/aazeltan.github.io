@@ -301,13 +301,15 @@ a:hover {
 /* The media player under the TV: its display and its two round buttons. */
 .tvplayer {
   position: absolute;
-  left: 556px;
-  top: 626px;
-  width: 168px;
-  height: 26px;
+  left: 566px;
+  top: 621px;
+  width: 148px;
+  height: 28px;
   overflow: hidden;
-  font-size: 12px;
-  line-height: 26px;
+  font-family: Gaegu, cursive;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 28px;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -315,7 +317,7 @@ a:hover {
 }
 .tvkey {
   position: absolute;
-  top: 624px;
+  top: 615px;
   width: 52px;
   height: 52px;
   padding: 0;
