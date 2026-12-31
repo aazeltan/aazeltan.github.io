@@ -884,15 +884,18 @@ export default class Home extends Component {
     ].map(([l, id]) => ({ l, go: jump(id) }));
     const hdbOpen = st.cs === 'hdb';
     const hdbToc = [
-      ['The problem', 'hdb-problem'],
-      ['What it does', 'hdb-what'],
-      ['The data', 'hdb-data'],
-      ['The model', 'hdb-model'],
+      ['Overview', 'hdb-overview'],
+      ['Data', 'hdb-data'],
+      ['Features', 'hdb-features'],
+      ['Approach', 'hdb-approach'],
+      ['Choosing the model', 'hdb-choosing'],
+      ['Testing', 'hdb-testing'],
       ['Results', 'hdb-results'],
-      ['Tried and dropped', 'hdb-dropped'],
-      ['Engineering', 'hdb-eng'],
+      ['Tradeoffs', 'hdb-tradeoffs'],
+      ['The product', 'hdb-product'],
+      ['Takeaways', 'hdb-learn'],
       ['Limits', 'hdb-limits'],
-      ['Try it', 'hdb-links'],
+      ['Code', 'hdb-links'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
     const orOpen = st.cs === 'or';
     const orToc = [
