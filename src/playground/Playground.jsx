@@ -764,6 +764,8 @@ export default class Playground extends Component {
       ...place(list, ax, ay, f, nx, ny),
       z: ny,
     });
+    // last argument: label offset from the object's top. The bookshelf and kitchen touch the top of the room,
+    // which clips anything above it, so their labels sit inside them.
     this.objDefs = [
       obj(
         'books',
@@ -775,10 +777,10 @@ export default class Playground extends Component {
         46,
         56,
         W1,
-        -40,
+        12,
       ),
       obj('tv', 'TV · shows & films', 'TV: favourite shows and films', tv, 147, 54, 147, 57, W1, -42),
-      obj('kitchen', 'Kitchen · what’s in my fridge', 'Kitchen: what’s in my fridge', k, 298, 53, 298, 57, W1, -42),
+      obj('kitchen', 'Kitchen · what’s in my fridge', 'Kitchen: what’s in my fridge', k, 298, 53, 298, 57, W1, 12),
       obj(
         'coffee',
         'Coffee bar · make an iced latte',
