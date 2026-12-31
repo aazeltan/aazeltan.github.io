@@ -302,22 +302,20 @@ a:hover {
 .tvplayer {
   position: absolute;
   left: 566px;
-  top: 621px;
+  top: 620px;
   width: 148px;
   height: 28px;
   overflow: hidden;
-  font-family: Gaegu, cursive;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 12px;
   line-height: 28px;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #f0b44c;
+  color: #e6b45c;
 }
 .tvkey {
   position: absolute;
-  top: 615px;
+  top: 613px;
   width: 52px;
   height: 52px;
   padding: 0;

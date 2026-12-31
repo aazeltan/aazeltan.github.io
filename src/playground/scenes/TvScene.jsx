@@ -22,10 +22,10 @@ export default function TvScene({ v }) {
               width: '900px',
               height: '486px',
               boxSizing: 'border-box',
-              padding: '9px 9px 20px',
-              borderRadius: '16px',
-              background: '#4A4552',
-              boxShadow: 'inset 0 0 0 4px #2E1F1A, inset 0 -9px 0 4px #37323D',
+              padding: '7px 7px 16px',
+              borderRadius: '7px',
+              background: '#26272B',
+              boxShadow: 'inset 0 0 0 2px #3A3B41',
               transform: 'scale(1.06)',
               transformOrigin: '0 0',
             }}
@@ -35,9 +35,8 @@ export default function TvScene({ v }) {
                 position: 'relative',
                 width: '100%',
                 height: '100%',
-                borderRadius: '8px',
+                borderRadius: '2px',
                 overflow: 'hidden',
-                boxShadow: '0 0 0 3px #2E1F1A',
                 background: '#111014',
                 color: '#FFFFFF',
                 fontFamily: 'Inter, sans-serif',
@@ -295,14 +294,14 @@ export default function TvScene({ v }) {
             onClick={chPrev}
             aria-label="Previous title"
             title="Previous title"
-            style={{ left: '498px' }}
+            style={{ left: '500px' }}
           />
           <button
             className="tvkey"
             onClick={chNext}
             aria-label="Next title"
             title="Next title"
-            style={{ left: '730px' }}
+            style={{ left: '728px' }}
           />
         </div>
       )}
