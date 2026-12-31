@@ -1,19 +1,5 @@
 const label = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '15px', lineHeight: '1.5', color: '#26262B' };
-const step = { padding: '20px', borderRadius: '14px', background: '#fff', boxShadow: '0 1px 2px rgba(60,45,20,.05)' };
-const stepTitle = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '16px', color: '#26262B', margin: '6px 0 4px' };
 const stepBody = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '14px', lineHeight: '1.55', color: '#686A71' };
-const num = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '12px', color: '#75757F' };
-const formula = {
-  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-  fontSize: '14px',
-  lineHeight: '1.65',
-  padding: '14px 18px',
-  borderRadius: '12px',
-  background: '#EEF3FB',
-  color: '#1F3F78',
-  margin: '14px 0 18px',
-  overflowX: 'auto',
-};
 const ink = '#2F5FB0';
 
 const facts = [
@@ -24,131 +10,141 @@ const facts = [
 ];
 
 const skills = [
-  'Experiment design',
-  'A/B tests and holdouts',
-  'Causal attribution',
-  'Curve fitting and bootstrapping',
+  'A/B testing',
+  'Holdouts',
+  'Metric design',
+  'Deep-dive analysis',
+  'Bootstrapping',
   'Data pipelines',
-  'Dashboard engineering',
+  'Dashboards',
   'LLM assistants',
-  'Code review',
 ];
 
-const work = [
-  [
-    'Pricing regressions',
-    'Turned drops in ranking work into a dollar estimate, then built it into the team’s dashboard.',
-    'mf-reg',
-  ],
-  [
-    'Capacity experiments',
-    'Fit the first return-on-capacity curve for a new serving platform from experiments that never ran together.',
-    'mf-cap',
-  ],
-  [
-    'Launch measurement',
-    'Checked whether launch tests held up after launch, and audited the holdout design.',
-    'mf-launch',
-  ],
-  [
-    'GPU experiment costs',
-    'Rebuilt how GPU experimentation cost is priced and turned it into a daily trend.',
-    'mf-gpu',
-  ],
-  [
-    'Durability',
-    'Asked whether ranking more ads is still worth what it was, and made the answer a daily metric.',
-    'mf-dur',
-  ],
-  [
-    'Data tools and an assistant',
-    'New breakdowns, historical snapshots, and an LLM assistant that answers questions about the data.',
-    'mf-tools',
-  ],
+// one section per core data science idea: what it was for, what I did, and the main judgment call
+const sections = [
+  {
+    id: 'mf-exp',
+    eyebrow: '01 · Experimentation',
+    h: 'Testing what extra computing power is worth.',
+    intro:
+      'The team gives some traffic more or less computing power, compares it with a control group, and measures the effect on revenue. I owned turning those A/B tests into a curve that shows the return on each extra unit of capacity for a new serving platform.',
+    points: [
+      [
+        'Check the test before reading it.',
+        'I checked whether each test group got the change it was meant to get, whether traffic was balanced, and whether failed requests were skewing the result.',
+      ],
+      [
+        'Make the comparison fair.',
+        'The tests ran months apart, so I adjusted the revenue readings for how conditions had changed and reported the result with confidence intervals.',
+      ],
+      [
+        'Check that results last.',
+        'I compared pre-launch A/B tests with the later holdout across hundreds of launches. Most agreed within the uncertainty. One group had overstated its effect several times over.',
+      ],
+    ],
+    call: [
+      'Throw out a flawed test period instead of patching it.',
+      'One group on the older platform got less capacity than it asked for, and removing a few bad days couldn’t fix that. I also pushed for running the groups at the same time next round.',
+    ],
+  },
+  {
+    id: 'mf-metrics',
+    eyebrow: '02 · Metrics',
+    h: 'Defining numbers the team can trust.',
+    intro:
+      'The team’s main metric counted how much ranking work the system did, but not what that work was worth. I built the metrics that connect it to money.',
+    points: [
+      [
+        'Revenue lost to incidents.',
+        'A daily dollar estimate of what each slowdown cost, with overlapping incidents counted only once and a range where the cause was unclear.',
+      ],
+      [
+        'GPU spend on experiments.',
+        'The old number was far too high because it counted real launches and hardware moves as experiments. I redefined it as the cost compared with what the production model would have spent on the same traffic.',
+      ],
+      [
+        'Return on capacity.',
+        'A daily read on whether extra ranking work still brings in as much revenue as it used to.',
+      ],
+    ],
+    call: [
+      'Price each day’s total loss once, then split it across that day’s incidents.',
+      'Pricing every incident on its own would have double counted and overstated the total.',
+    ],
+  },
+  {
+    id: 'mf-deep',
+    eyebrow: '03 · Deep-dive analysis',
+    h: 'Explaining why a number moved.',
+    intro:
+      'The return on extra capacity looked like it was falling, and the team needed to know why. I broke the question into parts that could each be tested.',
+    points: [
+      [
+        'Is the hardware doing less work?',
+        'Yes. I traced most of the change to one stage of the system on one type of machine, and ruled out traffic and hardware mix.',
+      ],
+      [
+        'Is that work earning less?',
+        'Also yes. I narrowed down when the shift began and which ad surfaces it came from.',
+      ],
+      [
+        'How sure can we be?',
+        'Each reading covers 14 days and overlaps the next, so I was clear that the trend holds less evidence than it appears to.',
+      ],
+    ],
+    call: [
+      'Split “capacity is worth less” into two questions before looking for a cause.',
+      'Hardware doing less work and work earning less money have different causes and different fixes.',
+    ],
+  },
+  {
+    id: 'mf-data',
+    eyebrow: '04 · Pipelines and dashboards',
+    h: 'Turning one-off analyses into daily data.',
+    intro:
+      'An analysis is more useful when it updates itself. I built the pipelines behind these metrics and shipped them into the team’s dashboard.',
+    points: [
+      [
+        'Reliable pipelines.',
+        'I wrote the daily jobs, backfilled the history, added tests, and checked the output against the original analysis.',
+      ],
+      [
+        'Dashboards people can explore.',
+        'I added trends, breakdowns by region, hardware and page type, and short explanations of how each number is calculated.',
+      ],
+      [
+        'An assistant for common questions.',
+        'I built an LLM assistant that answers questions using the dashboard’s live numbers. It got all 65 test questions right, and another team now uses it in their own tool.',
+      ],
+    ],
+    call: [
+      'Have the assistant decline to give a single dollar value per unit of ranking work.',
+      'That value depends on how busy the system is, and a single number would get quoted out of context.',
+    ],
+  },
+  {
+    id: 'mf-comm',
+    eyebrow: '05 · Recommendations',
+    h: 'Getting the work used in decisions.',
+    intro: 'I shared results with the point of view and the caveats a team needs to act on them.',
+    points: [
+      [
+        'Present the result.',
+        'I presented the new platform’s capacity curve at the infrastructure review and shipped it into the calculator the team uses for capacity.',
+      ],
+      [
+        'Take a position.',
+        'I argued for keeping both pre-launch tests and the holdout. Most launches looked tiny on their own, but together they made up most of the total.',
+      ],
+      [
+        'Follow through.',
+        'I wrote up the method for other data scientists, and kept a log of each time the return metric crossed its threshold and what the team did about it.',
+      ],
+    ],
+  },
 ];
 
-const capChecks = [
-  ['Delivered vs requested', 'Did each arm actually get the capacity change it asked for?'],
-  ['Traffic balance', 'Were test and control getting comparable traffic, by region and over time?'],
-  ['Failed requests', 'Was the test arm dropping requests that would bias the reading?'],
-  ['Usable dates', 'Which days were clean enough to keep, using 14-day windows instead of noisy daily reads?'],
-];
-
-const timeAdj = [
-  [
-    'Model the drift',
-    'Used historical runs on the older platform to estimate how each arm’s reading moved as production conditions changed.',
-  ],
-  [
-    'Adjust, don’t refit',
-    'Adjusted the new platform’s revenue readings to one reference date, leaving its measured capacity unchanged.',
-  ],
-  [
-    'Test the choice',
-    'Ran a second reference date and alternative adjustment methods as sensitivity checks, and left out a point outside the supported range.',
-  ],
-  [
-    'Carry the uncertainty',
-    'Used a 14-day block bootstrap so the intervals include both the experiment noise and the adjustment’s own uncertainty.',
-  ],
-];
-
-const gpuCases = [
-  ['Production model in both windows', 'Price the experiment against the production model on the same traffic.'],
-  ['Production model in one window', 'Price each window on its own terms instead of borrowing the other.'],
-  ['No usable production baseline', 'Don’t count the whole bill as exploration by default.'],
-  ['Brand new model', 'Treat as a launch, not an experiment.'],
-];
-
-const tools = [
-  [
-    'Drilldowns',
-    'Added page type, region, hardware, country and user-value breakdowns so people could tell a broad change from a concentrated one.',
-  ],
-  [
-    'Write-once snapshots',
-    'Designed daily snapshots so a past date shows what people actually saw that day, not today’s revised answer. Fixed a late-data bug that saved rows under the wrong date.',
-  ],
-  [
-    'Explainers',
-    'Added methodology popups that recalculate for the dates and serving stage you pick, with keyboard access.',
-  ],
-  [
-    'Backfills',
-    'Recovered history past the normal retention limit with standalone backfills, and checked the results row by row.',
-  ],
-];
-
-// the main judgment call in each workstream, shown at the end of its section
-const calls = {
-  'mf-reg': [
-    'Price each day’s total drop once, then split it across the issues active that day.',
-    'Pricing every issue on its own would have counted the steep part of the curve several times and overstated the total.',
-  ],
-  'mf-cap': [
-    'Throw out a flawed experiment period instead of patching it, and adjust the readings over time instead of refitting the curve.',
-    'A few date exclusions couldn’t fix an arm that got less capacity than it asked for, and adjusting revenue left the measured capacity untouched.',
-  ],
-  'mf-launch': [
-    'Keep both the pre-launch tests and the holdout, instead of replacing one with the other.',
-    'Almost every pre-launch read was tiny on its own, but together they made up most of the total.',
-  ],
-  'mf-gpu': [
-    'Compare each experiment with what the production model would have spent on the same traffic.',
-    'The old fallback counted hardware moves and real launches as experimentation, which made the number far too high.',
-  ],
-  'mf-dur': [
-    'Split “capacity is worth less” into two separate questions before looking for a cause.',
-    'Hardware doing less work and work earning less money have different causes and different fixes.',
-  ],
-  'mf-tools': [
-    'Have the assistant decline to give a single dollar value per unit of ranking work.',
-    'That value depends on how busy the system is, and a single number would get quoted out of context.',
-  ],
-};
-
-function Call({ id }) {
-  const [what, why] = calls[id];
+function Call({ call: [what, why] }) {
   return (
     <div
       style={{
@@ -303,22 +299,12 @@ export default function MetaInfraCaseStudy({ v }) {
         <div className="cs-body" style={{ maxWidth: '760px' }}>
           <section id="mf-overview" className="cs-sec" style={{ borderTop: 'none' }}>
             <span className="cs-eyebrow">Overview</span>
-            <h3>Six problems, one question: what is capacity worth?</h3>
+            <h3>Is more computing power worth the money?</h3>
             <p>
-              The team’s main metric counts how much ranking work the serving system does. It says nothing about money.
-              The value of ranking one more ad changes with how busy the system already is, different stages of the
-              system count differently, and a drop can last hours or months. Most of my work was turning that metric
-              into something you could price, test and trust.
+              My team works out how much computing power the ads system should use and what it earns in return. I run
+              the experiments and analysis behind those answers, define the metrics, and build the pipelines and
+              dashboards that keep them up to date.
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', margin: '22px 0' }}>
-              {work.map(([h, b], i) => (
-                <div key={h} style={step}>
-                  <span style={num}>{String(i + 1).padStart(2, '0')}</span>
-                  <div style={stepTitle}>{h}</div>
-                  <div style={stepBody}>{b}</div>
-                </div>
-              ))}
-            </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
               {skills.map((s) => (
                 <span key={s} className="tool-chip">
@@ -327,224 +313,30 @@ export default function MetaInfraCaseStudy({ v }) {
               ))}
             </div>
           </section>
-          <section id="mf-reg" className="cs-sec">
-            <span className="cs-eyebrow">01 · Pricing regressions</span>
-            <h3>What does a drop in ranking work actually cost?</h3>
-            <p>
-              My first project was to estimate the revenue lost to serving regressions over the first half of the year.
-              Three things made it harder than multiplying by a constant: the curve from ranking work to revenue is
-              nonlinear, it needed adjusting to the current production baseline, and on any given day several
-              regressions overlap.
-            </p>
-            <div style={formula}>
-              loss<sub>day</sub> = revenue(baseline) − revenue(baseline − Δ<sub>day</sub>)
-              <br />
-              loss<sub>issue, day</sub> = loss<sub>day</sub> × share of Δ<sub>day</sub> from that issue
-            </div>
-            <ul>
-              <li>
-                <strong>Price the day, then split it.</strong> I priced each day’s combined drop on the curve and split
-                it across the active issues by their share. Pricing each issue as if it moved the curve on its own would
-                have overstated the total.
-              </li>
-              <li>
-                <strong>Integrate the big ones.</strong> For the largest regressions I fitted a baseline from quieter
-                periods on either side and measured the area between it and what happened. Where the raw history had
-                expired, I used the tracked values and said so instead of reconstructing a series.
-              </li>
-              <li>
-                <strong>Give a range where the data can’t decide.</strong> Unexplained movements got a sensitivity range
-                rather than an assumption that every one was harmful, and intentional costs such as experimentation were
-                separated from real losses.
-              </li>
-              <li>
-                <strong>Don’t double count.</strong> Incidents already sized elsewhere stayed visible in the workbook
-                but out of the headline.
-              </li>
-            </ul>
-            <p>
-              Then I turned the one-off analysis into a product. I built a pricing engine and a revenue data feed, added
-              per-incident estimates and daily and cumulative loss charts to the team’s dashboard, and wrote tests for
-              the edge cases. While testing I caught that the feed used a plausible but different revenue field from the
-              reference analysis, and that a missing day could quietly stretch a 7-day average to 8 days.
-            </p>
-            <Call id="mf-reg" />
-          </section>
-          <section id="mf-cap" className="cs-sec">
-            <span className="cs-eyebrow">02 · Capacity experiments</span>
-            <h3>Fitting a curve from experiments that never ran together.</h3>
-            <p>
-              To know what extra hardware is worth, the team runs experiments that give some traffic more or less
-              ranking capacity (−20%, +20%, +40%) and measures the effect on revenue. I owned turning those experiments
-              into a response curve for a new serving platform, and comparing it with the older one.
-            </p>
-            <p>Before fitting anything I checked that each experiment was valid:</p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', margin: '18px 0 22px' }}>
-              {capChecks.map(([h, b]) => (
-                <div key={h} style={step}>
-                  <div style={{ ...stepTitle, marginTop: '0' }}>{h}</div>
-                  <div style={stepBody}>{b}</div>
-                </div>
-              ))}
-            </div>
-            <p>
-              One arm on the older platform delivered noticeably less capacity than requested, with more failed requests
-              and a lasting regional imbalance. I recommended throwing that period out rather than patching it with a
-              few date exclusions.
-            </p>
-            <p>
-              The harder problem was that the new platform’s three arms ran months apart. Production conditions changed
-              in between, so a straight fit could say that adding 40% capacity returned less than adding 20%. I built an
-              explicit time adjustment:
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', margin: '18px 0 22px' }}>
-              {timeAdj.map(([h, b], i) => (
-                <div key={h} style={step}>
-                  <span style={num}>{String(i + 1).padStart(2, '0')}</span>
-                  <div style={stepTitle}>{h}</div>
-                  <div style={stepBody}>{b}</div>
-                </div>
-              ))}
-            </div>
-            <p>
-              I compared three curve-fitting implementations and got them onto one method: 14-day inputs, a curve
-              anchored at zero change, and bootstrap intervals. The curve was published, I presented it at the
-              infrastructure review, and I shipped it into the team’s capacity calculator. I also wrote up the method so
-              other data scientists can reuse it, and argued for running the arms at the same time next round so the
-              adjustment isn’t needed.
-            </p>
-            <Call id="mf-cap" />
-          </section>
-          <section id="mf-launch" className="cs-sec">
-            <span className="cs-eyebrow">03 · Launch measurement</span>
-            <h3>Do launch tests hold up after launch?</h3>
-            <p>
-              Every launch is tested before it ships, and the half ends with a holdout that measures launches together.
-              I compared the two across hundreds of launches, checking coverage, data quality, confidence intervals and
-              whether both measurements were even looking at the same set of launches.
-            </p>
-            <ul>
-              <li>
-                <strong>Where they agreed and didn’t.</strong> For most launches the gap was small next to the
-                uncertainty. For one group of launches the pre-launch tests overstated the effect several times over,
-                and I traced most of that to two areas.
-              </li>
-              <li>
-                <strong>Small reads add up.</strong> Almost every pre-launch reading was tiny on its own, but together
-                they made up most of the total, which is why I argued for keeping both signals.
-              </li>
-              <li>
-                <strong>Auditing the holdout design.</strong> I compared the written policy with the rule in the code.
-                The cutoff applied to any of eight metrics, not one, and a rule people believed existed wasn’t in the
-                code. I also found that the hardware mix in the holdout didn’t match production.
-              </li>
-              <li>
-                <strong>Cleaning the inputs.</strong> Before any of this could feed the dashboard, I cross-checked four
-                sources for launches tied to live experiments, and kept valid experiment data while excluding launches
-                that never actually shipped.
-              </li>
-            </ul>
-            <Call id="mf-launch" />
-          </section>
-          <section id="mf-gpu" className="cs-sec">
-            <span className="cs-eyebrow">04 · GPU experiment costs</span>
-            <h3>Pricing an experiment against what production would have spent.</h3>
-            <p>
-              The dashboard has a bar for how much GPU spend goes to model experiments. First it was blank. I found the
-              query was comparing against a date that didn’t exist yet. Once fixed, the number was too high: most of it
-              came from a fallback that counted the whole bill as experimentation whenever a comparison was missing,
-              including hardware moves and real launches.
-            </p>
-            <p>
-              I changed the question. Instead of asking whether the exact same hardware had production traffic, I priced
-              each experiment against what the production model would have spent serving the same examples, and handled
-              each case explicitly:
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', margin: '18px 0 22px' }}>
-              {gpuCases.map(([h, b]) => (
-                <div key={h} style={step}>
-                  <div style={{ ...stepTitle, marginTop: '0' }}>{h}</div>
-                  <div style={stepBody}>{b}</div>
-                </div>
-              ))}
-            </div>
-            <p>
-              Both 14-day windows are priced the same way, a production model needs at least 10% of traffic to count as
-              a baseline, and a separate check catches a production model whose efficiency suddenly gets much worse. I
-              added tests with uneven daily counts, which is how I caught a rounding bug at exactly 10%.
-            </p>
-            <p>
-              Then I made it a trend instead of a single bar: a daily pipeline, a backfill for the months past normal
-              retention, and a chart comparing this half with the last one on the same elapsed day, with safeguards
-              against misleading percentages near zero and lines drawn across missing data.
-            </p>
-            <Call id="mf-gpu" />
-          </section>
-          <section id="mf-dur" className="cs-sec">
-            <span className="cs-eyebrow">05 · Durability</span>
-            <h3>Is ranking more ads still worth what it was?</h3>
-            <p>
-              The return on extra capacity looked like it was falling. I split that into two separate questions, because
-              they have different causes and different fixes.
-            </p>
-            <ul>
-              <li>
-                <strong>Does the same hardware buy less ranking work?</strong> Yes, and I traced most of the change to
-                one serving stage on one type of host. Traffic and fleet mix didn’t explain it.
-              </li>
-              <li>
-                <strong>Is each unit of ranking work worth less revenue?</strong> I measured the marginal return at the
-                actual production level rather than a fixed comparison, and showed the decline wasn’t just production
-                sitting at a different point on the curve. I localized the shift to mid-September and to particular
-                surfaces, and was explicit that overlapping 14-day windows carry less information than they appear to.
-              </li>
-            </ul>
-            <p>
-              Then I made it a daily production metric. I ported the reference analysis into a pipeline, reproduced all
-              47 reference values in validation, fixed the job when its production table came up empty, backfilled the
-              history and checked the first scheduled runs. I also kept an evidence log of every time the metric crossed
-              its threshold and what the team actually did about it.
-            </p>
-            <Call id="mf-dur" />
-          </section>
-          <section id="mf-tools" className="cs-sec">
-            <span className="cs-eyebrow">06 · Data tools and an assistant</span>
-            <h3>Making the numbers easier to use without me.</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', margin: '18px 0 22px' }}>
-              {tools.map(([h, b]) => (
-                <div key={h} style={step}>
-                  <div style={{ ...stepTitle, marginTop: '0' }}>{h}</div>
-                  <div style={stepBody}>{b}</div>
-                </div>
-              ))}
-            </div>
-            <p>
-              <strong>An assistant for the dashboard.</strong> People kept asking the same questions about what the
-              numbers meant. I built an LLM assistant on a 60-question cited FAQ, connected it to live values through
-              the dashboard’s own calculation logic, and evaluated it at 65 of 65. I wrote rules for when it should
-              decline to interpret a result, and stopped it from quoting a single dollar value per unit of ranking work,
-              since that number depends on context. Another team started using it in their own tool, and I moved it into
-              source control with tests and rollback docs.
-            </p>
-            <Call id="mf-tools" />
-          </section>
+          {sections.map(({ id, eyebrow, h, intro, points, call }) => (
+            <section key={id} id={id} className="cs-sec">
+              <span className="cs-eyebrow">{eyebrow}</span>
+              <h3>{h}</h3>
+              <p>{intro}</p>
+              <ul>
+                {points.map(([t, b]) => (
+                  <li key={t}>
+                    <strong>{t}</strong> {b}
+                  </li>
+                ))}
+              </ul>
+              {call && <Call call={call} />}
+            </section>
+          ))}
           <section id="mf-learn" className="cs-sec">
             <span className="cs-eyebrow">Takeaways</span>
             <h3>What I learned.</h3>
             <ul>
               <li>
-                Design the experiment for the analysis you’ll need. Arms that ran months apart cost weeks of adjustment
-                work, so I pushed for simultaneous arms next time.
+                Design the experiment around the analysis you’ll need. Running groups months apart cost weeks of work.
               </li>
-              <li>
-                A number on a dashboard is a product. It needs tests, backfills, documentation and someone checking it
-                still matches the reference.
-              </li>
-              <li>
-                Say what a number isn’t. Most of my writeups spend as much time on what can’t be added together or
-                compared as on the result.
-              </li>
-              <li>Check the code, not the policy. Twice the rule people described wasn’t the rule that was running.</li>
+              <li>A number on a dashboard is a product. It needs tests, documentation and upkeep.</li>
+              <li>Say what a number can’t tell you, not only what it can.</li>
             </ul>
           </section>
           <div style={{ paddingTop: '40px' }}>
