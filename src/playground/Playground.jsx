@@ -3015,10 +3015,11 @@ export default class Playground extends Component {
           />
           {showBack && (
             <button
+              aria-label="Back to the room"
               onClick={back}
               style={{
                 position: 'absolute',
-                left: '32px',
+                left: uiTv ? '28px' : '32px',
                 top: '24px',
                 zIndex: '20',
                 minHeight: '44px',
@@ -3033,7 +3034,7 @@ export default class Playground extends Component {
                 boxShadow: '0 10px 24px rgba(0,0,0,.35)',
               }}
             >
-              ← Back to the room
+              {uiTv ? '← Back' : '← Back to the room'}
             </button>
           )}{' '}
           <Bookshelf v={v} /> <RecordPlayer v={v} /> <TvScene v={v} /> <Kitchen v={v} /> <DiningTable v={v} />{' '}

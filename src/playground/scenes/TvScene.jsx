@@ -17,7 +17,7 @@ export default function TvScene({ v }) {
           <div
             style={{
               position: 'absolute',
-              left: '218px',
+              left: '163px',
               top: '14px',
               width: '900px',
               height: '486px',
@@ -281,10 +281,10 @@ export default function TvScene({ v }) {
             alt=""
             style={{
               position: 'absolute',
-              left: '1066px',
-              top: '312px',
-              width: '200px',
-              height: '250px',
+              left: '1111px',
+              top: '405px',
+              width: '124px',
+              height: '155px',
               pointerEvents: 'none',
             }}
           />
