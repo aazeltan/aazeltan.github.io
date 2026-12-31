@@ -70,12 +70,12 @@ const sections = [
     eyebrow: '04 · Dashboards and pipelines',
     h: 'Making the dashboards more reliable',
     intro:
-      'The team uses dashboards to track performance and cost. I worked on making them more reliable, more complete and less manual.',
+      'The team uses dashboards to track performance and cost. The goal was to make them more reliable, more complete and less manual.',
     points: [
-      'I automated the data behind them with daily pipelines, so the numbers update without someone constantly having to step in.',
-      'I added tests and checks to catch missing or incorrect data.',
-      'I made the uncertainty in the estimates clearer, and added trends, breakdowns and notes on how each number is calculated.',
-      'I built an LLM assistant that answers common questions about the dashboard, so people don’t have to ask the team each time.',
+      'Daily pipelines now update the numbers automatically, so nobody has to constantly step in.',
+      'Tests and checks catch missing or incorrect data.',
+      'The charts show uncertainty more clearly, with trends, breakdowns and notes on how each number is calculated.',
+      'An LLM assistant answers common questions about the dashboard, so people don’t have to ask the team each time.',
     ],
     call: [
       'The assistant won’t give one fixed dollar value for ranking more ads.',
