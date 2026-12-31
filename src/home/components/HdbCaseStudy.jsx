@@ -118,21 +118,15 @@ const dropped = [
 
 const screens = [
   [
-    'Paste a listing',
-    '/media/hdb-listing.webp',
-    'A pasted listing asking $520k, read into the form and priced at $505k, with the asking price 3% above the estimate',
-    'Paste an ad and it fills in the form, prices that flat and compares the asking price.',
-  ],
-  [
-    'Outlook',
-    '/media/hdb-outlook.webp',
-    'Chart of the flat’s possible price over 10 years, with a widening shaded range and past sales as dots',
-    'Weak, middle and strong cases for 5 and 10 years. The shaded range is the part to trust.',
+    'Reasons and outlook',
+    '/media/hdb-reasons.webp',
+    'Why the flat is worth $505k, starting from the $634k average flat, then prices in 5 and 10 years with weak to strong ranges',
+    'What moves the price up or down from the average flat, then weak, middle and strong cases for 5 and 10 years.',
   ],
   [
     'Profit calculator',
     '/media/hdb-profit.webp',
-    'The profit calculator: sell for $736k to get your money back after 10 years, with sliders for price, loan and years',
+    'The profit calculator: sell for $619k to get your money back after 10 years, with sliders for price, years and loan rate',
     'The sale price needed to get your money back, after interest, stamp duty and fees.',
   ],
   [
@@ -423,7 +417,7 @@ export default function HdbCaseStudy({ v }) {
             </div>
             <img
               src="/media/hdb-price.webp"
-              alt="The site pricing a 4 room flat at $505k, with a likely range and the reasons in dollars"
+              alt="The site: dropdowns for a 4 room flat on the left, and its price of $505k with a likely range and reasons on the right"
               style={{ display: 'block', width: '100%', height: 'auto' }}
             />
           </div>
@@ -641,8 +635,11 @@ export default function HdbCaseStudy({ v }) {
             <h3>The website.</h3>
             <p>
               My first version was a Streamlit app, but its free host puts it to sleep when nobody visits. I built a
-              second site that stores its prices in advance, so it opens at once. Only pasted listings run the model
-              live, in a small Python function on Vercel.
+              second site that stores its prices in advance, so it opens at once.
+            </p>
+            <p>
+              Earlier versions did more, like reading pasted ads and replaying past policies, but they were confusing. I
+              cut them down to dropdowns on one side and the answer on the other.
             </p>
             <Screens />
           </section>
@@ -676,10 +673,6 @@ export default function HdbCaseStudy({ v }) {
               </li>
               <li>
                 <strong>New blocks are harder.</strong> The error is about 5.3% where nothing has sold before.
-              </li>
-              <li>
-                <strong>The listing reader is simple.</strong> It uses text patterns, not AI, and fully read 45% of my
-                test listings.
               </li>
               <li>
                 <strong>The outlook is not a promise.</strong> Nobody can predict the market 10 years out.
