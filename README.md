@@ -30,4 +30,4 @@ npm run build
 npm run preview
 ```
 
-The older plain-HTML version of the site is kept on the `redesign` branch.
+The older plain-HTML version of the site is in the history of `main`, at commit `3fa49a3`.
