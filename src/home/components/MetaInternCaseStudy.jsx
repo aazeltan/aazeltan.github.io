@@ -35,109 +35,62 @@ const sections = [
   {
     id: 'mi-metrics',
     eyebrow: '01 · Metrics and data',
-    h: 'Choosing a fair way to measure the gap.',
-    intro:
-      'Reels and Feed have different baseline rates for every kind of ad, so comparing raw rates would have been misleading. I needed a metric that made the comparison fair.',
+    h: 'How I measured the gap',
+    intro: 'Every kind of ad performs differently on Reels and in Feed, so I couldn’t just compare the raw rates.',
     points: [
-      [
-        'Define the metric.',
-        'I measured each ad type as a ratio of its Reels rate to its Feed rate, then compared that with the same ratio for ads that lead to a website.',
-      ],
-      [
-        'Build data I could reuse.',
-        'I wrote SQL for one set of ad, audience and messaging tables, so adding a market or product was a small change instead of a rewrite.',
-      ],
-      [
-        'Check the starting point.',
-        'I reproduced the earlier benchmark first, and checked every result by hand in Excel.',
-      ],
+      'For each ad type, I divided its Reels rate by its Feed rate. Then I compared messaging ads with ads that lead to a website.',
+      'I wrote the SQL so I could reuse the same tables for each new market or product.',
+      'I started by reproducing the earlier benchmark, and checked my results by hand in Excel.',
     ],
   },
   {
     id: 'mi-deep',
     eyebrow: '02 · Deep-dive analysis',
-    h: 'Finding what explained the gap.',
-    intro: 'I added controls one at a time and measured the gap again after each, to see how much each one explained.',
+    h: 'What explained the gap',
+    intro: 'I added controls one at a time and measured the gap again after each one.',
     points: [
-      [
-        'Creative quality.',
-        'Comparing only vertical videos with sound closed a lot of the click gap, but not the conversion gap.',
-      ],
-      [
-        'Audience age.',
-        'This explained most of the remaining click gap. Messaging ads reached older people, who click less on Reels.',
-      ],
-      [
-        'Spam and advertiser quality.',
-        'Spam was too rare to matter. Advertiser quality pointed in opposite directions in Thailand and Vietnam.',
-      ],
+      'When I only compared vertical videos with sound, the click gap got a lot smaller. The conversion gap didn’t.',
+      'Age explained most of the click gap that was left. Messaging ads were shown to older people, who click less on Reels.',
+      'Spam was too rare to matter. Advertiser quality did matter, but in opposite directions in Thailand and Vietnam.',
     ],
     call: [
-      'Stop comparing messaging ads with website ads.',
-      'When two markets pointed in opposite directions, it showed that website ads weren’t a fair benchmark. I looked at where people left the chat instead.',
+      'I stopped using website ads as the benchmark.',
+      'The Thailand and Vietnam results showed it wasn’t a fair comparison, so I looked at where people dropped out of the chat instead.',
     ],
   },
   {
     id: 'mi-funnel',
     eyebrow: '03 · Funnel analysis',
-    h: 'The real drop was after the business replied.',
+    h: 'Where people stopped replying',
     intro:
-      'I measured each step on its own: of the people who reached one step, how many reached the next. This is how Reels compared with Feed on Messenger.',
+      'For each step of the chat, I measured how many people went on to the next one. This is how Reels compared with Feed on Messenger:',
     funnel: true,
     points: [
-      [
-        'Where people left.',
-        'More people sent a first message on Reels, and businesses replied about as often. Far fewer people wrote back after that.',
-      ],
-      [
-        'Whether it held elsewhere.',
-        'I repeated the analysis for WhatsApp in four markets. People also dropped off before the first message there, so there were two places to fix.',
-      ],
+      'More people sent a first message on Reels, and businesses replied about as often. But far fewer people wrote back after that.',
+      'I ran the same analysis for WhatsApp ads in four markets. There, people also dropped off before sending a first message.',
     ],
   },
   {
     id: 'mi-recs',
     eyebrow: '04 · Sizing and recommendations',
-    h: 'Turning the findings into priorities.',
-    intro:
-      'I estimated how much revenue each fix could bring in, so the product team could decide what to test first. I recommended three:',
+    h: 'What I recommended',
+    intro: 'I estimated how much revenue each fix could bring in and recommended three:',
     points: [
-      [
-        'Help people reply again.',
-        'Nudge people to come back after a business replies. This was the largest opportunity I sized.',
-      ],
-      [
-        'Get more first messages on WhatsApp.',
-        'Bring over the suggested conversation starters that Messenger ads on Reels already use.',
-      ],
-      [
-        'Give better creative guidance.',
-        'Offer different tips for boosted posts, which were often muted, and new ads, which were often the wrong shape.',
-      ],
+      'Remind people to come back to the chat after a business replies. This was the biggest opportunity.',
+      'Add suggested conversation starters to WhatsApp ads on Reels. Messenger ads already had them.',
+      'Give advertisers different creative tips for boosted posts, which were often muted, and new ads, which often weren’t vertical.',
     ],
-    call: [
-      'Assume only half of each gap could be closed.',
-      'Halving each gap kept the estimates conservative, so the sizing didn’t overpromise.',
-    ],
+    call: ['I assumed we could only close half of each gap.', 'I wanted the revenue estimates to be conservative.'],
   },
   {
     id: 'mi-xfn',
     eyebrow: '05 · Working with others',
-    h: 'Keeping the work useful to the team.',
-    intro: 'I owned the project from scoping to handoff, with feedback from the people who would use it.',
+    h: 'Who I worked with',
+    intro: 'I ran the project from planning to handoff.',
     points: [
-      [
-        'Scope to the decision.',
-        'After the first round of feedback, I cut four deliverables to three investigations that each answered a question someone was waiting on.',
-      ],
-      [
-        'Bring in other views.',
-        'Data scientists reviewed my methods, engineers explained the limits of the data, and product managers and user researchers shaped the questions.',
-      ],
-      [
-        'Share and hand off.',
-        'I wrote a report for each milestone, presented the final readout, and handed over the queries and workbooks.',
-      ],
+      'My plan had four deliverables. After the first round of feedback, I cut it to three analyses that people were waiting on.',
+      'Data scientists gave feedback on my methods, and engineers helped me understand what the data could show. Product managers and user researchers helped me decide which questions to focus on.',
+      'I wrote a report for each milestone, presented the final results, and handed over my queries and workbooks.',
     ],
   },
 ];
@@ -297,11 +250,10 @@ export default function MetaInternCaseStudy({ v }) {
         <div className="cs-body" style={{ maxWidth: '760px' }}>
           <section id="mi-overview" className="cs-sec" style={{ borderTop: 'none' }}>
             <span className="cs-eyebrow">Overview</span>
-            <h3>Clicks weren’t turning into conversations.</h3>
+            <h3>Clicks weren’t turning into conversations</h3>
             <p>
-              Click-to-message ads start a chat with a business in Messenger, WhatsApp or Instagram. The click is only
-              the start. What a business wants is a real conversation, which the team counted as three back-and-forth
-              messages.
+              Click-to-message ads start a chat with a business in Messenger, WhatsApp or Instagram. The team counted it
+              as a real conversation once there were three back-and-forth messages.
             </p>
             <p>
               Earlier research had found that these ads converted worse on Reels than in Feed. My job was to find out
@@ -335,10 +287,8 @@ export default function MetaInternCaseStudy({ v }) {
                 </div>
               )}
               <ul>
-                {points.map(([t, b]) => (
-                  <li key={t}>
-                    <strong>{t}</strong> {b}
-                  </li>
+                {points.map((t) => (
+                  <li key={t}>{t}</li>
                 ))}
               </ul>
               {call && <Call call={call} />}
@@ -346,14 +296,20 @@ export default function MetaInternCaseStudy({ v }) {
           ))}
           <section id="mi-learn" className="cs-sec">
             <span className="cs-eyebrow">Takeaways</span>
-            <h3>What I learned.</h3>
+            <h3>What I learned</h3>
             <ul>
-              <li>Check the benchmark before trusting it. Questioning mine is what led me to the real problem.</li>
               <li>
-                Say what the data can’t show. I couldn’t link website conversions to age, so I didn’t claim age
-                explained them.
+                Check the benchmark early. I spent time comparing against website ads before finding out they weren’t a
+                fair comparison.
               </li>
-              <li>Look at the actual ads. Reviewing real samples answered questions the tables couldn’t.</li>
+              <li>
+                Be clear about what the data can’t show. I couldn’t link website conversions to age, so I only used age
+                to explain clicks.
+              </li>
+              <li>
+                Watch the actual ads. Looking at real samples showed me that boosted posts were already muted before
+                they were boosted.
+              </li>
             </ul>
           </section>
           <div style={{ paddingTop: '40px' }}>
