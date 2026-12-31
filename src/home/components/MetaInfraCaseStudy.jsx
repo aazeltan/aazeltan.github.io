@@ -5,7 +5,7 @@ const ink = '#2F5FB0';
 const facts = [
   ['Role', 'Data Scientist, Ads Infra'],
   ['Timeline', 'Jun 2026 – Present'],
-  ['Scope', '6 workstreams, 30+ shipped code changes'],
+  ['Scope', 'Experimentation, metrics and dashboards for ads capacity'],
   ['Tools', 'SQL, Python, data pipelines, dashboard code, LLMs'],
 ];
 
