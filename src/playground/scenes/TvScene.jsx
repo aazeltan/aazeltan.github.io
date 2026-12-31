@@ -1,4 +1,4 @@
-// The room is a composite of two photos, credited in the scene and in the README. The TV drawn here covers the one in the photo.
+// The room is drawn in public/media/tv-room.svg. The screen and the player's buttons and display sit on top of it.
 export default function TvScene({ v }) {
   const { chNext, chPrev, show, snd, sndLabel, sndOff, toggleSnd, tvAll, uiTv } = v;
   return (
@@ -6,26 +6,25 @@ export default function TvScene({ v }) {
       {uiTv && (
         <div
           className="rise real"
-          style={{ position: 'absolute', inset: '0', zIndex: '10', overflow: 'hidden', background: '#A88A55' }}
+          style={{ position: 'absolute', inset: '0', zIndex: '10', overflow: 'hidden', background: '#EDE6CD' }}
         >
           <img
-            src="/media/tv-room.webp"
+            src="/media/tv-room.svg"
             alt=""
             style={{ position: 'absolute', left: '0', top: '0', width: '1280px', height: '760px' }}
           />
           <div
             style={{
               position: 'absolute',
-              left: '329px',
-              top: '29px',
+              left: '225px',
+              top: '40px',
               width: '900px',
               height: '486px',
               boxSizing: 'border-box',
-              padding: '7px 7px 11px',
-              borderRadius: '4px',
-              background: 'linear-gradient(100deg, #D9D4CB, #F1EDE6 45%, #CFC8BD)',
-              boxShadow:
-                '-10px 16px 34px rgba(48,30,8,.42), 0 2px 5px rgba(48,30,8,.4), inset 0 0 0 1px rgba(90,75,55,.35)',
+              padding: '7px 7px 17px',
+              borderRadius: '5px',
+              background: '#17181B',
+              boxShadow: 'inset 0 0 0 2px #2F3137',
               transform: 'scale(.9)',
               transformOrigin: '0 0',
             }}
@@ -37,7 +36,6 @@ export default function TvScene({ v }) {
                 height: '100%',
                 borderRadius: '1px',
                 overflow: 'hidden',
-                boxShadow: '0 0 0 2px #0B0B0C',
                 background: '#111014',
                 color: '#FFFFFF',
                 fontFamily: 'Inter, sans-serif',
@@ -272,43 +270,26 @@ export default function TvScene({ v }) {
                   position: 'absolute',
                   inset: '0',
                   pointerEvents: 'none',
-                  background:
-                    'linear-gradient(118deg, rgba(255,255,255,.10), rgba(255,255,255,.02) 28%, transparent 40%), radial-gradient(ellipse 80% 80% at 50% 50%, transparent 70%, rgba(0,0,0,.35)), repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px)',
+                  background: 'linear-gradient(207deg, rgba(255,255,255,.055) 24%, transparent 24.1%)',
                 }}
               />
             </div>
           </div>
-          <img
-            src="/media/tv-candles.webp"
-            alt=""
-            style={{
-              position: 'absolute',
-              left: '1000px',
-              top: '400px',
-              width: '195px',
-              height: '90px',
-              pointerEvents: 'none',
-            }}
-          />
+          <div className="tvplayer">{show.name}</div>
           <button
-            className="rmkey"
+            className="tvkey"
             onClick={chPrev}
             aria-label="Previous title"
             title="Previous title"
-            style={{ left: '933px', top: '656px' }}
+            style={{ left: '488px' }}
           />
           <button
-            className="rmkey"
+            className="tvkey"
             onClick={chNext}
             aria-label="Next title"
             title="Next title"
-            style={{ left: '1020px', top: '674px' }}
+            style={{ left: '740px' }}
           />
-          <div className="photocredit">
-            Photos, edited: <a href="https://www.flickr.com/photos/92262587@N07/8386620316">Ksenia Osinceva</a>,{' '}
-            <a href="https://www.flickr.com/photos/linsinchen/15958374563">Sinchen.Lin</a> (
-            <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)
-          </div>
         </div>
       )}
     </>

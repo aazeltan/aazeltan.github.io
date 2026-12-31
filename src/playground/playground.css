@@ -298,35 +298,40 @@ a:hover {
     animation: none;
   }
 }
-/* The arrow keys on the photographed remote. */
-.rmkey {
+/* The media player under the TV: its display and its two round buttons. */
+.tvplayer {
   position: absolute;
-  width: 44px;
-  height: 44px;
+  left: 556px;
+  top: 626px;
+  width: 168px;
+  height: 26px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 26px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f0b44c;
+}
+.tvkey {
+  position: absolute;
+  top: 624px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 236, 200, 0.55), rgba(255, 236, 200, 0) 68%);
+  background: radial-gradient(circle, rgba(240, 180, 76, 0.6) 38%, transparent 39%);
   opacity: 0;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity 0.15s;
 }
-.rmkey:hover,
-.rmkey:focus-visible {
+.tvkey:hover,
+.tvkey:focus-visible {
+  opacity: 0.7;
+}
+.tvkey:active {
   opacity: 1;
-}
-.rmkey:active {
-  opacity: 0.6;
-}
-.photocredit {
-  position: absolute;
-  left: 14px;
-  bottom: 8px;
-  font-size: 10px;
-  color: rgba(60, 48, 34, 0.75);
-}
-.photocredit a {
-  color: inherit;
 }
 .bkspine:hover {
   translate: 0 -14px;
