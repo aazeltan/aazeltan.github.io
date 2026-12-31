@@ -31,7 +31,7 @@ const sections = [
     points: [
       'Before using a test, I checked that it ran as planned and that the test and control groups were comparable.',
       'The tests ran months apart, so I adjusted the results to make them comparable and added confidence intervals.',
-      'I also compared pre-launch A/B tests with a later holdout across hundreds of launches, to see whether the results lasted. Most did.',
+      'I also compared pre-launch A/B tests with a later holdout across hundreds of launches, to see whether the results lasted, and most of them did.',
     ],
     call: [
       'I dropped one test period completely instead of removing a few bad days.',
@@ -60,9 +60,9 @@ const sections = [
     h: 'Why the return on capacity was falling',
     intro: 'Extra capacity seemed to be bringing in less revenue than before, and the team wanted to know why.',
     points: [
-      'I split it into two questions: was the hardware doing less work, and was that work bringing in less revenue? Both turned out to be true.',
+      'I looked at whether the hardware was doing less work and whether that work was bringing in less revenue, and found that both were true.',
       'For each one, I looked at when the change started and where it was coming from, so the team knew where to look first.',
-      'I was clear about which findings the data supported and which were still uncertain.',
+      'I also pointed out which findings the data supported and which were still uncertain.',
     ],
   },
   {
@@ -72,7 +72,7 @@ const sections = [
     intro:
       'The team uses dashboards to track performance and cost. The goal was to make them more reliable, more complete and less manual.',
     points: [
-      'Daily pipelines now update the numbers automatically, so nobody has to constantly step in.',
+      'Daily pipelines now update the numbers automatically, so nobody has to do it by hand.',
       'Tests and checks catch missing or incorrect data.',
       'The charts show uncertainty more clearly, with trends, breakdowns and notes on how each number is calculated.',
       'An LLM assistant answers common questions about the dashboard, so people don’t have to ask the team each time.',
@@ -108,7 +108,7 @@ function Call({ call: [what, why] }) {
       }}
     >
       <span className="cs-eyebrow" style={{ color: ink, marginBottom: '6px' }}>
-        The call I made
+        A decision I made
       </span>
       <div style={{ ...label, fontSize: '16px', marginBottom: '4px' }}>{what}</div>
       <div style={stepBody}>
@@ -282,14 +282,14 @@ export default function MetaInfraCaseStudy({ v }) {
             <h3>What I learned</h3>
             <ul>
               <li>
-                Plan how you’ll analyze an experiment before running it. Adjusting for tests that ran months apart took
-                weeks.
+                It’s worth planning the analysis before running an experiment. Adjusting for tests that ran months apart
+                took weeks.
               </li>
               <li>
-                Dashboards need tests and documentation too. I caught a few mistakes by checking the numbers against the
-                original analysis.
+                Dashboards need tests and documentation just like other code does. I caught a few mistakes by checking
+                the numbers against the original analysis.
               </li>
-              <li>Check the code as well as the docs. They didn’t always match.</li>
+              <li>I learned to check the code as well as the docs, because they didn’t always match.</li>
             </ul>
           </section>
           <div style={{ paddingTop: '40px' }}>

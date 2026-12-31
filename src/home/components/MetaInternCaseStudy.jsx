@@ -49,9 +49,9 @@ const sections = [
     h: 'What explained the gap',
     intro: 'I added controls one at a time and measured the gap again after each one.',
     points: [
-      'When I only compared vertical videos with sound, the click gap got a lot smaller. The conversion gap didn’t.',
+      'When I only compared vertical videos with sound, the click gap got a lot smaller but the conversion gap didn’t.',
       'Age explained most of the click gap that was left. Messaging ads were shown to older people, who click less on Reels.',
-      'Spam was too rare to matter. Advertiser quality did matter, but not in the same way in every market.',
+      'Spam was too rare to make a difference. Advertiser quality did, though not in the same way in every market.',
     ],
     call: [
       'I stopped using website ads as the benchmark.',
@@ -107,7 +107,7 @@ function Call({ call: [what, why] }) {
       }}
     >
       <span className="cs-eyebrow" style={{ color: ink, marginBottom: '6px' }}>
-        The call I made
+        A decision I made
       </span>
       <div style={{ ...label, fontSize: '16px', marginBottom: '4px' }}>{what}</div>
       <div style={stepBody}>
@@ -170,7 +170,7 @@ export default function MetaInternCaseStudy({ v }) {
           className="serif"
           style={{ margin: '14px 0 0', fontSize: '30px', lineHeight: '1.25', fontStyle: 'italic', color: '#2F5FB0' }}
         >
-          Finding where Reels ads lose the conversation.
+          Finding out why ads on Reels led to fewer conversations.
         </p>
         <p
           style={{
@@ -299,16 +299,16 @@ export default function MetaInternCaseStudy({ v }) {
             <h3>What I learned</h3>
             <ul>
               <li>
-                Check the benchmark early. I spent time comparing against website ads before finding out they weren’t a
-                fair comparison.
+                I should have checked the benchmark earlier. I spent time comparing against website ads before finding
+                out they weren’t a fair comparison.
               </li>
               <li>
-                Be clear about what the data can’t show. I couldn’t link website conversions to age, so I only used age
-                to explain clicks.
+                It helps to be upfront about what the data can’t show. I couldn’t link website conversions to age, for
+                example, so I only used age to explain clicks.
               </li>
               <li>
-                Watch the actual ads. Looking at real samples showed me that boosted posts were already muted before
-                they were boosted.
+                Watching the actual ads was useful, because that’s how I noticed that boosted posts were already muted
+                before they were boosted.
               </li>
             </ul>
           </section>

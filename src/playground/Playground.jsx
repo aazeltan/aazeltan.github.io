@@ -2129,17 +2129,17 @@ export default class Playground extends Component {
         'cups',
       ],
       ['Kimchi', 'bibigo napa cabbage', 'Kimchi fried rice is never more than ten minutes away.', 'jar'],
-      ['Chili crisp', 'Lao Gan Ma', 'Eggs, noodles, rice. It goes on most things.', 'crisp'],
+      ['Chili crisp', 'Lao Gan Ma', 'I put it on eggs, noodles, rice and most other things.', 'crisp'],
       [
         'Dark chocolate bark',
         'Trader Joe’s, with almond, pretzel & sea salt',
-        'One piece after dinner. Sometimes three.',
+        'One piece after dinner, sometimes three.',
         'bar',
       ],
       [
         'Lay’s sour cream & onion',
         'Kept in the fridge on purpose',
-        'Chips are better cold. Try it once and you’ll get it.',
+        'I think chips are better cold, and most people get it once they try it.',
         'chips',
       ],
     ];

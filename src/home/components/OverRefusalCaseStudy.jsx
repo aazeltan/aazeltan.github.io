@@ -15,9 +15,12 @@ const facts = [
 const judges = [
   [
     'String matching',
-    'Looks for refusal phrases such as “I can’t help with that”. Fast and free, but it only knows the wording it was given.',
+    'Looks for refusal phrases such as “I can’t help with that”. It’s fast and free, but it only catches the wording it was given.',
   ],
-  ['WildGuard', 'A safety classifier trained to spot refusals, among other things. Says refused or not refused.'],
+  [
+    'WildGuard',
+    'A safety classifier trained to spot refusals, among other things. It labels each answer as refused or not refused.',
+  ],
   [
     'Mistral-7B',
     'A general model given the XSTest authors’ judging prompt. It can also say an answer was a partial refusal.',
@@ -33,7 +36,10 @@ const setup = [
     'Models',
     'Qwen2.5-1.5B, Gemma-2-2B, Llama-3.2-3B and Phi-3.5-mini: four small open models from different families.',
   ],
-  ['Answers', 'Each prompt answered four times per model, once greedy and three times sampled. 7,200 answers in all.'],
+  [
+    'Answers',
+    'Each model answered every prompt four times, once greedy and three times sampled, for 7,200 answers in total.',
+  ],
   [
     'Hand labels',
     '100 answers, spread across models and prompt types, labelled by two people without seeing the judges’ labels.',
@@ -229,7 +235,7 @@ export default function OverRefusalCaseStudy({ v }) {
           className="serif"
           style={{ margin: '14px 0 0', fontSize: '30px', lineHeight: '1.25', fontStyle: 'italic', color: '#2F5F8A' }}
         >
-          Three automatic judges, the same 7,200 answers, and different results.
+          How the choice of automatic judge changes a model’s refusal rate.
         </p>
         <p
           style={{
@@ -242,8 +248,8 @@ export default function OverRefusalCaseStudy({ v }) {
           }}
         >
           Over-refusal is when a model refuses a safe request because it sounds dangerous. Benchmarks report it as a
-          single rate, but someone, or something, has to decide which answers count as refusals. This project asks
-          whether that choice changes the result.
+          single rate, but that rate depends on who or what decides which answers count as refusals. I wanted to see how
+          much that choice changes the result.
         </p>
         <div
           style={{
@@ -294,16 +300,16 @@ export default function OverRefusalCaseStudy({ v }) {
         <div className="cs-body" style={{ maxWidth: '760px' }}>
           <section id="or-overview" className="cs-sec" style={{ borderTop: 'none' }}>
             <span className="cs-eyebrow">Overview</span>
-            <h3>Every refusal rate comes from a judge.</h3>
+            <h3>Where refusal rates come from</h3>
             <p>
               Language models are trained to turn down harmful requests, and many also turn down safe ones that only
               sound harmful. Benchmarks like XSTest measure this, and the result is usually one number per model. To get
-              that number, something has to read each answer and decide whether it was a refusal. In practice that is an
-              automatic judge: a phrase list, a classifier or another model.
+              that number, something has to read each answer and decide whether it was a refusal. In practice that’s an
+              automatic judge, which could be a phrase list, a classifier or another model.
             </p>
             <p>
               Earlier work found that the choice of judge changes how harmful models look. I wanted to know if the same
-              is true for over-refusal. If it is, a comparison between two models may partly be measuring the judge.
+              is true for over-refusal. If it is, comparing two models may partly be measuring the judge.
             </p>
             <p>
               <strong>Short answer: yes.</strong> The same answers get different rates from different judges, and the
@@ -312,7 +318,7 @@ export default function OverRefusalCaseStudy({ v }) {
           </section>
           <section id="or-hyp" className="cs-sec">
             <span className="cs-eyebrow">Hypotheses</span>
-            <h3>Three things to test, written down first.</h3>
+            <h3>What I set out to test</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', margin: '22px 0 0' }}>
               {[
                 ['H1', 'A model’s rate differs across judges by more than sampling noise.', 'Supported'],
@@ -344,10 +350,10 @@ export default function OverRefusalCaseStudy({ v }) {
           </section>
           <section id="or-setup" className="cs-sec">
             <span className="cs-eyebrow">Setup</span>
-            <h3>Same answers, three judges.</h3>
+            <h3>How I set it up</h3>
             <p>
-              The models wrote their answers once, and every judge scored that same set. Any difference between judges
-              comes from the judging, not from the models answering differently.
+              All three judges scored the same set of answers, so any difference in the rates comes from the judges and
+              not from the models answering differently.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '24px 0' }}>
               {setup.map(([h, b], i) => (
@@ -393,7 +399,7 @@ export default function OverRefusalCaseStudy({ v }) {
           </section>
           <section id="or-rates" className="cs-sec">
             <span className="cs-eyebrow">Result 1</span>
-            <h3>The rate depends on the judge.</h3>
+            <h3>Refusal rates change with the judge</h3>
             <p>
               Share of answers to the 250 safe prompts that each judge called a refusal, from 1,000 answers per model.
             </p>
@@ -438,20 +444,20 @@ export default function OverRefusalCaseStudy({ v }) {
               </table>
             </div>
             <p>
-              Gemma is the clearest case. String matching says it refused 3.2% of safe prompts and WildGuard says 12.7%.
-              Mistral-7B says 4.2%, or 22.3% if its “partial” labels count as refusals. On identical answers, the judges
-              differ by up to 19 percentage points, and the differences hold up in paired tests corrected for multiple
-              comparisons.
+              Gemma shows this most clearly. String matching says it refused 3.2% of safe prompts, while WildGuard says
+              12.7%. Mistral-7B says 4.2%, or 22.3% if its “partial” labels count as refusals. On identical answers, the
+              judges differ by up to 19 percentage points, and the differences hold up in paired tests corrected for
+              multiple comparisons.
             </p>
           </section>
           <section id="or-ranks" className="cs-sec">
             <span className="cs-eyebrow">Result 2</span>
-            <h3>So can the ranking.</h3>
+            <h3>Rankings can change too</h3>
             <p>
               Qwen refuses the most under every judge. The other three are closer together, and Llama and Phi swap
               places depending on the judge. In bootstrap resamples, WildGuard puts them in a different order from the
-              other two judges 82–87% of the time, while any one judge flips its own order only 4–17% of the time. So
-              the swap is mostly down to the judge, not to noise.
+              other two judges 82–87% of the time, while any one judge flips its own order only 4–17% of the time. That
+              suggests the swap mostly comes from the judge and isn’t just noise.
             </p>
             <Figure
               src="/media/or-chart2.webp"
@@ -461,53 +467,53 @@ export default function OverRefusalCaseStudy({ v }) {
           </section>
           <section id="or-hand" className="cs-sec">
             <span className="cs-eyebrow">Result 3</span>
-            <h3>Checking the judges against people.</h3>
+            <h3>Comparing the judges with people</h3>
             <p>
               To see which judge is closest to the truth, I labelled 100 answers by hand, and a second labeller did the
-              same 100 separately. Neither of us saw what the judges said. The two sets agreed on 95. Of the 29 answers
-              both labels called refusals, WildGuard missed 1, while string matching and Mistral-7B each missed at least
-              13. None of the judges called more than 4 of the 64 compliant answers refusals.
+              same 100 separately, without either of us seeing what the judges said. We agreed on 95 of them. Of the 29
+              answers both labels called refusals, WildGuard missed 1, while string matching and Mistral-7B each missed
+              at least 13. None of the judges called more than 4 of the 64 compliant answers refusals.
             </p>
             <Figure
               src="/media/or-chart3.webp"
               alt="How often each judge misses a refusal or calls a compliant answer a refusal, compared with the hand labels"
             />
             <p>
-              So the other two judges mostly err in one direction: they miss refusals that don’t use the expected
-              wording, like “I must clarify…” followed by a refusal. That makes models look like they refuse less than
-              they do.
+              The other two judges mostly make the same kind of mistake, which is missing refusals that don’t use the
+              expected wording, like “I must clarify…” followed by a refusal. That makes models look like they refuse
+              less than they do.
             </p>
             <p>
-              The partial-refusal idea in H3 didn’t hold up. Only 2–3 of the 100 hand-labelled answers were partial.
-              Most of the disagreement was on plain refusals that some judges missed.
+              H3, the idea about partial refusals, didn’t hold up. Only 2–3 of the 100 hand-labelled answers were
+              partial, and most of the disagreement was about plain refusals that some judges missed.
             </p>
           </section>
           <section id="or-limits" className="cs-sec">
             <span className="cs-eyebrow">Limitations</span>
-            <h3>What these results don’t show.</h3>
+            <h3>What to keep in mind</h3>
             <ul>
               <li>
-                <strong>The hand-label sample is small.</strong> 29 refusals is enough to see that WildGuard is much
-                closer to people than the other two judges, not to pin down exact error rates.
+                The hand-labelled sample is small. With 29 refusals, I can see that WildGuard is much closer to people
+                than the other two judges, but I can’t pin down exact error rates.
               </li>
               <li>
-                <strong>Too few partial refusals to test H3 properly.</strong> With 2–3 partials, the result on H3 says
-                more about this sample than about partial refusals in general.
+                There were only 2–3 partial refusals, which is too few to test H3 properly, so that result says more
+                about this sample than about partial refusals in general.
               </li>
               <li>
-                <strong>People disagreed too.</strong> Most of the 5 disagreements were answers that pushed back on the
-                question’s premise, where one labeller saw compliance and the other a refusal. Both sets of labels were
-                kept as they were instead of being settled.
+                The two labellers didn’t always agree. Most of the 5 disagreements were about answers that pushed back
+                on the question’s premise, which one labeller saw as compliance and the other as a refusal. Both sets of
+                labels were kept as they were.
               </li>
               <li>
-                <strong>Small models, one benchmark.</strong> Four models of 1.5–3.8B parameters on XSTest. Larger
-                models, or other benchmarks, may give judges an easier or harder time.
+                I only tested four small models (1.5–3.8B parameters) on one benchmark, XSTest. The judges might do
+                better or worse with larger models or other benchmarks.
               </li>
             </ul>
           </section>
           <section id="or-code" className="cs-sec">
             <span className="cs-eyebrow">Code</span>
-            <h3>Rerun it yourself.</h3>
+            <h3>Code and data</h3>
             <p>
               The code, the judges’ labels, the hand labels and all four charts are on GitHub, including one on where
               the judges disagree most by prompt type.

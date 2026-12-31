@@ -180,7 +180,7 @@ export default function ExponentCaseStudy({ v }) {
             <div className="cs-body" style={{ maxWidth: '760px' }}>
               <section id="ex-overview" className="cs-sec" style={{ borderTop: 'none' }}>
                 <span className="cs-eyebrow">Context</span>
-                <h3>Lots of content, a small team.</h3>
+                <h3>The team and the problem</h3>
                 <p>
                   Exponent has courses for each role, interview questions that users submit, and recorded calls with
                   people who just finished interviewing somewhere. Keeping all of that accurate and up to date takes a
@@ -194,7 +194,7 @@ export default function ExponentCaseStudy({ v }) {
               </section>
               <section id="ex-impact" className="cs-sec">
                 <span className="cs-eyebrow">Results</span>
-                <h3>By the numbers.</h3>
+                <h3>What changed</h3>
                 <div
                   style={{
                     display: 'grid',
@@ -287,7 +287,7 @@ export default function ExponentCaseStudy({ v }) {
               </section>
               <section id="ex-concierge" className="cs-sec">
                 <span className="cs-eyebrow">01 · Chatbot</span>
-                <h3>A chatbot that recommends courses.</h3>
+                <h3>A chatbot that recommends courses</h3>
                 <p>
                   The course catalog had grown big enough that new users didn’t know where to start. I took a course
                   recommendation chatbot from an idea to launch. You tell it your role and what you’re preparing for,
@@ -368,7 +368,7 @@ export default function ExponentCaseStudy({ v }) {
               </section>
               <section id="ex-sme" className="cs-sec">
                 <span className="cs-eyebrow">02 · Lessons</span>
-                <h3>Turning interview calls into lessons.</h3>
+                <h3>Turning interview calls into lessons</h3>
                 <p>
                   Exponent records calls with people who recently interviewed at a company, where they talk through what
                   they were asked. There are always more of these, and someone had to read every transcript to pull out
@@ -400,8 +400,7 @@ export default function ExponentCaseStudy({ v }) {
                         drafts the lesson.
                       </li>
                       <li>
-                        It runs on its own. The only human step is a quality check at the end, before anything is
-                        published.
+                        It runs on its own, apart from a quality check that someone does before anything is published.
                       </li>
                       <li>
                         Used the same pipeline to generate interview guides for Anthropic, OpenAI and NVIDIA, and set it
@@ -461,7 +460,7 @@ export default function ExponentCaseStudy({ v }) {
               </section>
               <section id="ex-apm" className="cs-sec">
                 <span className="cs-eyebrow">03 · Automation</span>
-                <h3>Automating the APM List.</h3>
+                <h3>Automating the APM List</h3>
                 <p>
                   Exponent keeps a public list of 100+ APM and early-career PM programs. Programs open, close and change
                   links all the time, so every week someone had to go through the whole list, update it by hand and send
@@ -493,7 +492,7 @@ export default function ExponentCaseStudy({ v }) {
                     <ul style={{ margin: '0', fontSize: '15px', lineHeight: '1.6' }}>
                       <li>Set up an automation that checks every link and flags listings that changed</li>
                       <li>Had it write a summary of what it did at the end of each run</li>
-                      <li>Kept a person in the loop before anything gets emailed out</li>
+                      <li>Made sure someone checks the changes before anything gets emailed out</li>
                       <li>Wrote a short guide on adding and removing companies</li>
                     </ul>
                   </div>
@@ -547,7 +546,7 @@ export default function ExponentCaseStudy({ v }) {
               </section>
               <section id="ex-sql" className="cs-sec">
                 <span className="cs-eyebrow">04 · Course</span>
-                <h3>Reworking the SQL interview course.</h3>
+                <h3>Reworking the SQL interview course</h3>
                 <p>
                   Exponent wanted a stronger SQL course for data candidates. Before changing anything, I scraped other
                   prep platforms and forums to see what they offered and what people said about them.
@@ -634,12 +633,11 @@ export default function ExponentCaseStudy({ v }) {
               </section>
               <section id="ex-learn" className="cs-sec">
                 <span className="cs-eyebrow">Reflections</span>
-                <h3>What I learned.</h3>
+                <h3>What I learned</h3>
                 <p>
-                  Most of the work wasn’t the AI part. It was deciding what output we could trust enough to publish. A
-                  model will happily fill in a plausible-sounding interview question if you let it, which is the last
-                  thing an interview prep site should publish, so the prompts had to be strict about only using what was
-                  actually said.
+                  Most of the work went into deciding which output we could trust enough to publish. A model will make
+                  up a plausible-sounding interview question if you let it, and an interview prep site can’t publish
+                  that, so the prompts had to be strict about only using what was said in the calls.
                 </p>
                 <p>
                   I also got into the habit of treating new content as an experiment. For the AI company guides, I wrote
@@ -647,8 +645,8 @@ export default function ExponentCaseStudy({ v }) {
                   signups, then engagement, before anything went live.
                 </p>
                 <p>
-                  Everything I built also came with a written guide, so my teammates can understand, replicate and
-                  improve each process long after my internship.
+                  Everything I built also came with a written guide, so my teammates can keep running and improving it
+                  after my internship.
                 </p>
               </section>
               <div style={{ paddingTop: '40px' }}>

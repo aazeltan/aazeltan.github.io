@@ -3,7 +3,7 @@ export const projects = [
   {
     name: 'Singapore Flat Price Predictor',
     tags: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'Vercel'].map((t) => ({ t })),
-    desc: 'Prices any HDB resale flat, explains why, and shows where the price could go next. Trained on 247,000 recent sales, with a 3.55% average error.',
+    desc: 'A website that estimates what any HDB resale flat is worth, explains why and shows where the price could go next. The model was trained on 247,000 recent sales and is off by 3.55% on average.',
     tint: '#FFFFFF',
     ink: '#1C1C21',
     img: '/media/hdb-thumb.webp',
@@ -12,7 +12,7 @@ export const projects = [
   {
     name: 'Does the Judge Decide Who Over-Refuses?',
     tags: ['Python', 'Hugging Face', 'WildGuard', 'Mistral-7B', 'Bootstrap CIs'].map((t) => ({ t })),
-    desc: 'Does the automatic judge change how often a model seems to refuse safe prompts? On the same answers, Gemma’s rate was 3.2% under one judge and 12.7% under another, and two models swapped places.',
+    desc: 'Testing whether the choice of automatic judge changes how often a model seems to refuse safe prompts. On the same answers, Gemma’s refusal rate was 3.2% under one judge and 12.7% under another.',
     tint: '#FFFFFF',
     ink: '#1C1C21',
     img: '/media/overrefusal-thumb.webp',

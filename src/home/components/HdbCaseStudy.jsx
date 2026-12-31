@@ -21,7 +21,7 @@ const sources = [
   ['data.gov.sg', 'Every HDB resale since 1990, in five files: price, block, size, floor band, flat type and lease.'],
   [
     'OneMap',
-    'Singapore’s official map service. It gave me coordinates for the MRT stations and 98% of 10,045 addresses.',
+    'Singapore’s official map service, which gave me coordinates for the MRT stations and 98% of 10,045 addresses.',
   ],
   ['Wikipedia', 'The opening date of each MRT and LRT station, which the map service doesn’t have.'],
 ];
@@ -33,12 +33,15 @@ const cleaning = [
   ],
   [
     'Locate every block',
-    'A map result only counts if the block number and the road both match. A near match could be the wrong street.',
+    'I only accepted a map result if both the block number and the road matched, since a near match could be on the wrong street.',
   ],
-  ['Date the stations', 'A flat sold in 2005 gets no credit for a line that opened in 2020.'],
+  [
+    'Date the stations',
+    'Each sale only counts stations that were open at the time, so a flat sold in 2005 doesn’t get credit for a line that opened in 2020.',
+  ],
   [
     'Leave gaps blank',
-    'Demolished blocks (1.3% of sales) have no location. They stay blank, because a guess would look like a fact.',
+    'Demolished blocks (1.3% of sales) have no location, so I left those blank instead of guessing.',
   ],
 ];
 
@@ -52,9 +55,12 @@ const features = [
 
 const recipe = [
   ['Measure the market', 'Work out how prices moved each month by comparing sales in the same blocks.'],
-  ['Take it out', 'Divide each sale by the market that month, so 2018 and 2026 sales can be compared.'],
-  ['Learn the flat', 'LightGBM learns what makes one flat worth more than another, whatever the market is doing.'],
-  ['Put today back', 'Multiply by today’s market level, taken from the last few months.'],
+  [
+    'Remove it from each price',
+    'Divide each sale by that month’s market level so that 2018 and 2026 sales can be compared.',
+  ],
+  ['Train the model', 'LightGBM learns what makes one flat worth more than another, regardless of when it was sold.'],
+  ['Add today’s market back', 'Multiply by today’s market level, taken from the last few months.'],
 ];
 
 const models = [
@@ -84,36 +90,36 @@ const drivers = [
 
 const tradeoffs = [
   [
-    'Sensible prices over the lowest error',
-    'I set a rule that a bigger, higher or longer-lease flat never costs less, all else equal. Without it the model scores slightly better, but sometimes says a higher floor is worth less, and nobody would trust that.',
+    'Adding pricing rules',
+    'I set a rule that a bigger, higher or longer-lease flat never costs less when everything else is the same. The model scores slightly better without it, but it sometimes says a higher floor is worth less, which would make it hard to trust.',
     '3.24% error with the rule, 3.20% without',
   ],
   [
-    'A harder test over a nicer score',
-    'Splitting sales at random lets the model learn from a neighbour’s sale next month. I split by date, which scores worse but matches real use.',
+    'Splitting the data by date',
+    'If I split the sales at random, the model could learn from a neighbour’s sale the following month. Splitting by date gives a worse score but is closer to how the model would be used.',
     '3.24% by date, 3.13% at random',
   ],
   [
-    'Recent sales over all of them',
-    'The model learns from 247,382 sales since 2017, because buyers valued flats differently in the 1990s. I picked 2017 by judgement and checked it afterwards. The older sales go into the price history map instead.',
-    'It mattered little: 3.27% starting in 2012, 3.24% in 2017, 3.22% in 2021',
+    'Training on sales since 2017',
+    'Buyers valued flats differently in the 1990s, so the model only learns from the 247,382 sales since 2017. I picked that year by judgement and checked it afterwards. The older sales are still used in the price history map.',
+    'It made little difference: 3.27% starting in 2012, 3.24% in 2017, 3.22% in 2021',
   ],
   [
-    'A range over one confident number',
-    'Two near-identical flats can sell for different prices, so each estimate comes with a range. It aims to hold the real price 80% of the time.',
-    'It held 77% of the time in 2026, so it is slightly too narrow',
+    'Showing a range',
+    'Two near-identical flats can sell for different prices, so each estimate comes with a range that should include the real price about 80% of the time.',
+    'It did 77% of the time in 2026, so it’s slightly too narrow',
   ],
   [
-    'Stored prices over live ones',
-    'Working out every price in advance means the site opens at once and never sleeps. Sizes in between are estimated from three stored ones.',
+    'Working out prices in advance',
+    'The site looks up prices I’ve already calculated, so it loads right away instead of waiting for a server to start. Flat sizes in between are estimated from three stored ones.',
     '0.04% from the live model on average, 6% at worst, over 3,000 sales',
   ],
 ];
 
 const dropped = [
-  ['Distance to primary schools', 'No change, even for popular schools. Coordinates already cover it.'],
-  ['Recent sales nearby', 'The error barely moved.'],
-  ['A separate trend for each town', 'No gain over one trend for the whole market.'],
+  ['Distance to primary schools', 'no change, even for popular schools, since the coordinates already cover it.'],
+  ['Recent sales nearby', 'almost no difference to the error.'],
+  ['A separate trend for each town', 'no better than using one trend for the whole market.'],
 ];
 
 const screens = [
@@ -121,7 +127,7 @@ const screens = [
     'Reasons and outlook',
     '/media/hdb-reasons.webp',
     'Why the flat is worth $505k, starting from the $634k average flat, then prices in 5 and 10 years with weak to strong ranges',
-    'What moves the price up or down from the average flat, then weak, middle and strong cases for 5 and 10 years.',
+    'How this flat compares with the average one, and what it could be worth in 5 and 10 years.',
   ],
   [
     'Profit calculator',
@@ -358,8 +364,8 @@ export default function HdbCaseStudy({ v }) {
             maxWidth: '700px',
           }}
         >
-          A website that prices any HDB resale flat and explains the price in dollars. This page is about how I built
-          the model behind it: where the data came from, what I chose, and what each choice cost.
+          A website that prices any HDB resale flat and explains the price in dollars. This page covers how I built the
+          model behind it, where the data came from and the trade-offs I made along the way.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '28px' }}>
           <OutLink href={SITE} solid>
@@ -447,44 +453,48 @@ export default function HdbCaseStudy({ v }) {
         <div className="cs-body" style={{ maxWidth: '720px', minWidth: '0' }}>
           <section id="hdb-overview" className="cs-sec" style={{ borderTop: 'none' }}>
             <span className="cs-eyebrow">Overview</span>
-            <h3>Is this asking price fair?</h3>
+            <h3>Why I built it</h3>
             <p>
-              Most people in Singapore live in HDB flats, and owners can resell them. Buyers and sellers see an asking
-              price, but they can’t easily tell if it’s fair, or why it’s that number.
+              Most people in Singapore live in HDB flats, which owners can resell. When you see an asking price, though,
+              it’s hard to tell whether it’s fair or what it’s based on.
             </p>
             <p>
-              Every resale since 1990 is public, so the answer is in the data. I wanted a model that turns it into a
-              price for one flat, and can say why.
+              Every resale since 1990 is public, so I wanted to see if I could train a model to price any flat and
+              explain how it got there.
             </p>
           </section>
           <section id="hdb-data" className="cs-sec">
             <span className="cs-eyebrow">Data</span>
-            <h3>993,585 sales from three public sources.</h3>
+            <h3>Where the data came from</h3>
+            <p>I used 993,585 sales from 1990 to 2026, along with map and station data.</p>
             <Rows items={sources} />
-            <p>Most of the work was making the sources agree with each other, and with what was known at the time.</p>
+            <p>
+              Most of the work was getting these sources to line up, and making sure the model only used information
+              that was available when each flat was sold.
+            </p>
             <Cards items={cleaning} numbered />
             <p>
-              I also kept 319 rows that look like duplicates. Two identical flats in one block can sell in the same
-              month for the same price, so deleting them would throw away real sales.
+              I also kept 319 rows that look like duplicates, because two identical flats in the same block can sell for
+              the same price in the same month.
             </p>
           </section>
           <section id="hdb-features" className="cs-sec">
             <span className="cs-eyebrow">Features</span>
-            <h3>12 things the model knows about a flat.</h3>
-            <p>I picked these from what is known to move HDB prices and can be looked up for any flat.</p>
+            <h3>What the model looks at</h3>
+            <p>I picked 12 features that are known to affect HDB prices and that I could look up for any flat.</p>
             <Rows items={features} />
             <p>
-              <strong>Left out on purpose: price per square foot.</strong> It’s worked out from the price, so using it
-              would hand the model the answer. The test score would look amazing and the model would be useless.
+              I left out price per square foot on purpose. It’s calculated from the price, so including it would give
+              the model the answer and make the test score meaningless.
             </p>
           </section>
           <section id="hdb-approach" className="cs-sec">
             <span className="cs-eyebrow">Approach</span>
-            <h3>Separate the flat from the market.</h3>
+            <h3>Separating the flat from the market</h3>
             <p>
-              Tree models can’t predict a price higher than any they have seen, which is a problem when prices keep
-              rising. So I split the question in two: what is this flat worth compared with others, and how high is the
-              market today?
+              Tree models can’t predict a price higher than any they were trained on, which is a problem when prices
+              keep rising. To get around that, the model learns how much a flat is worth compared with others, and I
+              adjust for how high the market is today.
             </p>
             <Cards items={recipe} numbered />
             <p>
@@ -494,10 +504,10 @@ export default function HdbCaseStudy({ v }) {
           </section>
           <section id="hdb-choosing" className="cs-sec">
             <span className="cs-eyebrow">Choosing the model</span>
-            <h3>Why LightGBM.</h3>
+            <h3>Why I went with LightGBM</h3>
             <p>
-              Prices depend on combinations, like a high floor being worth more in the city, and tree models find those
-              on their own. I compared three libraries on 2025 sales.
+              Some features matter more in combination, like a high floor being worth more in the city, and tree models
+              can pick that up without being told. I compared three libraries on 2025 sales.
             </p>
             <div style={{ ...panel, overflowX: 'auto', margin: '26px 0', padding: '6px 8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -525,41 +535,40 @@ export default function HdbCaseStudy({ v }) {
             </div>
             <p>
               CatBoost was 0.04 points better, but only without my pricing rules, and it took about 6 times longer to
-              train. LightGBM kept the rules, trained quickly and has the explanations built in, so I stayed with it.
+              train. I stayed with LightGBM because it was quick to train, worked with the rules and has the
+              explanations built in.
             </p>
-            <p>I also tried adding more information. None of it earned its place:</p>
+            <p>I also tried adding more information, but none of it helped enough to keep:</p>
             <ul>
               {dropped.map(([h, b]) => (
                 <li key={h}>
-                  <strong>{h}.</strong> {b}
+                  <strong>{h}:</strong> {b}
                 </li>
               ))}
             </ul>
           </section>
           <section id="hdb-testing" className="cs-sec">
             <span className="cs-eyebrow">Testing</span>
-            <h3>Predict the future, using only the past.</h3>
+            <h3>How I tested it</h3>
             <p>
-              I tested the model the way it would be used. It trains on everything up to a date, predicts the next 3
-              months, then moves forward and does it again, for a full year.
+              I tested the model the way it would be used in practice. It trains on everything up to a certain date,
+              predicts the next 3 months, then moves forward and repeats this for a full year.
             </p>
             <ul>
+              <li>I used 2025 sales to choose between options and kept 2026 for the final score.</li>
               <li>
-                <strong>2025 was for choosing.</strong> I compared options on 2025 sales only.
+                I scored the 2026 sales twice, once for an early version and once for this one, but never used them to
+                pick between options.
               </li>
               <li>
-                <strong>2026 was for the final score.</strong> I scored it twice, once for an early version and once for
-                this one, and never used it to pick between options.
-              </li>
-              <li>
-                <strong>Two baselines to beat.</strong> A simple linear model, and what a careful buyer does by hand:
-                look at recent sales in the same block.
+                I compared the model with two baselines. One is a simple linear model, and the other is what a careful
+                buyer might do by hand, which is look at recent sales in the same block.
               </li>
             </ul>
           </section>
           <section id="hdb-results" className="cs-sec">
             <span className="cs-eyebrow">Results</span>
-            <h3>How it did.</h3>
+            <h3>How it did</h3>
             <div
               className="hdb-g3"
               style={{
@@ -592,20 +601,20 @@ export default function HdbCaseStudy({ v }) {
               caption="Tested on all 25,316 sales in 2026, each priced using only earlier sales."
             />
             <p>
-              There isn’t much further to go with this data. Near-identical flats sold in the same quarter differ by
-              about 3.4%, so even a perfect model would be off by roughly 2.5%.
+              I don’t think there’s much more accuracy to get out of this data. Near-identical flats sold in the same
+              quarter differ in price by about 3.4%, which means even a perfect model would be off by roughly 2.5%.
             </p>
             <Bars
               title="What moves a price most"
               max={105}
               items={drivers.map(([n, x]) => [n, x, `$${x}k`])}
-              caption="Average size of each effect, up or down, compared with the average flat. SHAP values on 6,000 sales from 2026. They explain the model, and don’t prove what causes prices."
+              caption="Average size of each effect, up or down, compared with the average flat. These are SHAP values from 6,000 sales in 2026, so they show how the model works but don’t prove what causes prices."
             />
           </section>
           <section id="hdb-tradeoffs" className="cs-sec">
             <span className="cs-eyebrow">Tradeoffs</span>
-            <h3>What I gave up, and why.</h3>
-            <p>Most choices had a cost, so I measured it where I could.</p>
+            <h3>Trade-offs I made</h3>
+            <p>Most of these choices had a downside, so I measured how much they cost where I could.</p>
             <div style={{ display: 'grid', gap: '14px', margin: '26px 0 0' }}>
               {tradeoffs.map(([h, b, cost]) => (
                 <div key={h} style={{ ...step, padding: '22px' }}>
@@ -632,56 +641,56 @@ export default function HdbCaseStudy({ v }) {
           </section>
           <section id="hdb-product" className="cs-sec">
             <span className="cs-eyebrow">The product</span>
-            <h3>The website.</h3>
+            <h3>The website</h3>
             <p>
               My first version was a Streamlit app, but its free host puts it to sleep when nobody visits. I built a
-              second site that stores its prices in advance, so it opens at once.
+              second site that looks up prices worked out in advance, so it loads right away.
             </p>
             <p>
-              Earlier versions did more, like reading pasted ads and replaying past policies, but they were confusing. I
-              cut them down to dropdowns on one side and the answer on the other.
+              Earlier versions could also read pasted ads and replay past policies, but there was too much going on and
+              it got confusing. I simplified it to dropdowns on one side and the answer on the other.
             </p>
             <Screens />
           </section>
           <section id="hdb-learn" className="cs-sec">
             <span className="cs-eyebrow">Takeaways</span>
-            <h3>What I learned.</h3>
+            <h3>What I learned</h3>
             <ul>
               <li>
-                Swapping libraries did almost nothing. Bigger trees, block height and the recent market trend took the
-                error from 3.41% to 3.24%.
-              </li>
-              <li>Dates are where a model quietly cheats. Stations, market levels and test splits all needed care.</li>
-              <li>
-                Knowing the lowest possible error told me when to stop tuning. After that, only new information would
-                help.
+                Switching libraries made almost no difference. What helped was using bigger trees, adding block height
+                and including the recent market trend, which took the error from 3.41% to 3.24%.
               </li>
               <li>
-                Where a model runs shapes how you build it. Storing prices mattered more to visitors than live ones.
+                It’s easy to let information from the future slip into the training data. I had to be careful with dates
+                for the stations, the market level and the test split.
+              </li>
+              <li>
+                Working out roughly how low the error could go helped me decide when to stop tuning, since only new
+                information would have helped after that.
+              </li>
+              <li>
+                How a site is hosted affects how you build it. For this one, loading quickly mattered more than
+                calculating each price live.
               </li>
             </ul>
           </section>
           <section id="hdb-limits" className="cs-sec">
             <span className="cs-eyebrow">Limits</span>
-            <h3>What it can’t do.</h3>
+            <h3>What it can’t do</h3>
             <ul>
+              <li>It only covers HDB resale flats, so condos and landed homes aren’t included.</li>
               <li>
-                <strong>HDB resale flats only.</strong> Not condos or landed homes.
+                It doesn’t know about renovation, views or the condition of the flat, because those aren’t in the data.
               </li>
+              <li>It’s less accurate for blocks where nothing has sold before, with an average error of about 5.3%.</li>
               <li>
-                <strong>It can’t see inside the flat.</strong> Renovation, view and condition aren’t in the data.
-              </li>
-              <li>
-                <strong>New blocks are harder.</strong> The error is about 5.3% where nothing has sold before.
-              </li>
-              <li>
-                <strong>The outlook is not a promise.</strong> Nobody can predict the market 10 years out.
+                The 5 and 10 year outlook is only a rough guide, since nobody can predict the market that far ahead.
               </li>
             </ul>
           </section>
           <section id="hdb-links" className="cs-sec">
             <span className="cs-eyebrow">Code</span>
-            <h3>Try it, or read the code.</h3>
+            <h3>Code and website</h3>
             <p>The code, tests and a longer write-up of every choice are on GitHub.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '18px' }}>
               <OutLink href={SITE} solid>
