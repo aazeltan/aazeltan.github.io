@@ -861,25 +861,21 @@ export default class Home extends Component {
     const mfOpen = st.cs === 'mf';
     const mfToc = [
       ['Overview', 'mf-overview'],
-      ['Pricing regressions', 'mf-reg'],
-      ['Capacity experiments', 'mf-cap'],
-      ['Launch measurement', 'mf-launch'],
-      ['GPU experiment costs', 'mf-gpu'],
-      ['Durability', 'mf-dur'],
-      ['Data tools', 'mf-tools'],
+      ['Experimentation', 'mf-exp'],
+      ['Metrics', 'mf-metrics'],
+      ['Deep-dive analysis', 'mf-deep'],
+      ['Dashboards and pipelines', 'mf-data'],
+      ['Recommendations', 'mf-comm'],
       ['Takeaways', 'mf-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
     const miOpen = st.cs === 'mi';
     const miToc = [
       ['Overview', 'mi-overview'],
-      ['My role', 'mi-role'],
+      ['Metrics and data', 'mi-metrics'],
+      ['Deep-dive analysis', 'mi-deep'],
+      ['Funnel analysis', 'mi-funnel'],
+      ['Sizing and recommendations', 'mi-recs'],
       ['Working with others', 'mi-xfn'],
-      ['Method', 'mi-method'],
-      ['Creative and age', 'mi-creative'],
-      ['The chat funnel', 'mi-funnel'],
-      ['WhatsApp', 'mi-whatsapp'],
-      ['Recommendations', 'mi-recs'],
-      ['Stretch work', 'mi-stretch'],
       ['Takeaways', 'mi-learn'],
     ].map(([l, id]) => ({ l, go: jump(id) }));
     const hdbOpen = st.cs === 'hdb';

@@ -1,8 +1,9 @@
 const label = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '15px', lineHeight: '1.5', color: '#26262B' };
-const step = { padding: '20px', borderRadius: '14px', background: '#fff', boxShadow: '0 1px 2px rgba(60,45,20,.05)' };
 const stepTitle = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '16px', color: '#26262B', margin: '6px 0 4px' };
 const stepBody = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '14px', lineHeight: '1.55', color: '#686A71' };
 const num = { fontFamily: 'Figtree, Inter, sans-serif', fontSize: '12px', color: '#75757F' };
+
+const ink = '#2F5FB0';
 
 const facts = [
   ['Role', 'Data Science Intern, Business Messaging'],
@@ -19,79 +20,103 @@ const funnel = [
   ['Deep conversation', 'Reels behind', '#F6DDD3', '#A2462A'],
 ];
 
-const role = [
-  [
-    'Scoping',
-    'Turned a broad question about Reels ads into three analyses with a clear order and a deadline for each.',
-  ],
-  [
-    'Data and SQL',
-    'Wrote reusable SQL to build the ad, audience and messaging cohorts, and checked every result by hand in Excel.',
-  ],
-  ['Analysis', 'Ran the creative, audience, advertiser and funnel cuts across six markets and two messaging apps.'],
-  [
-    'Ad reviews',
-    'Watched samples of real ads to test ideas the tables couldn’t answer, like muted audio and on-screen offers.',
-  ],
-  ['Sizing', 'Built the model that estimated how much revenue each fix could be worth.'],
-  [
-    'Sharing',
-    'Wrote a report for each milestone, presented the final readout and handed off the queries and workbooks.',
-  ],
+const skills = [
+  'Metric design',
+  'Cohort analysis',
+  'Funnel analysis',
+  'Controlled comparisons',
+  'Opportunity sizing',
+  'SQL pipelines',
+  'Stakeholder communication',
 ];
 
-const xfn = [
-  ['Data scientists', 'Gave feedback on my methods and cohort definitions as the analysis went.'],
-  ['Engineers', 'Helped me understand what the ads and messaging data could and couldn’t show.'],
-  ['Product managers', 'Helped shape which questions mattered most, so the findings led to things they could act on.'],
-  ['User researchers', 'Added what they knew about how advertisers make and run these ads.'],
+// one section per core data science idea: what it was for, what I did, and the main judgment call
+const sections = [
+  {
+    id: 'mi-metrics',
+    eyebrow: '01 · Metrics and data',
+    h: 'How I measured the gap',
+    intro: 'Every kind of ad performs differently on Reels and in Feed, so I couldn’t just compare the raw rates.',
+    points: [
+      'For each ad type, I divided its Reels rate by its Feed rate. Then I compared messaging ads with ads that lead to a website.',
+      'I wrote the SQL so I could reuse the same tables for each new market or product.',
+      'I started by reproducing the earlier benchmark, and checked my results by hand in Excel.',
+    ],
+  },
+  {
+    id: 'mi-deep',
+    eyebrow: '02 · Deep-dive analysis',
+    h: 'What explained the gap',
+    intro: 'I added controls one at a time and measured the gap again after each one.',
+    points: [
+      'When I only compared vertical videos with sound, the click gap got a lot smaller. The conversion gap didn’t.',
+      'Age explained most of the click gap that was left. Messaging ads were shown to older people, who click less on Reels.',
+      'Spam was too rare to matter. Advertiser quality did matter, but not in the same way in every market.',
+    ],
+    call: [
+      'I stopped using website ads as the benchmark.',
+      'The results differed too much between markets for it to be a fair comparison, so I looked at where people dropped out of the chat instead.',
+    ],
+  },
+  {
+    id: 'mi-funnel',
+    eyebrow: '03 · Funnel analysis',
+    h: 'Where people stopped replying',
+    intro:
+      'For each step of the chat, I measured how many people went on to the next one. This is how Reels compared with Feed on Messenger:',
+    funnel: true,
+    points: [
+      'More people sent a first message on Reels, and businesses replied about as often. But far fewer people wrote back after that.',
+      'I ran the same analysis for WhatsApp ads in four markets. There, people also dropped off before sending a first message.',
+    ],
+  },
+  {
+    id: 'mi-recs',
+    eyebrow: '04 · Sizing and recommendations',
+    h: 'What I recommended',
+    intro: 'I estimated how much revenue each fix could bring in and recommended three:',
+    points: [
+      'Remind people to come back to the chat after a business replies. This was the biggest opportunity.',
+      'Add suggested conversation starters to WhatsApp ads on Reels. Messenger ads already had them.',
+      'Give advertisers different creative tips for boosted posts, which were often muted, and new ads, which often weren’t vertical.',
+    ],
+    call: ['I assumed we could only close half of each gap.', 'I wanted the revenue estimates to be conservative.'],
+  },
+  {
+    id: 'mi-xfn',
+    eyebrow: '05 · Working with others',
+    h: 'Who I worked with',
+    intro: 'I ran the project from planning to handoff.',
+    points: [
+      'My plan had four deliverables. After the first round of feedback, I cut it to three analyses that people were waiting on.',
+      'Data scientists gave feedback on my methods, and engineers helped me understand what the data could show. Product managers and user researchers helped me decide which questions to focus on.',
+      'I wrote a report for each milestone, presented the final results, and handed over my queries and workbooks.',
+    ],
+  },
 ];
 
-const recs = [
-  [
-    'Help people reply again',
-    'Nudge users who have messaged a business to come back after it replies. This was the largest opportunity I sized.',
-  ],
-  [
-    'Get more first messages on WhatsApp',
-    'Bring the suggested conversation starters already used for Messenger on Reels to WhatsApp ads.',
-  ],
-  [
-    'Better creative guidance',
-    'Different tips for boosted posts and for new ads: trim long videos, use vertical video, and add sound when the post is made.',
-  ],
-];
-
-const mono = {
-  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-  fontSize: '13px',
-  lineHeight: '1.65',
-};
-const formula = {
-  ...mono,
-  fontSize: '14px',
-  padding: '14px 18px',
-  borderRadius: '12px',
-  background: '#EEF3FB',
-  color: '#1F3F78',
-  margin: '14px 0 18px',
-  overflowX: 'auto',
-};
-
-const pipeline = [
-  ['Ad and messaging logs', 'Impressions, clicks and message events'],
-  ['Cohort tables', 'One row per ad, per placement, per market'],
-  ['Controls', 'Creative, age, advertiser, integrity'],
-  ['Funnel rates', 'Stage by stage, Reels vs Feed'],
-  ['Sizing model', 'Rates carried through to revenue'],
-];
-
-const controls = [
-  ['Creative quality', 'Kept only sound-on, 9:16 ads, so both placements were compared on the same kind of video.'],
-  ['Audience age', 'Split every comparison into age buckets, since the two ad types reached different ages.'],
-  ['Advertiser quality', 'Removed low-quality advertisers to check the gap wasn’t a few bad accounts.'],
-  ['User integrity', 'Excluded users flagged for spam or blocking, and checked how much that changed.'],
-];
+function Call({ call: [what, why] }) {
+  return (
+    <div
+      style={{
+        margin: '26px 0 4px',
+        padding: '16px 20px',
+        borderRadius: '12px',
+        background: '#EEF3FB',
+        borderLeft: `3px solid ${ink}`,
+      }}
+    >
+      <span className="cs-eyebrow" style={{ color: ink, marginBottom: '6px' }}>
+        The call I made
+      </span>
+      <div style={{ ...label, fontSize: '16px', marginBottom: '4px' }}>{what}</div>
+      <div style={stepBody}>
+        <b style={{ fontWeight: 500, color: '#3C3C43' }}>Why: </b>
+        {why}
+      </div>
+    </div>
+  );
+}
 
 export default function MetaInternCaseStudy({ v }) {
   const { csClose, miOpen, miToc } = v;
@@ -225,256 +250,66 @@ export default function MetaInternCaseStudy({ v }) {
         <div className="cs-body" style={{ maxWidth: '760px' }}>
           <section id="mi-overview" className="cs-sec" style={{ borderTop: 'none' }}>
             <span className="cs-eyebrow">Overview</span>
-            <h3>Clicks weren’t turning into conversations.</h3>
+            <h3>Clicks weren’t turning into conversations</h3>
             <p>
-              Click-to-message ads start a chat with a business in Messenger, WhatsApp or Instagram. The click is only
-              the start. What a business wants is a real conversation, which the team counted as three back-and-forth
-              messages.
+              Click-to-message ads start a chat with a business in Messenger, WhatsApp or Instagram. The team counted it
+              as a real conversation once there were three back-and-forth messages.
             </p>
             <p>
-              Earlier research had found that these ads converted worse on Reels than in Feed, and the gap was bigger
-              than for ads that send people to a website. Reels ads also looked different: longer videos, more of them
-              not in vertical format, and more of them with no sound. My job was to find out how much of the gap those
-              things explained, and what was left.
+              Earlier research had found that these ads converted worse on Reels than in Feed. My job was to find out
+              why, and what the product team should do about it.
             </p>
-          </section>
-          <section id="mi-role" className="cs-sec">
-            <span className="cs-eyebrow">My role</span>
-            <h3>What I owned.</h3>
-            <p>
-              I owned the project from start to handoff. I reproduced the earlier benchmark to make sure I was starting
-              from the same numbers, then planned and ran each analysis myself.
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '22px 0 0' }}>
-              {role.map(([h, b], i) => (
-                <div key={h} style={step}>
-                  <span style={num}>{String(i + 1).padStart(2, '0')}</span>
-                  <div style={stepTitle}>{h}</div>
-                  <div style={stepBody}>{b}</div>
-                </div>
-              ))}
-            </div>
-            <p style={{ marginTop: '22px' }}>
-              I finished the core analysis by week 9, shared the final milestone in week 10, and used the last weeks for
-              two extra investigations and the handoff.
-            </p>
-          </section>
-          <section id="mi-xfn" className="cs-sec">
-            <span className="cs-eyebrow">Working with others</span>
-            <h3>Who I worked with.</h3>
-            <p>
-              The plan started as four deliverables. After the first round of feedback I cut it to three investigations
-              that each answered a question someone was waiting on.
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '22px 0 0' }}>
-              {xfn.map(([h, b]) => (
-                <div key={h} style={step}>
-                  <div style={{ ...stepTitle, marginTop: '0' }}>{h}</div>
-                  <div style={stepBody}>{b}</div>
-                </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
+              {skills.map((s) => (
+                <span key={s} className="tool-chip">
+                  {s}
+                </span>
               ))}
             </div>
           </section>
-          <section id="mi-method" className="cs-sec">
-            <span className="cs-eyebrow">Method</span>
-            <h3>How I measured the gap.</h3>
-            <p>
-              Reels and Feed have different baseline rates for every kind of ad, so comparing raw rates would have been
-              misleading. I measured each product as a ratio of its Reels rate to its Feed rate, then compared that
-              ratio with the same ratio for website ads, which served as the benchmark.
-            </p>
-            <div style={formula}>
-              placement ratio = rate<sub>Reels</sub> / rate<sub>Feed</sub>
-              <br />
-              gap = ratio<sub>website ads</sub> − ratio<sub>messaging ads</sub>
-            </div>
-            <p>
-              I built the pipeline in SQL so each new market or product was a parameter change, not a rewrite. Every
-              analysis ran on the same cohort tables.
-            </p>
-            <div
-              className="cs-steps cs-pipe"
-              style={{ display: 'flex', alignItems: 'stretch', gap: '6px', margin: '22px 0' }}
-            >
-              {pipeline.map(([h, b], i) => (
-                <div key={h} style={{ display: 'flex', alignItems: 'center', gap: '6px', flex: '1', minWidth: '0' }}>
-                  <div style={{ ...step, padding: '14px', flex: '1', height: '100%', boxSizing: 'border-box' }}>
-                    <div style={{ ...stepTitle, fontSize: '14px', marginTop: '0' }}>{h}</div>
-                    <div style={{ ...stepBody, fontSize: '12.5px' }}>{b}</div>
-                  </div>
-                  {i < pipeline.length - 1 && <span style={{ color: '#A9AEDD', fontSize: '16px' }}>→</span>}
+          {sections.map(({ id, eyebrow, h, intro, points, call, funnel: showFunnel }) => (
+            <section key={id} id={id} className="cs-sec">
+              <span className="cs-eyebrow">{eyebrow}</span>
+              <h3>{h}</h3>
+              <p>{intro}</p>
+              {showFunnel && (
+                <div className="cs-steps" style={{ display: 'flex', gap: '8px', margin: '24px 0' }}>
+                  {funnel.map(([name, result, bg, color], i) => (
+                    <div
+                      key={name}
+                      style={{ flex: '1', padding: '16px 14px', borderRadius: '14px', background: bg, minWidth: '0' }}
+                    >
+                      <span style={num}>{String(i + 1).padStart(2, '0')}</span>
+                      <div style={{ ...stepTitle, fontSize: '15px' }}>{name}</div>
+                      <div style={{ ...stepBody, color, fontSize: '13px' }}>{result}</div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-            <p>
-              To find out what explained the gap, I added controls one layer at a time and re-measured after each, so I
-              could see how much each one closed on its own.
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', margin: '22px 0' }}>
-              {controls.map(([h, b], i) => (
-                <div key={h} style={step}>
-                  <span style={num}>{String(i + 1).padStart(2, '0')}</span>
-                  <div style={stepTitle}>{h}</div>
-                  <div style={stepBody}>{b}</div>
-                </div>
-              ))}
-            </div>
-            <p>
-              For the funnel, I measured each step as a conditional rate: of the people who reached one step, how many
-              reached the next. That shows exactly where people drop out instead of one overall number.
-            </p>
-          </section>
-          <section id="mi-creative" className="cs-sec">
-            <span className="cs-eyebrow">Milestone 1</span>
-            <h3>Creative and audience explained the click gap.</h3>
-            <p>
-              I defined a good video as one with sound on and in vertical 9:16 format. I left length out on purpose:
-              very short ads were a tiny share of spend and didn’t clearly do better, so adding it would have made the
-              definition harder to act on without making it more accurate.
-            </p>
-            <ul>
-              <li>
-                <strong>Better creative closed a lot of the click gap,</strong> especially in Thailand. It didn’t close
-                the conversion gap.
-              </li>
-              <li>
-                <strong>Age explained most of the rest.</strong> Messaging ads were shown to older people, and older
-                people click less on Reels. Comparing the same age groups made the two kinds of ads look much more
-                alike.
-              </li>
-              <li>
-                <strong>Live Shopping ads weren’t the cause.</strong> They did slightly better, not worse.
-              </li>
-            </ul>
-            <p>
-              One limit shaped this part: website conversions couldn’t be joined to age in the data, so I only used age
-              to explain clicks and didn’t claim it explained conversions.
-            </p>
-          </section>
-          <section id="mi-funnel" className="cs-sec">
-            <span className="cs-eyebrow">Milestone 2</span>
-            <h3>The real drop was after the business replied.</h3>
-            <p>
-              Next I tested what could explain the conversion gap. Spam and blocked users were too rare to matter.
-              Advertiser quality mattered, but in opposite directions in Thailand and Vietnam, which told me website ads
-              weren’t a fair benchmark. So I stopped comparing ad types and looked at where people dropped out of the
-              chat itself.
-            </p>
-            <div className="cs-steps" style={{ display: 'flex', gap: '8px', margin: '24px 0' }}>
-              {funnel.map(([h, b, bg, ink], i) => (
-                <div
-                  key={h}
-                  style={{ flex: '1', padding: '16px 14px', borderRadius: '14px', background: bg, minWidth: '0' }}
-                >
-                  <span style={num}>{String(i + 1).padStart(2, '0')}</span>
-                  <div style={{ ...stepTitle, fontSize: '15px' }}>{h}</div>
-                  <div style={{ ...stepBody, color: ink, fontSize: '13px' }}>{b}</div>
-                </div>
-              ))}
-            </div>
-            <p>
-              On Reels, more people sent a first message than in Feed, probably thanks to the suggested conversation
-              starters already shown in Reels ads. Businesses replied about as often. But far fewer people wrote back
-              after that. The problem was getting people to come back, not getting businesses to answer.
-            </p>
-            <p>
-              I also looked at how the ads were made. Most came from Ads Manager, and most of those were boosted posts.
-              Boosted posts ran longer and were more often muted. New ads were more often the wrong shape. That meant
-              each group needed different advice.
-            </p>
-          </section>
-          <section id="mi-whatsapp" className="cs-sec">
-            <span className="cs-eyebrow">Milestone 3</span>
-            <h3>WhatsApp had the same problem, earlier.</h3>
-            <p>
-              I repeated the analysis for WhatsApp ads in Brazil, India, Mexico and Malaysia. Reels got more clicks than
-              Feed but fewer conversions, and the gap held after controlling for creative, age and advertiser quality.
-              Here people dropped off before the first message as well as after it, so there were two places to fix
-              instead of one.
-            </p>
-            <p>
-              I also checked two ideas by hand-labelling samples of real ads. For the second, I took sound-on, 9:16 ads,
-              split them by performance, sampled from the top and bottom groups in each market, and tagged what each ad
-              showed.
-            </p>
-            <ul>
-              <li>
-                <strong>Copyright wasn’t why boosted ads were muted.</strong> Every original post I checked was already
-                muted before it was boosted, so the fix belongs where the post is made.
-              </li>
-              <li>
-                <strong>Offers shown in the video went with better ads.</strong> They were much more common in the best
-                ads than the worst. That’s a correlation, so I recommended testing it rather than rolling it out.
-              </li>
-            </ul>
-          </section>
-          <section id="mi-recs" className="cs-sec">
-            <span className="cs-eyebrow">Recommendations</span>
-            <h3>What I recommended, and what it was worth.</h3>
-            <p>
-              I sized each recommendation in topline revenue. To keep the estimates conservative I assumed only half of
-              each gap could be closed, and I started the Messenger model after the first message, since conversation
-              starters already help there.
-            </p>
-            <div style={formula}>
-              Δrate<sub>k</sub> = 0.5 × (rate<sub>Feed, k</sub> − rate<sub>Reels, k</sub>)
-              <br />
-              extra deep conversations = clicks × Π (rate<sub>Reels, k</sub> + Δrate<sub>k</sub>) − baseline
-            </div>
-            <p>
-              I applied the improved rate at each step, carried it through the rest of the funnel to get extra deep
-              conversations, and turned that into revenue. I ran the same model for muted ads, using the difference
-              between sound-on and sound-off ads instead.
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', margin: '22px 0' }}>
-              {recs.map(([h, b], i) => (
-                <div key={h} style={{ ...step, display: 'flex', gap: '16px' }}>
-                  <span className="serif" style={{ fontSize: '26px', lineHeight: '1', color: '#2F5FB0' }}>
-                    {i + 1}
-                  </span>
-                  <span>
-                    <div style={{ ...stepTitle, margin: '0 0 4px' }}>{h}</div>
-                    <div style={stepBody}>{b}</div>
-                  </span>
-                </div>
-              ))}
-            </div>
-            <p>
-              The biggest change was to the question itself. The project started as “how do we get more clicks on
-              Reels?” and ended as “at which step do we lose the conversation, and what should we test there?” That gave
-              the team an order to work in.
-            </p>
-          </section>
-          <section id="mi-stretch" className="cs-sec">
-            <span className="cs-eyebrow">Stretch work</span>
-            <h3>Instagram Stories and Mexico.</h3>
-            <p>
-              <strong>Instagram Stories.</strong> I extended the analysis to WhatsApp and Instagram Direct ads on
-              Stories. The biggest drop there was between the click and the first message. Website ads also did
-              differently on Stories, so part of the gap was the placement, not messaging ads. I recommended testing
-              conversation starters on Stories and bringing the creative tips to Instagram Boost.
-            </p>
-            <p>
-              <strong>Mexico.</strong> Mexico had more advertisers using WhatsApp ads on Reels than the other markets. I
-              broke performance down by advertiser size and by the tools used to make the ad. Small businesses did
-              better, and so did ads made with Meta’s automated creative tools. Third-party tools were rare and the
-              results went both ways, so I said the data couldn’t support a conclusion there.
-            </p>
-          </section>
+              )}
+              <ul>
+                {points.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              {call && <Call call={call} />}
+            </section>
+          ))}
           <section id="mi-learn" className="cs-sec">
             <span className="cs-eyebrow">Takeaways</span>
-            <h3>What I learned.</h3>
+            <h3>What I learned</h3>
             <ul>
               <li>
-                Check the benchmark before trusting it. Website ads looked like the obvious comparison until one market
-                flipped, and that’s what sent me to the funnel.
+                Check the benchmark early. I spent time comparing against website ads before finding out they weren’t a
+                fair comparison.
               </li>
               <li>
-                Say what the data can’t show. I couldn’t link conversions to age, and the ad samples showed correlation,
-                so I wrote both down instead of stretching the result.
+                Be clear about what the data can’t show. I couldn’t link website conversions to age, so I only used age
+                to explain clicks.
               </li>
-              <li>Look at the actual ads. Reviewing samples of real ads answered a question the tables couldn’t.</li>
-              <li>Keep estimates conservative. Halving each gap kept the sizing from overpromising.</li>
+              <li>
+                Watch the actual ads. Looking at real samples showed me that boosted posts were already muted before
+                they were boosted.
+              </li>
             </ul>
           </section>
           <div style={{ paddingTop: '40px' }}>
