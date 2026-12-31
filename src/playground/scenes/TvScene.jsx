@@ -1,5 +1,4 @@
-// The room is drawn in public/media/tv-room.svg and the plant in tv-plant.svg, so the plant can stand in front of the TV.
-// The player's buttons and display sit on top of the drawing.
+// The room in public/media/tv-room.svg reuses the playground's own pixel sprites, 8px a cell. The TV frame is part of it.
 export default function TvScene({ v }) {
   const { chNext, chPrev, show, snd, sndLabel, sndOff, toggleSnd, tvAll, uiTv } = v;
   return (
@@ -7,7 +6,7 @@ export default function TvScene({ v }) {
       {uiTv && (
         <div
           className="rise real"
-          style={{ position: 'absolute', inset: '0', zIndex: '10', overflow: 'hidden', background: '#EDE6CD' }}
+          style={{ position: 'absolute', inset: '0', zIndex: '10', overflow: 'hidden', background: '#F2EADB' }}
         >
           <img
             src="/media/tv-room.svg"
@@ -17,15 +16,10 @@ export default function TvScene({ v }) {
           <div
             style={{
               position: 'absolute',
-              left: '163px',
-              top: '14px',
-              width: '900px',
-              height: '486px',
-              boxSizing: 'border-box',
-              padding: '7px 7px 16px',
-              borderRadius: '7px',
-              background: '#26272B',
-              boxShadow: 'inset 0 0 0 2px #3A3B41',
+              left: '176px',
+              top: '24px',
+              width: '876px',
+              height: '460px',
               transform: 'scale(1.06)',
               transformOrigin: '0 0',
             }}
@@ -35,7 +29,6 @@ export default function TvScene({ v }) {
                 position: 'relative',
                 width: '100%',
                 height: '100%',
-                borderRadius: '2px',
                 overflow: 'hidden',
                 background: '#111014',
                 color: '#FFFFFF',
@@ -216,7 +209,24 @@ export default function TvScene({ v }) {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '13px', fontWeight: '600', margin: '0 0 7px' }}>My favourites</div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      margin: '0 0 7px',
+                    }}
+                  >
+                    <div style={{ fontSize: '13px', fontWeight: '600' }}>My favourites</div>
+                    <div style={{ display: 'flex', gap: '6px' }}>
+                      <button className="tvkey" onClick={chPrev} aria-label="Previous title" title="Previous title">
+                        ◀&#xFE0E;
+                      </button>
+                      <button className="tvkey" onClick={chNext} aria-label="Next title" title="Next title">
+                        ▶&#xFE0E;
+                      </button>
+                    </div>
+                  </div>
                   <div style={{ display: 'flex', gap: '10px' }}>
                     {tvAll.map((t, tIndex) => (
                       <button
@@ -276,33 +286,6 @@ export default function TvScene({ v }) {
               />
             </div>
           </div>
-          <img
-            src="/media/tv-plant.svg"
-            alt=""
-            style={{
-              position: 'absolute',
-              left: '1111px',
-              top: '405px',
-              width: '124px',
-              height: '155px',
-              pointerEvents: 'none',
-            }}
-          />
-          <div className="tvplayer">{show.name}</div>
-          <button
-            className="tvkey"
-            onClick={chPrev}
-            aria-label="Previous title"
-            title="Previous title"
-            style={{ left: '500px' }}
-          />
-          <button
-            className="tvkey"
-            onClick={chNext}
-            aria-label="Next title"
-            title="Next title"
-            style={{ left: '728px' }}
-          />
         </div>
       )}
     </>
