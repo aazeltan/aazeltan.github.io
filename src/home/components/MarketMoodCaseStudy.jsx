@@ -185,19 +185,19 @@ export default function MarketMoodCaseStudy({ v }) {
             <div className="cs-body" style={{ maxWidth: '720px' }}>
               <section id="cs-overview" className="cs-sec" style={{ borderTop: 'none' }}>
                 <span className="cs-eyebrow">Overview</span>
-                <h3>What we were trying to predict.</h3>
+                <h3>What we were trying to predict</h3>
                 <p>
                   SPY is a fund that tracks the S&amp;P 500. We wanted to know whether the tone of financial news adds
                   anything to a price forecast, or whether past prices already tell you everything.
                 </p>
                 <p>
-                  If the news does help, analysts get a way to turn a pile of headlines into a number they can use when
-                  the market moves.
+                  If the news does help, analysts could turn a lot of headlines into a number they can use when the
+                  market moves.
                 </p>
               </section>
               <section id="cs-role" className="cs-sec">
                 <span className="cs-eyebrow">My role</span>
-                <h3>What I worked on.</h3>
+                <h3>What I worked on</h3>
                 <p>
                   I worked on the model from start to finish, from building the dataset to checking whether the
                   predictions held up.
@@ -220,13 +220,13 @@ export default function MarketMoodCaseStudy({ v }) {
                   </li>
                   <li>
                     <strong>Explaining the results.</strong> I used SHAP to see which features drove each prediction.
-                    Recent prices mattered most, and sentiment added a smaller but real signal.
+                    Recent prices mattered most, and sentiment also helped, but by less.
                   </li>
                 </ul>
               </section>
               <section id="cs-data" className="cs-sec">
                 <span className="cs-eyebrow">Data</span>
-                <h3>53,330 headlines and two and a half years of prices.</h3>
+                <h3>53,330 headlines and two and a half years of prices</h3>
                 <p>
                   The headlines came from <strong>CNBC, The Guardian and Reuters</strong>, and the prices are daily SPY
                   data from early 2018 to mid-2020. Our test period was the last few months, which happened to include
@@ -366,7 +366,7 @@ export default function MarketMoodCaseStudy({ v }) {
               </section>
               <section id="cs-approach" className="cs-sec">
                 <span className="cs-eyebrow">Approach</span>
-                <h3>How we built it.</h3>
+                <h3>How we built it</h3>
                 <p>
                   We ended up with <strong>43 features</strong> in five groups: volatility and returns, sentiment
                   scores, calendar patterns, moving averages and volume-weighted indicators. For sentiment we tried two
@@ -405,7 +405,7 @@ export default function MarketMoodCaseStudy({ v }) {
               </section>
               <section id="cs-results" className="cs-sec">
                 <span className="cs-eyebrow">Results</span>
-                <h3>How it did.</h3>
+                <h3>Results on unseen data</h3>
                 <div
                   style={{
                     display: 'grid',
@@ -492,7 +492,7 @@ export default function MarketMoodCaseStudy({ v }) {
               </section>
               <section id="cs-product" className="cs-sec">
                 <span className="cs-eyebrow">The product</span>
-                <h3>The app.</h3>
+                <h3>The app</h3>
                 <p>
                   We also built <strong>PRISCA</strong>, a web app where a FastAPI backend sends predictions to a
                   dashboard showing the next-day forecast, market sentiment and how the model is doing. If we kept
@@ -501,29 +501,29 @@ export default function MarketMoodCaseStudy({ v }) {
               </section>
               <section id="cs-learn" className="cs-sec">
                 <span className="cs-eyebrow">Takeaways</span>
-                <h3>What I learned.</h3>
+                <h3>What I learned</h3>
                 <ul>
                   <li>
                     Headlines about the overall market moved the index more than news about single companies, and the
                     effect showed up at the open, when traders react.
                   </li>
                   <li>
-                    Comparing against a “same as today” baseline kept us from fooling ourselves about how good the model
+                    Comparing against a “same as today” baseline gave us a more honest picture of how good the model
                     was.
                   </li>
                   <li>
-                    Getting the dates right took as much care as the model. Off by one day, and you’re predicting with
-                    news you wouldn’t have had yet.
+                    Getting the dates right took as much care as building the model, because being off by one day means
+                    you’re predicting with news you wouldn’t have had yet.
                   </li>
                   <li>
-                    In finance, people need to know why a model made a call, so we made sure we could explain every
-                    prediction.
+                    People in finance want to know why a model predicted what it did, so we made sure we could explain
+                    every prediction.
                   </li>
                 </ul>
               </section>
               <section id="cs-slides" className="cs-sec">
                 <span className="cs-eyebrow">Slides</span>
-                <h3>The final presentation.</h3>
+                <h3>The final presentation</h3>
                 <div
                   style={{
                     position: 'relative',
@@ -572,7 +572,7 @@ export default function MarketMoodCaseStudy({ v }) {
               </section>
               <section className="cs-sec">
                 <span className="cs-eyebrow">Code</span>
-                <h3>The code.</h3>
+                <h3>The code</h3>
                 <p>The pipeline, notebooks and app are on GitHub.</p>
                 <a
                   className="gh-btn"
