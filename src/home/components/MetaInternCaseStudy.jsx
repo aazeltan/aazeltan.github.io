@@ -292,7 +292,10 @@ export default function MetaInternCaseStudy({ v }) {
               I built the pipeline in SQL so each new market or product was a parameter change, not a rewrite. Every
               analysis ran on the same cohort tables.
             </p>
-            <div style={{ display: 'flex', alignItems: 'stretch', gap: '6px', margin: '22px 0' }}>
+            <div
+              className="cs-steps cs-pipe"
+              style={{ display: 'flex', alignItems: 'stretch', gap: '6px', margin: '22px 0' }}
+            >
               {pipeline.map(([h, b], i) => (
                 <div key={h} style={{ display: 'flex', alignItems: 'center', gap: '6px', flex: '1', minWidth: '0' }}>
                   <div style={{ ...step, padding: '14px', flex: '1', height: '100%', boxSizing: 'border-box' }}>
@@ -357,7 +360,7 @@ export default function MetaInternCaseStudy({ v }) {
               weren’t a fair benchmark. So I stopped comparing ad types and looked at where people dropped out of the
               chat itself.
             </p>
-            <div style={{ display: 'flex', gap: '8px', margin: '24px 0' }}>
+            <div className="cs-steps" style={{ display: 'flex', gap: '8px', margin: '24px 0' }}>
               {funnel.map(([h, b, bg, ink], i) => (
                 <div
                   key={h}

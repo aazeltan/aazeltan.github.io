@@ -760,3 +760,59 @@ a:hover {
     transform: translateY(-50%) scale(1);
   }
 }
+
+/* Phones and narrow windows: the layout is built with inline styles, so these need !important. */
+@media (max-width: 760px) {
+  .prow {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+}
+@media (max-width: 760px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Case studies on phones: every grid becomes one column, wide tables scroll inside their box,
+   and the contents list is hidden (the sections follow one another anyway). */
+@media (max-width: 760px) {
+  .cs-wrap [style*='grid-template-columns'] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+  .cs-wrap aside {
+    display: none !important;
+  }
+  .cs-wrap h1 {
+    font-size: 42px !important;
+  }
+  .cs-wrap table {
+    display: block;
+    overflow-x: auto;
+  }
+  .cs-wrap [style*='flex']:not([style*='overflow']) {
+    flex-wrap: wrap;
+  }
+  .cs-wrap img,
+  .cs-wrap video,
+  .cs-wrap svg {
+    max-width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  /* Rows of steps (Reels case study) stack top to bottom, with the arrows pointing down. */
+  .cs-steps {
+    flex-direction: column !important;
+  }
+  .cs-pipe > div {
+    flex-direction: column !important;
+  }
+  .cs-pipe > div > div {
+    width: 100%;
+  }
+  .cs-pipe > div > span {
+    transform: rotate(90deg);
+  }
+}
