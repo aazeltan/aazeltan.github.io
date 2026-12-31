@@ -31,3 +31,11 @@ npm run preview
 ```
 
 The older plain-HTML version of the site is kept on the `redesign` branch.
+
+## Photo credits
+
+The playground TV scene (`public/media/tv-room.webp`, `public/media/tv-candles.webp`) combines two photos, both
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped, upscaled, recoloured and combined:
+
+- Room: [Ksenia Osinceva](https://www.flickr.com/photos/92262587@N07/8386620316)
+- Remote: [Sinchen.Lin](https://www.flickr.com/photos/linsinchen/15958374563)

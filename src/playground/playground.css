@@ -298,6 +298,36 @@ a:hover {
     animation: none;
   }
 }
+/* The arrow keys on the photographed remote. */
+.rmkey {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 200, 0.55), rgba(255, 236, 200, 0) 68%);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.rmkey:hover,
+.rmkey:focus-visible {
+  opacity: 1;
+}
+.rmkey:active {
+  opacity: 0.6;
+}
+.photocredit {
+  position: absolute;
+  left: 14px;
+  bottom: 8px;
+  font-size: 10px;
+  color: rgba(60, 48, 34, 0.75);
+}
+.photocredit a {
+  color: inherit;
+}
 .bkspine:hover {
   translate: 0 -14px;
 }
