@@ -816,3 +816,19 @@ a:hover {
     transform: rotate(90deg);
   }
 }
+@media (max-width: 760px) {
+  /* Home page on phones: a smaller hero, a smaller door, and room below the footer for the door. */
+  .hero {
+    padding: 56px 0 64px !important;
+  }
+  .hero-h1 {
+    font-size: 34px !important;
+  }
+  .door-dock {
+    transform: scale(0.7);
+    transform-origin: right bottom;
+  }
+  .site-foot {
+    padding-bottom: 90px;
+  }
+}

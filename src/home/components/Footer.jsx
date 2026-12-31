@@ -1,7 +1,7 @@
 /* global __BUILD_DATE__ */
 export default function Footer({ v }) {
   return (
-    <footer>
+    <footer className="site-foot">
       <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 24px 36px' }}>
         <div style={{ height: '1px', background: '#C9C4BB', marginBottom: '56px' }} />
         <div

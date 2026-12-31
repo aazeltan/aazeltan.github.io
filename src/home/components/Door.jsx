@@ -1,7 +1,10 @@
 export default function Door({ v }) {
   const { dClosed, dDelay, dOpen, dSwing, doorLabel, enter } = v;
   return (
-    <div style={{ position: 'fixed', left: '0', right: '0', bottom: '0', height: '0', zIndex: '8' }}>
+    <div
+      className="door-dock"
+      style={{ position: 'fixed', left: '0', right: '0', bottom: '0', height: '0', zIndex: '8' }}
+    >
       <button
         className="door"
         onClick={enter}

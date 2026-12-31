@@ -1,6 +1,6 @@
 export default function Hero({ v }) {
   return (
-    <section style={{ padding: '104px 0 100px', maxWidth: '1000px' }}>
+    <section className="hero" style={{ padding: '104px 0 100px', maxWidth: '1000px' }}>
       <p
         className="mono"
         style={{
@@ -15,7 +15,7 @@ export default function Hero({ v }) {
         hi, i'm aazel!
       </p>
       <h1
-        className="serif"
+        className="serif hero-h1"
         style={{
           margin: '0',
           maxWidth: '980px',
